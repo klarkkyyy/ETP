@@ -194,7 +194,7 @@ func _finish() -> void:
 	StoryDirector.arrival_pending = true
 	StoryDirector.cover.color.a = 1.0
 	StoryDirector.cover.show()
-	get_tree().change_scene_to_file(NEXT_SCENE)
+	Loading.go(NEXT_SCENE)
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────

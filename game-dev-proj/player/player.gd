@@ -53,6 +53,7 @@ var _surface_stack: Array = []
 ## While true Ren ignores movement, jump and respawn input (gravity still
 ## applies), e.g. while the game title is on screen.
 var controls_locked: bool = false
+var _launch: float = 0.0  # a bloom's throw (traps/bloom.gd), applied as he next moves
 
 func _ready() -> void:
 	is_dead = true
@@ -179,6 +180,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		floor_snap_length = 0.0
 	floor_max_angle = deg_to_rad(50.0)
+	if _launch < 0.0:
+		# after the jump code, so a jump pressed on the bloom can't shorten its throw
+		velocity.y = _launch
+		floor_snap_length = 0.0
+		_launch = 0.0
 	move_and_slide()
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
@@ -215,6 +221,11 @@ func _physics_process(delta: float) -> void:
 		SoundManager.play(SFX_WALL_SLIDE)
 	_was_wall_sliding = is_wall_sliding
 	
+## Thrown straight up at `speed` (negative) as he next moves: a bloom
+## (traps/bloom.gd). Like a ground jump, the double jump is there after.
+func launch(speed: float) -> void:
+	_launch = speed
+
 func _move_axis() -> float:
 	return 0.0 if controls_locked else Input.get_axis("left", "right")
 

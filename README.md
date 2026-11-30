@@ -281,13 +281,33 @@
   - **Stepping Stones**: a spike pit with two small islands, every gap a little too wide to jump. Jump, let go at the top and record: the echo drops onto the spikes and you double jump onto it. The long gaps need more stones than you have slots, so you let the old ones go mid-crossing, under two swinging blades
   - **The Arrow Corridor**: record a shield behind the closed gate, pull the lever and walk it down a long corridor under a low and a high spear line (the high one gets you if you stand on your echo). Leave an echo on the drain pad halfway to open the exit (out of echoes? let one go, but not the shield), then at the end let the shield go and jump the shaft before the next spear
 - The level's echo goal is 18
-- For now the exit portal returns to the boss arena until boss 2 is made
+- The exit portal leads on to the second guardian (Boss 2)
 
 <h4 align = "center">Image Sample</h4>
 
 <img width="1152" height="648" alt="Level 10 - The Ferry" src="docs/level_10/the_ferry.png" />
 <img width="1152" height="648" alt="Level 10 - The Weir" src="docs/level_10/the_weir.png" />
 <img width="1152" height="648" alt="Level 10 - The Arrow Corridor" src="docs/level_10/arrow_corridor.png" />
+
+===========================================================================================
+<h2 align = "center"> 10/25/2026 </h2>
+===========================================================================================
+<h3 align = "center">Boss 2: The Overseer</h3>
+
+- "update: added boss 2 after level 10"
+- Level 10's exit portal now leads into the second guardian's level: a chase, not a fight. The Overseer, a great mechanical eye that once kept the sewers, wakes and follows you through a whole sewer level, drifting straight through walls
+- It can't be hurt. It fires a beam down a warning line (it stops and charges first, so you get a moment to step out of it), fans of bolts, and rings of bolts past halfway, and it gets faster and angrier near the end
+- An echo catches its bolts, but nothing stops the beam
+- Nineteen sections of traps under pressure: floods that rise behind burst gates (with a flashing warning before they come), spear slots to duck through, crusher rows, a sluice held open by two echoes, a ferry, blade galleries, drops, crossfire, saw halls and a last gauntlet
+- The finale: open the last floodgate (three valves) and the torrent flushes the eye away
+- The level's echo goal is 2
+- New achievements: **Out of Sight** (escape the Overseer) and **Beneath Its Gaze** (escape it without dying)
+
+<h4 align = "center">Image Sample</h4>
+
+<img width="1152" height="648" alt="Boss 2 - The Overseer wakes" src="docs/boss_2/the_waking.png" />
+<img width="1152" height="648" alt="Boss 2 - Crusher Row" src="docs/boss_2/crusher_row.png" />
+<img width="1152" height="648" alt="Boss 2 - The Last Floodgate" src="docs/boss_2/last_floodgate.png" />
 
 ===========================================================================================
 <h2 align = "center"> 11/22/2026 </h2>
@@ -350,3 +370,67 @@
 <img width="1152" height="648" alt="Level 5 - The Shaft" src="docs/level_5/the_shaft.png" />
 <img width="1152" height="648" alt="Level 5 - The Lure" src="docs/level_5/the_lure.png" />
 <img width="1152" height="648" alt="Level 5 - The Belfry" src="docs/level_5/the_belfry.png" />
+
+===========================================================================================
+<h2 align = "center"> 11/25/2026 </h2>
+===========================================================================================
+<h3 align = "center">Level 11: The Tally, and the game on phones</h3>
+
+- "update: added level 11 after boss 2, android test builds"
+- **Level 11: The Tally**. The Overseer's flood washes Ren out of the sewers into raw rock under everything else. The walls are scratched with tally marks, thousands of them further in
+  - New: **loose rock** that shakes down when Ren or an echo passes under it, kills Ren, then stands as a pillar for a few seconds before it crumbles and grows back; **crumbling ledges** that give way under Ren and echoes alike; **mine carts** on rails; a **dark seam** where your echoes carry the light
+  - **The Drip Gallery**: wake the first rock over a spiked pit and get out from under it; its crash brings down the next one, and that one the last. Run the pillars before they crumble
+  - **The Crumble Shelf**: an echo holds the gate at the top while you climb shelves that break under anything
+  - **The Rails**: two carts over a long spiked pit. Ride the first and it brakes right under a loose rock
+  - **The Dark Seam**: past the lantern the floor drops into a short pit, and the rock above it only wakes once you're down there
+  - **The Tally Wall**: a quiet chamber, a lantern, and a few words from the voice
+  - **The Collapse**: the shaft caves in under you as you climb out
+  - Echo goal 2
+  - New achievements: **Keeping Count** and **One Mark Only** (clear Level 11 / clear it in one run without dying, within the echo goal), **Quick Feet** (fall through the false floor and get out from under the rock) and **Brake Check** (ride the cart into its brake and live)
+- **The game on phones** (GitHub releases v0.5 to v0.61, Android test builds):
+  - Touch controls: arrows or a floating stick, jump, an Interact button that only shows by a lever or portal, reset echoes and pause. Tap an echo icon to record, tap it again to stop, tap it while its echo is out to let it go. The phone's back button pauses
+  - A Controls screen (main menu and pause menu): movement style, button size and opacity, and drag the buttons wherever you want them
+  - Hints that name keyboard keys get touch wording on a phone
+  - A new app icon: Ren's hooded head
+  - Fixed the heavy lag from Level 2 on: every level used to run its traps and physics all the time; now only the level you're in (or can see) runs
+
+<h4 align = "center">Image Sample</h4>
+
+<img width="1152" height="648" alt="Level 11 - The Drip Gallery" src="docs/level_11/drip_gallery.png" />
+<img width="1152" height="648" alt="Level 11 - The Rails" src="docs/level_11/the_rails.png" />
+<img width="1152" height="648" alt="Level 11 - The Tally Wall" src="docs/level_11/tally_wall.png" />
+
+===========================================================================================
+<h2 align = "center"> 11/30/2026 </h2>
+===========================================================================================
+<h3 align = "center">Level 12: The Chimes (v0.7)</h3>
+
+- "update: added level 12 after level 11, playtest fixes for phones"
+- Level 11's exit portal now leads into Level 12: deeper caves, old mine galleries where someone hung bells. Near the end the surface breaks in, and the level ends out in the open, the way on to Level 13
+- New: **glowcaps**, springy glowing mushrooms that throw whatever lands on them high into the air (Ren and echoes both; an echo left standing on one keeps bouncing). Near the surface they grow as flowers
+- New: **chime bells**, hung where you can only touch them in passing. A bell rings for a couple of seconds and can't be struck again until it falls silent. A **bell gate** opens only while all of its bells ring together, so echoes have to ring the ones you can't reach in time
+- Eight sections:
+  - **The Seep**: a wall only a glowcap throws you over
+  - **The Bloom Beds**: glowcap posts and crumbling posts by turns over spikes, under a spiked ceiling: jump again in the air and you meet it
+  - **The First Chord**: a bell over a pit, a bell over a glowcap, a gate that wants both
+  - **The Terraces**: a climb of glowcaps and crumbling ledges, then "ring it and run": the bell over the last cap opens the doorway at the top for as long as it rings, past a bat
+  - **The Bell Tower**: three bells to be struck in order, low, middle, high; two echoes ring the first two and you ring the last one mid-jump on the way to the gate. A wrong order only gets a sour thud
+  - **The Peals**: three bell doors in a row, each opened by the bell over its own glowcap, with no rest between them
+  - **The Dim**: down a shaft into a dark chamber; only the glowcaps give any light
+  - **Daylight**: the rock gives way to outside ground and roots, the cave behind thins out to sky, and the cave comes down behind you as you run for the open
+- Echo goal 3
+- New achievements: **Ring Out** and **Not a Note Out of Place** (clear Level 12 / clear it in one run without dying, within the echo goal), **Perfect Pitch** (open the Bell Tower gate with all three bells struck within half a second) and **Change Ringer** (get through the Peals without falling)
+- Playtest fixes, from testing on phones:
+  - A loading screen (Ren running, a progress bar and tips) instead of a frozen menu while the game loads, and the load itself is faster
+  - A **fixed stick** option next to the floating one
+  - The Godot logo on startup is replaced by Ren's icon
+  - The guides' speech bubbles no longer name keyboard keys on a phone
+  - An **echo icon size** slider in Controls, since the echo icons are the record buttons on a phone
+
+<h4 align = "center">Image Sample</h4>
+
+<img width="1152" height="648" alt="Level 12 - The Bell Tower" src="docs/level_12/bell_tower.png" />
+<img width="1152" height="648" alt="Level 12 - The Peals" src="docs/level_12/the_peals.png" />
+<img width="1152" height="648" alt="Level 12 - Daylight" src="docs/level_12/daylight.png" />
+<img width="1152" height="648" alt="Phone - The Controls screen" src="docs/mobile/controls.png" />
+<img width="1152" height="648" alt="Phone - The loading screen" src="docs/mobile/loading.png" />

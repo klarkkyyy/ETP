@@ -125,7 +125,7 @@ func new_game() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
 	_reset_session()
 	active = true
-	get_tree().change_scene_to_file(INTRO)
+	Loading.go(INTRO)
 
 
 ## Resume: loads the game at the saved lantern.
@@ -194,7 +194,7 @@ func _load(data: Dictionary) -> void:
 	_pending = data
 	StoryDirector.cover.color.a = 1.0
 	StoryDirector.cover.show()
-	get_tree().change_scene_to_file(GAME)
+	Loading.go(GAME)  # game.tscn is big: a loading screen, not a frozen menu
 
 
 ## Back to the main menu (progress since the last lantern is not kept).

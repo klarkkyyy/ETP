@@ -56,8 +56,11 @@ var _run_deaths: int = 0
 var _run_time: float = 0.0
 
 var _hud: CanvasLayer
+var _row: HBoxContainer
 var _icons: Array[Panel] = []
 var _run_label: Label
+var _icon_scale := 1.0      # touch: the player's echo icon size (TouchControls)
+var _preview_icons := false # touch Controls screen: show every icon, over the menu
 
 
 func _ready() -> void:
@@ -171,8 +174,26 @@ func icon_rects() -> Dictionary:
 		return rects
 	for i in _icons.size():
 		if _icons[i].is_visible_in_tree():
-			rects[i] = _icons[i].get_global_rect().grow(6)
+			var r := _icons[i].get_global_rect()
+			r.size *= _row.scale  # get_global_rect leaves the row's scale out
+			rects[i] = r.grow(6)
 	return rects
+
+## Touch: echo icon size (1 = the PC size). The icons are the touch buttons
+## for recording, so the player can make them easier to hit.
+func set_icon_scale(value: float) -> void:
+	_icon_scale = value
+	if _row == null:
+		return
+	_row.scale = Vector2.ONE * value
+	_run_label.position.y = _row.position.y + 44.0 * value + 4.0
+
+## Touch Controls screen: every slot icon shown over the menu, so the size
+## change can be seen while choosing it.
+func set_icon_preview(on: bool) -> void:
+	_preview_icons = on
+	_hud.layer = 61 if on else 30  # over the Controls screen (58) and its preview (60)
+	_update_hud()
 
 func _handle_slot_press(slot: int) -> void:
 	if is_recording and active_slot == slot:
@@ -381,6 +402,7 @@ func _build_hud() -> void:
 	row.add_theme_constant_override("separation", 6)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hud.add_child(row)
+	_row = row
 	var shader := Shader.new()
 	shader.code = SILHOUETTE
 	for i in MAX_SLOTS:
@@ -424,6 +446,7 @@ func _build_hud() -> void:
 	_run_label.add_theme_constant_override("outline_size", 4)
 	_hud.add_child(_run_label)
 
+	set_icon_scale(_icon_scale)
 	_update_hud()
 
 func _set_icon_alpha(slot: int, alpha: float) -> void:
@@ -437,14 +460,14 @@ func _update_hud() -> void:
 	var any_unlocked := false
 	for i in MAX_SLOTS:
 		var box := _icons[i]
-		box.visible = GameManager.is_echo_unlocked(i + 1)
+		box.visible = _preview_icons or GameManager.is_echo_unlocked(i + 1)
 		any_unlocked = any_unlocked or box.visible
 		var spent := is_spent(i)
 		var style := box.get_theme_stylebox("panel") as StyleBoxFlat
 		style.border_color = USED_COLOR if spent else ICON_COLORS[i]
 		(box.get_child(1) as Label).add_theme_color_override("font_color", Color(0.5, 0.5, 0.55) if spent else Color(0.95, 0.95, 1.0))
 		_set_icon_alpha(i, 1.0)
-	_hud.visible = any_unlocked and is_instance_valid(player)
+	_hud.visible = _preview_icons or (any_unlocked and is_instance_valid(player))
 	if unlimited:
 		_run_label.text = "Echoes are free here"
 	elif _run_level != "":

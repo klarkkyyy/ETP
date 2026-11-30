@@ -34,6 +34,14 @@ const GRAVITY = 1100.0
 ## Another stalactite the crash of this one shakes loose (a chain of rocks
 ## where the next is out of reach once you stand on this one).
 @export var shakes: NodePath
+## When set (this node's coordinates), the rock ignores its column and wakes
+## only when Ren or an echo is inside this rect, e.g. the pit under a false
+## floor, so walking over the floor first doesn't set it off.
+@export var wake_zone: Rect2
+## Off: nothing walking under it wakes it, only shake() (a mine cart's brake).
+@export var wakes_itself: bool = true
+## Unlocked when Ren woke this rock himself and is still alive once it's down.
+@export var dodge_achievement: String = ""
 
 enum State { ARMED, SHAKING, FALLING, LANDED, GONE, GROWING }
 var state := State.ARMED
@@ -46,6 +54,7 @@ var _shape: CollisionShape2D
 var _dust: CPUParticles2D
 var _player: Node2D
 var _player_was_dead := false
+var _woke_ren := false    # Ren, not an echo, set it off this time
 
 
 func _ready() -> void:
@@ -128,7 +137,7 @@ func _physics_process(delta: float) -> void:
 		_player_was_dead = dead
 	match state:
 		State.ARMED:
-			if _something_below():
+			if wakes_itself and _something_below():
 				shake()
 		State.SHAKING:
 			_t -= delta
@@ -179,6 +188,9 @@ func shake() -> void:
 
 func _land() -> void:
 	SoundManager.play(SFX_LAND, -10, 1.3)
+	if dodge_achievement != "" and _woke_ren and _player and not _player.get("is_dead"):
+		Achievements.unlock(dodge_achievement)
+	_woke_ren = false
 	_dust.position = Vector2(0, fall_distance)
 	_dust.restart()
 	var next := get_node_or_null(shakes) if not shakes.is_empty() else null
@@ -205,6 +217,7 @@ func _crumble() -> void:
 ## Back on the ceiling, armed (Ren respawned).
 func reset() -> void:
 	state = State.ARMED
+	_woke_ren = false
 	_drop = 0.0
 	_vel = 0.0
 	_rock.visible = true
@@ -222,9 +235,18 @@ func _place() -> void:
 
 ## Ren or a playing echo in the column under the rock.
 func _something_below() -> bool:
+	if wake_zone.has_area():
+		if _player and not _player.get("is_dead") and wake_zone.has_point(to_local(_player.global_position)):
+			_woke_ren = true
+			return true
+		for e in get_tree().get_nodes_in_group("echo"):
+			if e.get("_is_active") and not e.get("_dying") and wake_zone.has_point(to_local((e as Node2D).global_position)):
+				return true
+		return false
 	var bottom := (length + reach) if reach > 0.0 else fall_distance
 	var half := width * 0.5 + 3.0
 	if _player and not _player.get("is_dead") and _in_column(_player.global_position, half, bottom):
+		_woke_ren = true
 		return true
 	for e in get_tree().get_nodes_in_group("echo"):
 		if e.get("_is_active") and not e.get("_dying") and _in_column((e as Node2D).global_position, half, bottom):

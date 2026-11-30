@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bubv2dgnut02e"]
 
 [ext_resource type="Texture2D" uid="uid://bi4vrxvpc3j38" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/TILESETS/caves_tileset.png" id="1_caves"]
 

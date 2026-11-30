@@ -1,7 +1,7 @@
 #touch_settings_screen.gd
 # The phone "Controls" screen, opened from the main menu and the pause menu
-# (only where TouchControls is on): arrows or stick for moving, button size,
-# button opacity, "Edit layout" (drag the buttons around, see
+# (only where TouchControls is on): arrows, a floating stick or a fixed stick
+# for moving, button size, button opacity, echo icon size, "Edit layout" (drag the buttons around, see
 # TouchControls.begin_edit) and a reset. The buttons themselves show behind
 # the panel the whole time, so every change can be seen right away.
 # Back / Esc / the phone's back button closes it.
@@ -18,6 +18,9 @@ var _opacity_slider: HSlider
 var _opacity_label: Label
 var _arrows: Button
 var _stick: Button
+var _fixed: Button
+var _echo_slider: HSlider
+var _echo_label: Label
 var _back: Button
 
 
@@ -42,11 +45,14 @@ func _ready() -> void:
 	styles.add_theme_constant_override("separation", 10)
 	var group := ButtonGroup.new()
 	_arrows = _toggle("Arrows", group)
-	_stick = _toggle("Stick", group)
+	_stick = _toggle("Floating stick", group)
+	_fixed = _toggle("Fixed stick", group)
 	_arrows.pressed.connect(func(): TouchControls.set_move_style(TouchControls.MOVE_ARROWS))
 	_stick.pressed.connect(func(): TouchControls.set_move_style(TouchControls.MOVE_STICK))
+	_fixed.pressed.connect(func(): TouchControls.set_move_style(TouchControls.MOVE_FIXED))
 	styles.add_child(_arrows)
 	styles.add_child(_stick)
+	styles.add_child(_fixed)
 	col.add_child(styles)
 
 	# size and opacity
@@ -58,6 +64,14 @@ func _ready() -> void:
 	_opacity_slider = opacity_row[0]
 	_opacity_label = opacity_row[1]
 	col.add_child(opacity_row[2])
+	# the echo icons top left are the record buttons on touch
+	var echo_row := _slider_row("Echo icons", TouchControls.ECHO_SIZE_RANGE)
+	_echo_slider = echo_row[0]
+	_echo_label = echo_row[1]
+	col.add_child(echo_row[2])
+	_echo_slider.value_changed.connect(func(v):
+		TouchControls.set_echo_size(v / 100.0)
+		_echo_label.text = "%d%%" % v)
 	_size_slider.value_changed.connect(func(v):
 		TouchControls.set_button_size(v / 100.0)
 		_size_label.text = "%d%%" % v)
@@ -88,7 +102,7 @@ func _ready() -> void:
 
 func _toggle(text: String, group: ButtonGroup) -> Button:
 	var b := MenuStyle.button(text)
-	b.custom_minimum_size = Vector2(130, 40)
+	b.custom_minimum_size = Vector2(150, 40)
 	b.toggle_mode = true
 	b.button_group = group
 	# the chosen one stays lit
@@ -147,7 +161,12 @@ func _refresh() -> void:
 	_size_label.text = "%d%%" % _size_slider.value
 	_opacity_slider.set_value_no_signal(roundf(TouchControls.opacity * 100))
 	_opacity_label.text = "%d%%" % _opacity_slider.value
-	(_stick if TouchControls.move_style == TouchControls.MOVE_STICK else _arrows).button_pressed = true
+	_echo_slider.set_value_no_signal(roundf(TouchControls.echo_size * 100))
+	_echo_label.text = "%d%%" % _echo_slider.value
+	match TouchControls.move_style:
+		TouchControls.MOVE_STICK: _stick.button_pressed = true
+		TouchControls.MOVE_FIXED: _fixed.button_pressed = true
+		_: _arrows.button_pressed = true
 
 
 func _edit_layout() -> void:

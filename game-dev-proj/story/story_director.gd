@@ -65,6 +65,13 @@ const ARRIVAL_BEATS := {
 		{"who": WARDEN, "text": "Out of the sewers, and into the rock under everything else. Nobody built these caves."},
 		{"who": WARDEN, "text": "The ceilings here are tired, Ren. Don't stand under them longer than you have to."},
 	],
+	# Level 11 exit -> Level 12: deeper caves, old galleries hung with bells.
+	"teleport_l12_in": [
+		{"who": HERO, "text": "Still rock. I thought the way out went up."},
+		{"who": WARDEN, "text": "It does. Eventually. Listen."},
+		{"who": HERO, "text": "...Bells?"},
+		{"who": WARDEN, "text": "The old galleries. Whoever dug them hung bells, to call to each other in the dark."},
+	],
 }
 
 const BOSS_BEATS := {
@@ -96,6 +103,19 @@ const EVENT_BEATS := {
 		{"who": HERO, "text": "Counting what?"},
 		{"who": WARDEN, "text": "...Tries. I stopped counting after a while."},
 		{"who": WARDEN, "text": "The way up won't hold for long. When it starts to go, don't stop."},
+	],
+	# Level 12: the first bell gate.
+	"chimes": [
+		{"who": HERO, "text": "Who rings them now?"},
+		{"who": WARDEN, "text": "Whoever needs a door open. That gate listens for every bell at once."},
+		{"who": WARDEN, "text": "You can't ring them all yourself. Your echoes can."},
+	],
+	# Level 12's end: the surface has broken into the cave, and there's sky.
+	"surface": [
+		{"who": HERO, "text": "Is that... sky? Real sky?"},
+		{"who": WARDEN, "text": "Real enough to miss. The Reach remembers it for you."},
+		{"who": HERO, "text": "Flowers, too. Mom grew ones like these, by the back door."},
+		{"who": WARDEN, "text": "...Keep going, Ren. Don't stop to look at them."},
 	],
 	# Boss 2: just before the Overseer wakes and the chase begins.
 	"overseer": [
