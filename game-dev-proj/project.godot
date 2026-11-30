@@ -39,7 +39,7 @@ project/assembly_name="gameDevProj"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
+enabled=PackedStringArray()
 
 [global_group]
 
