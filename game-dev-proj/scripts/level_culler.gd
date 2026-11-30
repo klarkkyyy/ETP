@@ -37,6 +37,13 @@ func _ready() -> void:
 	process_priority = 1000            # after the camera, so what it sees is drawn
 	GameManager.player_teleported.connect(func(_a, _b): _update.call_deferred())
 
+## The loading screen (loading_screen.gd): 0 while game.tscn's levels are
+## still settling after it loads, rising to 1 once they're all in place.
+func settle_progress() -> float:
+	if _game == null:
+		return 0.0
+	return 1.0 - float(_settle) / SETTLE_FRAMES
+
 func _physics_process(_delta: float) -> void:
 	if _game != null and _settle > 0:
 		_settle -= 1

@@ -55,6 +55,7 @@ var _pushing := false
 var _wall_jump_timer := 0.0
 var _jump_buffer_timer := 0.0
 var _coyote_timer := 0.0
+var _launch := 0.0   # a bloom's throw, as player.gd
 
 ## A phantom has played its moves to the end (make_phantom).
 signal played
@@ -262,6 +263,11 @@ func _step(f: Dictionary, delta: float) -> void:
 	_was_on_floor = b.is_on_floor()
 	b.floor_snap_length = 10.0 if b.is_on_floor() and _jump_buffer_timer <= 0.0 else 0.0
 
+	if _launch < 0.0:
+		b.velocity.y = _launch
+		b.floor_snap_length = 0.0
+		_launch = 0.0
+
 	# Ren pushing it shoves it along on top of its own running, for this frame
 	var push := _push_from_player()
 	b.velocity.x += push
@@ -277,6 +283,10 @@ func _step(f: Dictionary, delta: float) -> void:
 		var collider = b.get_slide_collision(i).get_collider()
 		if is_instance_valid(collider) and collider.is_in_group("box") and collider.is_on_wall():
 			b.velocity.x = 0.0   # a pinned crate stops it, as it stops Ren
+
+## Thrown straight up as it next moves: a bloom (traps/bloom.gd).
+func launch(speed: float) -> void:
+	_launch = speed
 
 ## Ren walking into its side on the same floor pushes it (solid echoes).
 ## Returns the push's speed this frame. The echo needn't be on the floor

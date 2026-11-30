@@ -34,15 +34,10 @@
 [ext_resource type="Texture2D" uid="uid://dm1j0s7fddkuq" path="res://assets/platformer_metroidvania asset pack v1.01/platformer_metroidvania asset pack v1.01/herochar sprites(new)/herochar_idle_anim_strip_4.png" id="25_5cbs1"]
 [ext_resource type="Script" uid="uid://bmvk46guvchkp" path="res://scripts/camera_follow_zone.gd" id="25_ujt7e"]
 [ext_resource type="PackedScene" uid="uid://db3fs2ytxo1n" path="res://scenes/falling_platform.tscn" id="26_h1nvv"]
-[ext_resource type="Script" uid="uid://8vmykixs6pyu" path="res://moving_platform.gd" id="26_ikqub"]
 [ext_resource type="Texture2D" uid="uid://c6hcvvvbv1g4n" path="res://assets/platformer_metroidvania asset pack v1.01/platformer_metroidvania asset pack v1.01/herochar sprites(new)/herochar_jump_down_anim_strip_3.png" id="26_mv6lu"]
 [ext_resource type="Texture2D" uid="uid://2xjjd7i2h645" path="res://assets/platformer_metroidvania asset pack v1.01/platformer_metroidvania asset pack v1.01/herochar sprites(new)/herochar_jump_up_anim_strip_3.png" id="27_sa5om"]
-[ext_resource type="Texture2D" uid="uid://o0gyaaduj6p3" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Traps/ground_spikes_static.png" id="28_aqvkm"]
-[ext_resource type="Script" uid="uid://bvrmb5k81t47d" path="res://scripts/teleport_b.gd" id="28_d2kut"]
 [ext_resource type="Texture2D" uid="uid://cmmtl6447s1is" path="res://assets/platformer_metroidvania asset pack v1.01/platformer_metroidvania asset pack v1.01/herochar sprites(new)/herochar_pushing_foward_anim_strip_6.png" id="28_twra1"]
 [ext_resource type="Texture2D" uid="uid://bulsbfq7c0psf" path="res://assets/platformer_metroidvania asset pack v1.01/platformer_metroidvania asset pack v1.01/herochar sprites(new)/herochar_run_anim_strip_6.png" id="29_7rdwf"]
-[ext_resource type="Texture2D" uid="uid://brnm43vh84u17" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.6/props/teleport_stone_with_effect.png" id="29_d2kut"]
-[ext_resource type="Script" uid="uid://ditus7c382q1v" path="res://spike.gd" id="29_snx7r"]
 [ext_resource type="Texture2D" uid="uid://bvulsalaytf2d" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/boss room/bg_00_boss_room.png" id="30_ilpwg"]
 [ext_resource type="Texture2D" uid="uid://cr5bu4pxt2en5" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/boss room/bg_01_boss_room.png" id="31_2g653"]
 [ext_resource type="Texture2D" uid="uid://d0qknlct3w5lo" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/library/tileset_library.png" id="32_1fd23"]
@@ -201,9 +196,10 @@
 [ext_resource type="PackedScene" uid="uid://6q78jeb8dgte" path="res://levels/level_8.tscn" id="208_lvl8"]
 [ext_resource type="PackedScene" uid="uid://b0ofwufdg7mxd" path="res://levels/level_9.tscn" id="209_lvl9"]
 [ext_resource type="PackedScene" path="res://levels/level_10.tscn" id="210_6vp0y"]
-[ext_resource type="PackedScene" path="res://levels/level_2_stacks.tscn" id="212_lvl2"]
 [ext_resource type="PackedScene" uid="uid://bkpslohn7t7cb" path="res://levels/boss_2.tscn" id="211_boss2"]
+[ext_resource type="PackedScene" path="res://levels/level_2_stacks.tscn" id="212_lvl2"]
 [ext_resource type="PackedScene" path="res://levels/level_11.tscn" id="213_lvl11"]
+[ext_resource type="PackedScene" path="res://levels/level_12.tscn" id="214_lvl12"]
 [ext_resource type="Script" uid="uid://d3hbty500qum7" path="res://scripts/switch_platforms.gd" id="300_swplat"]
 [ext_resource type="Script" uid="uid://bmxa30lbw0ysj" path="res://spike_trap/all_pads_trigger.gd" id="all_pads_trigger"]
 [ext_resource type="Script" uid="uid://qeaiikbwiqc3" path="res://scripts/darkness.gd" id="darkness_script"]
@@ -1417,73 +1413,6 @@ size = Vector2(253, 99)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32c6u"]
 size = Vector2(464, 77)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_idv88"]
-size = Vector2(16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gvg12"]
-atlas = ExtResource("29_d2kut")
-region = Rect2(0, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qc6ov"]
-atlas = ExtResource("29_d2kut")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a7gts"]
-atlas = ExtResource("29_d2kut")
-region = Rect2(32, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rsl3e"]
-atlas = ExtResource("29_d2kut")
-region = Rect2(48, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o51jq"]
-atlas = ExtResource("29_d2kut")
-region = Rect2(64, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ohhyw"]
-atlas = ExtResource("29_d2kut")
-region = Rect2(80, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ylegh"]
-atlas = ExtResource("29_d2kut")
-region = Rect2(96, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_73y2x"]
-atlas = ExtResource("29_d2kut")
-region = Rect2(112, 0, 16, 16)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_akdic"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gvg12")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qc6ov")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a7gts")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rsl3e")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o51jq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ohhyw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ylegh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_73y2x")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 6.2
-}]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_gsn8u"]
 atlas = ExtResource("21_h1ruc")
 region = Rect2(16, 0, 16, 16)
@@ -1915,27 +1844,6 @@ size = Vector2(3719.75, 687.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8uugn"]
 size = Vector2(423, 231)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r811m"]
-size = Vector2(451.4, 256)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l2ledge"]
-size = Vector2(26, 6)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fb1su"]
-size = Vector2(31, 21.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5dxco"]
-size = Vector2(451.4, 256)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h42iq"]
-size = Vector2(61, 329)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vdifd"]
-size = Vector2(970, 334)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l2floor"]
-size = Vector2(973, 91)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cewuy"]
 size = Vector2(2214, 699)
@@ -25118,8 +25026,6 @@ shape = SubResource("RectangleShape2D_0d1sk")
 [node name="Teleport" parent="level 1/roomSections/room3" unique_id=1270600626 instance=ExtResource("153_gx38i")]
 position = Vector2(168, -217)
 collision_mask = 2
-this_id = "teleport_a"
-destination_id = "teleport_b"
 
 [node name="Portal" parent="level 1/roomSections/room3" unique_id=1639456268 instance=ExtResource("153_gx38i")]
 position = Vector2(3465, -747)
@@ -26470,6 +26376,9 @@ position = Vector2(948, -7490)
 
 [node name="Level_11" parent="." unique_id=1110211011 instance=ExtResource("213_lvl11")]
 position = Vector2(20000, -9600)
+
+[node name="Level_12" parent="." unique_id=1220212012 instance=ExtResource("214_lvl12")]
+position = Vector2(24000, -9600)
 
 [connection signal="body_entered" from="start/TitleTrigger" to="start/TitleTrigger" method="_on_body_entered"]
 [connection signal="body_entered" from="start/TitleTrigger" to="start/CanvasLayer2" method="_on_title_trigger_body_entered"]

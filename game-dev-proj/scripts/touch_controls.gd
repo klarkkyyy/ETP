@@ -1,6 +1,7 @@
 # touch_controls.gd (autoload "TouchControls")
-# On-screen controls for phones. Movement is either two arrows (slide a thumb
-# between them) or a floating stick (left / right only), the player's choice.
+# On-screen controls for phones. Movement is two arrows (slide a thumb
+# between them), a floating stick or a fixed stick (left / right only), the
+# player's choice.
 # Jump, with an Interact button that only shows while Ren stands at a lever
 # or teleport, "reset all echoes" (R), and pause (Esc); the phone's back
 # button pauses too. The echo icons top left (echoes.gd's HUD) are tapped
@@ -11,7 +12,8 @@
 # The buttons hide whenever the player can't move: dialogue, cutscenes,
 # pause and level-clear screens, menus. While a dialogue box or the opening
 # story shows, a tap anywhere advances it (as Enter does).
-# Player settings (size, opacity, arrows / stick, where each button sits) are
+# Player settings (size, opacity, arrows / stick, echo icon size, where each
+# button sits) are
 # kept in user://touch_controls.cfg; touch_settings_screen.gd edits them, and
 # begin_edit() lets the player drag the buttons around.
 # Shows on phones / touchscreens. To try it on PC: run with `-- --touch`, or
@@ -29,7 +31,12 @@ const LAYER_PREVIEW = 60  # over the pause menu and the settings screen (58)
 const SIZE_RANGE = Vector2(0.6, 1.6)
 const OPACITY_RANGE = Vector2(0.2, 1.0)
 const MOVE_ARROWS = "arrows"
-const MOVE_STICK = "stick"
+const MOVE_STICK = "stick"        # floating: re-centres under the thumb
+const MOVE_FIXED = "fixed_stick"  # stays where it is drawn
+const MOVE_STYLES = [MOVE_ARROWS, MOVE_STICK, MOVE_FIXED]
+## Echo HUD icons (the record buttons on touch), as a scale of the PC size.
+const ECHO_SIZE_RANGE = Vector2(1.0, 2.0)
+const ECHO_SIZE_DEFAULT := 1.4  # the PC-sized icons are small under a thumb
 
 var enabled: bool = OS.has_feature("mobile") or DisplayServer.is_touchscreen_available() \
 		or OS.get_cmdline_user_args().has("--touch") \
@@ -39,6 +46,7 @@ var enabled: bool = OS.has_feature("mobile") or DisplayServer.is_touchscreen_ava
 var button_size := 1.0
 var opacity := 0.85
 var move_style := MOVE_ARROWS
+var echo_size := ECHO_SIZE_DEFAULT
 var _positions := {}  # control name -> Vector2 as a fraction of the screen; missing = default
 
 var _root: Node2D
@@ -62,6 +70,7 @@ func _ready() -> void:
 		return
 	get_tree().node_added.connect(TouchHints.adapt)   # key hints -> touch wording
 	_load_settings()
+	Echoes.set_icon_scale(echo_size)
 	_root = Node2D.new()
 	add_child(_root)
 	var left := _make_button("left", 56, ButtonFace.Glyph.LEFT, Vector2(150, 200))
@@ -133,10 +142,11 @@ func _apply() -> void:
 		var margin := _reach(control) / 1.2 + 4.0  # keep big buttons fully on screen
 		node.position = node.position.clamp(Vector2(margin, margin), s - Vector2(margin, margin))
 	_root.modulate.a = opacity
-	var stick := move_style == MOVE_STICK
+	var stick := move_style != MOVE_ARROWS
 	_controls["left"].visible = not stick
 	_controls["right"].visible = not stick
 	_controls["stick"].visible = stick
+	_controls["stick"].set("fixed", move_style == MOVE_FIXED)
 	if stick:
 		Input.action_release("left")
 		Input.action_release("right")
@@ -149,7 +159,9 @@ func _load_settings() -> void:
 		return
 	button_size = clampf(cfg.get_value("touch", "size", button_size), SIZE_RANGE.x, SIZE_RANGE.y)
 	opacity = clampf(cfg.get_value("touch", "opacity", opacity), OPACITY_RANGE.x, OPACITY_RANGE.y)
-	move_style = MOVE_STICK if cfg.get_value("touch", "move_style", move_style) == MOVE_STICK else MOVE_ARROWS
+	var style = cfg.get_value("touch", "move_style", move_style)
+	move_style = style if style in MOVE_STYLES else MOVE_ARROWS
+	echo_size = clampf(cfg.get_value("touch", "echo_size", echo_size), ECHO_SIZE_RANGE.x, ECHO_SIZE_RANGE.y)
 	var saved = cfg.get_value("touch", "positions", {})
 	if saved is Dictionary:
 		for control in saved:
@@ -161,6 +173,7 @@ func _save_settings() -> void:
 	cfg.set_value("touch", "size", button_size)
 	cfg.set_value("touch", "opacity", opacity)
 	cfg.set_value("touch", "move_style", move_style)
+	cfg.set_value("touch", "echo_size", echo_size)
 	cfg.set_value("touch", "positions", _positions)
 	cfg.save(SETTINGS_PATH)
 
@@ -174,16 +187,23 @@ func set_opacity(value: float) -> void:
 	_apply()
 	_save_settings()
 
+func set_echo_size(value: float) -> void:
+	echo_size = clampf(value, ECHO_SIZE_RANGE.x, ECHO_SIZE_RANGE.y)
+	Echoes.set_icon_scale(echo_size)
+	_save_settings()
+
 func set_move_style(style: String) -> void:
 	move_style = style
 	_apply()
 	_save_settings()
 
-## Back to the default layout, size and opacity (keeps arrows / stick).
+## Back to the default layout, sizes and opacity (keeps arrows / stick).
 func reset_layout() -> void:
 	_positions.clear()
 	button_size = 1.0
 	opacity = 0.85
+	echo_size = ECHO_SIZE_DEFAULT
+	Echoes.set_icon_scale(echo_size)
 	_apply()
 	_save_settings()
 
@@ -199,6 +219,7 @@ func set_preview(on: bool) -> void:
 	for control in _actions:
 		(_controls[control] as TouchScreenButton).action = "" if on else _actions[control]
 	_controls["stick"].set("inert", on)
+	Echoes.set_icon_preview(on)
 	if on:
 		_controls["interact"].visible = true
 	_root.visible = on or _can_play()
@@ -396,13 +417,16 @@ func _tap_action(action: String) -> void:
 	Input.parse_input_event(release)
 
 
-## Floating left / right stick: a thumb landing near it re-centres it under
-## the thumb, then sliding past a small dead zone holds left or right at full
-## strength (like the arrows; no half-speed walking). Up / down is ignored.
-## Sliding far keeps dragging the centre along, so turning around is quick.
+## Left / right stick. Floating: a thumb landing near it re-centres it under
+## the thumb, and sliding far keeps dragging the centre along, so turning
+## around is quick. Fixed: it stays put, and where the thumb is against its
+## centre is the direction, from the first touch on. Either way, past a small
+## dead zone it holds left or right at full strength (like the arrows; no
+## half-speed walking). Up / down is ignored.
 class MoveStick extends Node2D:
 	var radius := 64.0
 	var inert := false
+	var fixed := false
 	var _index := -1
 	var _centre := Vector2.ZERO  # in the parent's space while held
 	var _knob_x := 0.0
@@ -417,14 +441,16 @@ class MoveStick extends Node2D:
 		if event is InputEventScreenTouch:
 			if event.pressed and _index == -1 and event.position.distance_to(position) <= r * 1.6:
 				_index = event.index
-				_centre = event.position
-				_set_knob(0.0)
+				_centre = position if fixed else event.position
+				_set_knob(clampf((event.position.x - _centre.x) / r, -1.0, 1.0))
 				get_viewport().set_input_as_handled()
 			elif not event.pressed and event.index == _index:
 				_let_go()
 		elif event is InputEventScreenDrag and event.index == _index:
 			var dx: float = event.position.x - _centre.x
-			if absf(dx) > r:  # drag the centre along
+			if fixed:
+				dx = clampf(dx, -r, r)
+			elif absf(dx) > r:  # drag the centre along
 				_centre.x = event.position.x - signf(dx) * r
 				dx = signf(dx) * r
 			_set_knob(dx / r)

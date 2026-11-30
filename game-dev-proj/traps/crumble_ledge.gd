@@ -14,7 +14,14 @@ const T = 16.0
 
 @export var tiles: int = 3
 @export var delay: float = 0.45
+## 0 = it stays gone until Ren respawns (a false floor over a pit he could
+## otherwise be shut into).
 @export var respawn: float = 3.0
+## Its art: a sheet with a one-tile-tall run (left cap, middle, right cap
+## columns on `art_row`). Empty = the cave tileset (Level 11).
+@export var art_texture: Texture2D
+@export var art_cols: Vector3i = Vector3i(9, 10, 12)
+@export var art_row: int = 1
 
 enum State { SOLID, CRACKING, GONE }
 var state := State.SOLID
@@ -39,17 +46,17 @@ func _ready() -> void:
 	_art = Node2D.new()
 	_art.z_index = -9
 	add_child(_art)
-	var tex: Texture2D = load(CAVES)
+	var tex: Texture2D = art_texture if art_texture else load(CAVES)
 	for i in tiles:
-		# the tileset's one-tile run: left cap (9, 1), middle (10, 1), right cap (12, 1)
-		var col := 10 if (i > 0 and i < tiles - 1) else (9 if i == 0 else 12)
+		# the sheet's one-tile run: left cap, middle, right cap (caves: 9, 10, 12 on row 1)
+		var col := art_cols.y if (i > 0 and i < tiles - 1) else (art_cols.x if i == 0 else art_cols.z)
 		if tiles == 1:
-			col = 10
+			col = art_cols.y
 		var s := Sprite2D.new()
 		s.texture = tex
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		s.region_enabled = true
-		s.region_rect = Rect2(col * T, T, T, T)
+		s.region_rect = Rect2(col * T, art_row * T, T, T)
 		s.centered = false
 		s.position = Vector2(-w * 0.5 + i * T, 0)
 		_art.add_child(s)
@@ -85,7 +92,7 @@ func _physics_process(delta: float) -> void:
 				_break()
 		State.GONE:
 			_t -= delta
-			if _t <= 0.0 and not _blocked():
+			if respawn > 0.0 and _t <= 0.0 and not _blocked():
 				_restore()
 
 

@@ -2,8 +2,9 @@
 # On touch screens the in-world hints shouldn't talk about keys. TouchControls
 # calls `adapt` for every node that enters the tree (so levels rebuilt by
 # Retry are covered too): keyboard key pictures and the "/" between them are
-# hidden, and hint labels that name keys get touch wording. Dialogue lines go
-# through `text` as well (story/dialogue_box.gd).
+# hidden, and hint labels that name keys get touch wording. Dialogue lines and the
+# guides' speech bubbles go through `text` as well
+# (story/dialogue_box.gd, story/speech_bubble.gd).
 class_name TouchHints
 
 const KEY_ART := "res://assets/keys/"
@@ -14,6 +15,7 @@ const LABELS := {
 	"   for\n2nd Echo": "Tap the 2nd\necho icon",
 	"Clear Echoe/s": "↻ ALL clears echoes",
 	"Out of echoes?\n[R] clears them all.": "Out of echoes?\n↻ ALL clears them all.",
+	"Lost? F takes you back to the last one.": "Lost? Pause, then \"Back to last lantern\".",
 	"[1] [2] [3]: walk to a pad, wait there, stop": "Tap an echo icon, walk to a pad, wait, tap it again",
 	"Pull it, then climb before the water does.\nOut of echoes? Shift + 1-3 lets one go.":
 		"Pull it, then climb before the water does.\nOut of echoes? Tap a used echo icon to let it go.",

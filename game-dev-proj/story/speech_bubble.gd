@@ -51,6 +51,8 @@ func _process(_delta: float) -> void:
 
 ## Shows `text` over `who` in their colour until it's been read (or cut).
 func say(who: Node2D, text: String, color: Color) -> void:
+	if TouchControls.enabled:
+		text = TouchHints.text(text)  # the guides name keys too ("E.", "F takes you back")
 	_target = who
 	(_label.get_theme_stylebox("normal") as StyleBoxFlat).border_color = color
 	_label.text = text
