@@ -16,7 +16,6 @@
 [ext_resource type="PackedScene" path="res://drop_enemy/bateye.tscn" id="14_c7jkg"]
 [ext_resource type="PackedScene" path="res://traps/crusher.tscn" id="15_g1ryd"]
 [ext_resource type="Script" uid="uid://bmxa30lbw0ysj" path="res://spike_trap/all_pads_trigger.gd" id="17_egco7"]
-[ext_resource type="PackedScene" path="res://drop_enemy/ratto.tscn" id="18_evty8"]
 [ext_resource type="PackedScene" path="res://drop_enemy/spike_slug.tscn" id="19_jvg3e"]
 [ext_resource type="PackedScene" path="res://traps/trap_door.tscn" id="21_h6ykk"]
 [ext_resource type="Script" uid="uid://8vmykixs6pyu" path="res://moving_platform.gd" id="22_8ybhb"]
@@ -748,7 +747,7 @@ swing_deg = 55
 rod_up = 86
 
 [node name="SavePointMid" parent="S1_Rampart" unique_id=12878428 instance=ExtResource("4_wyj1r")]
-position = Vector2(1016, 173)
+position = Vector2(1038, 172)
 
 [node name="DoorSpike_66" parent="S1_Rampart" unique_id=12981375 instance=ExtResource("7_nf5iv")]
 position = Vector2(1064, 220)
@@ -805,13 +804,8 @@ swing_deg = 34
 period = 2.2
 phase = 0.25
 
-[node name="Ratto" parent="S1_Rampart" unique_id=14628527 instance=ExtResource("18_evty8")]
-position = Vector2(1344, 176)
-patrol_left = -96
-patrol_right = 96
-
 [node name="Slug" parent="S1_Rampart" unique_id=14731474 instance=ExtResource("19_jvg3e")]
-position = Vector2(1444, 176)
+position = Vector2(1463, 191)
 patrol_left = -72
 patrol_right = 72
 
