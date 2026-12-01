@@ -23,6 +23,8 @@ const LEVELS = [
 	{"id": "boss_2", "label": "BOSS 2", "level": "Boss_2", "goal": true},
 	{"id": "level_11", "label": "LEVEL 11", "level": "Level_11", "goal": true},
 	{"id": "level_12", "label": "LEVEL 12", "level": "Level_12", "goal": true},
+	{"id": "level_13", "label": "LEVEL 13", "level": "Level_13", "goal": true},
+	{"id": "level_14", "label": "LEVEL 14", "level": "Level_14"},
 ]
 
 ## game.tscn's top-level node for each level -> level id ("tutorial" for the
@@ -33,7 +35,7 @@ const ROOTS = {
 	"Level_4": "level_4", "Level_5": "level_5", "Level_6": "level_6",
 	"Level_7": "level_7", "Level_8": "level_8", "Level_9": "level_9",
 	"Level_10": "level_10", "Boss_2": "boss_2", "Level_11": "level_11",
-	"Level_12": "level_12",
+	"Level_12": "level_12", "Level_13": "level_13", "Level_14": "level_14",
 }
 
 static func entry(id: String) -> Dictionary:

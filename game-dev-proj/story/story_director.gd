@@ -72,6 +72,16 @@ const ARRIVAL_BEATS := {
 		{"who": HERO, "text": "...Bells?"},
 		{"who": WARDEN, "text": "The old galleries. Whoever dug them hung bells, to call to each other in the dark."},
 	],
+	# Level 12 exit -> Level 13: out of the cave, under the sky it ended with.
+	"teleport_l13_in": [
+		{"who": HERO, "text": "Wind. I can feel wind."},
+		{"who": WARDEN, "text": "Enjoy it. It won't last."},
+	],
+	# Level 13's floor gave way -> Level 14: down into the castle's insides.
+	"teleport_l14_in": [
+		{"who": HERO, "text": "Banners. Armour. Someone lived down here."},
+		{"who": WARDEN, "text": "Someone kept it. Mind your step, Ren. Nothing here wants you to stay."},
+	],
 }
 
 const BOSS_BEATS := {
@@ -116,6 +126,16 @@ const EVENT_BEATS := {
 		{"who": WARDEN, "text": "Real enough to miss. The Reach remembers it for you."},
 		{"who": HERO, "text": "Flowers, too. Mom grew ones like these, by the back door."},
 		{"who": WARDEN, "text": "...Keep going, Ren. Don't stop to look at them."},
+	],
+	# Level 13: the first crack in the sky.
+	"crack": [
+		{"who": HERO, "text": "The sky... it cracked."},
+		{"who": WARDEN, "text": "It was never sky. The Reach paints what you miss the most."},
+	],
+	# Level 13's end: the dome is bare stone, and the floor is about to go.
+	"dome": [
+		{"who": HERO, "text": "So there's no way out up here."},
+		{"who": WARDEN, "text": "There never was. The way up goes down first. It always has."},
 	],
 	# Boss 2: just before the Overseer wakes and the chase begins.
 	"overseer": [

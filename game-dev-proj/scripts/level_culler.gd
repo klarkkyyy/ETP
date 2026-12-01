@@ -7,7 +7,9 @@
 # world) and hidden.
 #
 # A level here is any top-level node of game.tscn with a "Depth" child
-# (scripts/parallax_region.gd), whose `area` already marks the level's extent.
+# (scripts/parallax_region.gd), whose `area` already marks the level's extent
+# (or, for Levels 11 on, a "Depth" scene holding that region), or else a
+# "Level_N" node with Ground tiles, which mark it instead.
 # The levels that live directly in game.tscn (tutorial, level 1, boss) have
 # none and always run.
 extends Node
@@ -90,11 +92,26 @@ func _area_of(level: Node) -> Variant:
 	var key := String(level.name)
 	if _areas.has(key):
 		return _areas[key]
-	var depth := level.get_node_or_null("Depth") as Node2D
-	if not (level is Node2D) or depth == null or not ("area" in depth):
+	if not (level is Node2D):
 		_areas[key] = null
 		return null
-	var a: Rect2 = depth.area
-	var r := Rect2(depth.to_global(a.position), Vector2.ZERO).expand(depth.to_global(a.end))
-	_areas[key] = r.grow(MARGIN)
-	return _areas[key]
+	var depth := level.get_node_or_null("Depth") as Node2D
+	# Levels 11 on keep their background in a scene of its own: the instance is
+	# named "Depth" and the region (with its `area`) is its "Depth" child.
+	if depth != null and not ("area" in depth):
+		depth = depth.get_node_or_null("Depth") as Node2D
+	if depth != null and "area" in depth:
+		var a: Rect2 = depth.area
+		var r := Rect2(depth.to_global(a.position), Vector2.ZERO).expand(depth.to_global(a.end))
+		_areas[key] = r.grow(MARGIN)
+		return _areas[key]
+	# No background region (Level 14, built by hand): a "Level_N" level is as
+	# big as its Ground tiles.
+	var ground := level.get_node_or_null("Ground") as TileMapLayer
+	if String(level.name).begins_with("Level_") and ground != null and ground.get_used_rect().has_area():
+		var cells := ground.get_used_rect()
+		var r := Rect2(ground.to_global(ground.map_to_local(cells.position) - Vector2(8, 8)), Vector2.ZERO) 			.expand(ground.to_global(ground.map_to_local(cells.end) - Vector2(8, 8)))
+		_areas[key] = r.grow(MARGIN)
+		return _areas[key]
+	_areas[key] = null
+	return null

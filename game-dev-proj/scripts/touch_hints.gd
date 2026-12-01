@@ -19,6 +19,8 @@ const LABELS := {
 	"[1] [2] [3]: walk to a pad, wait there, stop": "Tap an echo icon, walk to a pad, wait, tap it again",
 	"Pull it, then climb before the water does.\nOut of echoes? Shift + 1-3 lets one go.":
 		"Pull it, then climb before the water does.\nOut of echoes? Tap a used echo icon to let it go.",
+	"Two gaps in the roof.\nR lets your old echoes go.": "Two gaps in the roof.\nTap a used echo icon to let it go.",
+	"An echo on each pad.\nOut of echoes? R clears them all.": "An echo on each pad.\nOut of echoes? ↻ ALL clears them all.",
 }
 
 ## Parts of other texts (dialogue, exit hints) swapped on touch.

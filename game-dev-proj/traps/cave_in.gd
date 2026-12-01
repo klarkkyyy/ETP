@@ -66,7 +66,9 @@ func _physics_process(delta: float) -> void:
 	var px := at.x
 	match state:
 		State.WAITING:
-			if px > trigger_x:
+			# only from inside its own stretch: Ren off in a level further right
+			# in the world (past end_x) mustn't set it going
+			if px > trigger_x and px < end_x + 64.0 and at.y > top and at.y < bottom:
 				state = State.ARMED
 				_t = grace
 				visible = true
@@ -85,7 +87,7 @@ func _physics_process(delta: float) -> void:
 			if front >= end_x:
 				state = State.DONE
 				_stones.emitting = false
-			if px < front - 4.0 and at.y > top and at.y < bottom and _player.has_method("die"):
+			if px < front - 4.0 and px > start_x - 400.0 and at.y > top and at.y < bottom and _player.has_method("die"):
 				_player.die()
 	_stones.position = Vector2(front, (top + bottom) * 0.5)
 	queue_redraw()

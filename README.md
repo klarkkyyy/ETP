@@ -434,3 +434,41 @@
 <img width="1152" height="648" alt="Level 12 - Daylight" src="docs/level_12/daylight.png" />
 <img width="1152" height="648" alt="Phone - The Controls screen" src="docs/mobile/controls.png" />
 <img width="1152" height="648" alt="Phone - The loading screen" src="docs/mobile/loading.png" />
+
+===========================================================================================
+<h2 align = "center"> 12/1/2026 </h2>
+===========================================================================================
+<h3 align = "center">Levels 13 & 14: False Dawn and The Descent (v0.8)</h3>
+
+- "update: added level 13 and level 14, lag fix, two new secrets"
+- **Level 13: False Dawn.** Level 12 came out of the caves under a dusk sky; Level 13 crosses that open ground through the overgrown ruins of an old outer wall, and the sky gives itself away: first cracks, then pieces of it falling, then whole showers, until it's plainly a painted dome with stone behind it. The floor gives way at the end, down into Level 14
+- New: **sky shards**. A crack glows and a shadow grows on the ground, then a shard drops. An echo stops one on its head, so an echo left standing under a crack keeps everything below it dry
+- New: **gratings** in the ruined wall-walks: floors you and your echoes stand on, that the shards fall straight through
+- Ten sections:
+  - **The Cave Mouth**: out of the cave under the last of the rock
+  - **The Overgrown Gate**: flowers and crumbling stones over spikes, under a thorny arch
+  - **The Watchtower**: a two-screen climb up the outside of a ruined tower
+  - **The First Crack**: shards on a beat, then a flower right under one
+  - **The Lift**: a shower too thick to get through, over the only place to wait for a slow platform: leave an echo on the grating in a lull and wait under it
+  - **The Throw**: the same, standing up: a flower in a pit under a shower
+  - **The Long Shower**: a slow ferry under a roof with two gratings, their lulls apart: one echo on each
+  - **Under the Dome**: the sky peels away to stone; shards on every beat, crumbling stones, a withered flower, and the way behind you coming down
+  - **The Floor Gives Way** and **The Deep**: down through the ruin's broken floors to the gate into Level 14
+- Echo goal 4
+- **Level 14: The Descent**, by German: the castle's insides. Pendulums and axes over the ramparts, a shaft of blades and spears, a vault of crushers, a tide of rising spikes, two gates that open only while an echo holds each of their pads, an arena, a cellar of crushers and a last stretch of trap doors. Now with its own parallax background (it starts in front of the same stone Level 13 ends on), fixed-screen rooms like every other level, and steps in front of the two floating ledges
+- New achievements: **False Dawn** and **Not Fooled** (clear Level 13 / clear it in one run without dying, within the echo goal), **No Umbrella** (get through Level 13's first two shelters with no echo out), **Weathered the Storm** (cross the dome without falling), and **Nothing Left Undone**, the first **Impossible** one: unlock every other achievement
+- Two new secrets, each with a chest and a hidden achievement: one under Level 1's first room, one behind a wall in Level 14
+- Fixes:
+  - **Lag**: from Level 11 on, every level was running at once wherever you were; now only the one you're in does (about twice the frame rate)
+  - The clouds and mountains at the end of Level 12 no longer show a hard line where the art repeats
+  - Holes in Level 12's surface walls are filled in
+  - No keyboard keys named in hints on a phone
+
+<h4 align = "center">Image Sample</h4>
+
+<img width="1152" height="648" alt="Level 13 - The Lift" src="docs/level_13/the_lift.png" />
+<img width="1152" height="648" alt="Level 13 - The Long Shower" src="docs/level_13/long_shower.png" />
+<img width="1152" height="648" alt="Level 13 - Under the Dome" src="docs/level_13/under_the_dome.png" />
+<img width="1152" height="648" alt="Level 14 - The Rampart" src="docs/level_14/the_rampart.png" />
+<img width="1152" height="648" alt="Level 14 - The Tide" src="docs/level_14/the_tide.png" />
+<img width="1152" height="648" alt="Level 14 - The Arena" src="docs/level_14/the_arena.png" />

@@ -1,0 +1,309 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/parallax_region.gd" id="1_7vwrq"]
+[ext_resource type="Script" path="res://scripts/parallax_anchor.gd" id="2_usp1s"]
+[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/library/bg_00_library.png" id="3_5okre"]
+[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.6/tileset/boss room/background_01.png" id="4_6jdot"]
+
+[sub_resource type="Gradient" id="Gradient_1wpc7"]
+colors = PackedColorArray(0.03, 0.025, 0.045, 1, 0.07, 0.055, 0.09, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c0m4t"]
+gradient = SubResource("Gradient_1wpc7")
+width = 4
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Shader" id="Shader_7vwrq"]
+code = "shader_type canvas_item;
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	COLOR.a *= sin(UV.y * PI);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_usp1s"]
+shader = SubResource("Shader_7vwrq")
+
+[sub_resource type="Gradient" id="Gradient_5okre"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6jdot"]
+seed = 7
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_n1yok"]
+width = 256
+height = 48
+noise = SubResource("FastNoiseLite_6jdot")
+color_ramp = SubResource("Gradient_5okre")
+seamless = true
+
+[sub_resource type="Shader" id="Shader_ti87t"]
+code = "shader_type canvas_item;
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	COLOR.a *= sin(UV.y * PI);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sm0go"]
+shader = SubResource("Shader_ti87t")
+
+[sub_resource type="Gradient" id="Gradient_6d1b0"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_th3yr"]
+seed = 7
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rcbuh"]
+width = 256
+height = 48
+noise = SubResource("FastNoiseLite_th3yr")
+color_ramp = SubResource("Gradient_6d1b0")
+seamless = true
+
+[sub_resource type="Shader" id="Shader_3ban1"]
+code = "shader_type canvas_item;
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	COLOR.a *= sin(UV.y * PI);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ry7y4"]
+shader = SubResource("Shader_3ban1")
+
+[sub_resource type="Gradient" id="Gradient_a8gpr"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vrm82"]
+seed = 7
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_u4uao"]
+width = 256
+height = 48
+noise = SubResource("FastNoiseLite_vrm82")
+color_ramp = SubResource("Gradient_a8gpr")
+seamless = true
+
+[sub_resource type="Shader" id="Shader_b6b7y"]
+code = "shader_type canvas_item;
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	COLOR.a *= sin(UV.y * PI);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sgqj6"]
+shader = SubResource("Shader_b6b7y")
+
+[sub_resource type="Gradient" id="Gradient_qenwv"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_54smj"]
+seed = 7
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eglba"]
+width = 256
+height = 48
+noise = SubResource("FastNoiseLite_54smj")
+color_ramp = SubResource("Gradient_qenwv")
+seamless = true
+
+[sub_resource type="Shader" id="Shader_skj5v"]
+code = "shader_type canvas_item;
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	COLOR.a *= sin(UV.y * PI);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qqs5o"]
+shader = SubResource("Shader_skj5v")
+
+[sub_resource type="Gradient" id="Gradient_eg53n"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_y6qfn"]
+seed = 7
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5ogqx"]
+width = 256
+height = 48
+noise = SubResource("FastNoiseLite_y6qfn")
+color_ramp = SubResource("Gradient_eg53n")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_3mact"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0.85, 0.78, 0.9, 0, 0.85, 0.78, 0.9, 0.35, 0.85, 0.78, 0.9, 0.35, 0.85, 0.78, 0.9, 0)
+
+[node name="DescentDepth" type="Node2D" unique_id=181732173]
+
+[node name="Depth" type="Node2D" parent="." unique_id=399056538]
+script = ExtResource("1_7vwrq")
+area = Rect2(-200, -200, 5520, 1168)
+
+[node name="Void" type="Parallax2D" parent="Depth" unique_id=908461308]
+z_index = -140
+scroll_scale = Vector2(0, 0)
+script = ExtResource("2_usp1s")
+design_camera = Vector2(2560, 384)
+
+[node name="Gradient" type="Sprite2D" parent="Depth/Void" unique_id=302322043]
+texture_filter = 2
+position = Vector2(2293, 216)
+scale = Vector2(133.5, 5.25)
+texture = SubResource("GradientTexture2D_c0m4t")
+centered = false
+
+[node name="Wall" type="Parallax2D" parent="Depth" unique_id=143927773]
+z_index = -138
+scroll_scale = Vector2(0.06, 0.06)
+script = ExtResource("2_usp1s")
+design_camera = Vector2(2560, 384)
+
+[node name="Band" type="Sprite2D" parent="Depth/Wall" unique_id=162611071]
+modulate = Color(0.42, 0.4, 0.52, 1)
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(1993.02, 40.640015)
+texture = ExtResource("3_5okre")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1440, 960)
+
+[node name="Haze" type="Parallax2D" parent="Depth" unique_id=592930816]
+z_index = -124
+scroll_scale = Vector2(0.3, 0.3)
+autoscroll = Vector2(4, 0)
+script = ExtResource("2_usp1s")
+design_camera = Vector2(2560, 384)
+
+[node name="Band" type="Sprite2D" parent="Depth/Haze" unique_id=956156566]
+modulate = Color(0.4, 0.36, 0.5, 0.35)
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_usp1s")
+position = Vector2(-3440, -20.799988)
+texture = SubResource("NoiseTexture2D_n1yok")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 48)
+
+[node name="@Sprite2D@2" type="Sprite2D" parent="Depth/Haze" unique_id=343489217]
+modulate = Color(0.4, 0.36, 0.5, 0.35)
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_sm0go")
+position = Vector2(-3440, 149.20001)
+texture = SubResource("NoiseTexture2D_rcbuh")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 48)
+
+[node name="@Sprite2D@3" type="Sprite2D" parent="Depth/Haze" unique_id=1818159242]
+modulate = Color(0.4, 0.36, 0.5, 0.35)
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_ry7y4")
+position = Vector2(-3440, 319.2)
+texture = SubResource("NoiseTexture2D_u4uao")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 48)
+
+[node name="@Sprite2D@4" type="Sprite2D" parent="Depth/Haze" unique_id=1123552884]
+modulate = Color(0.4, 0.36, 0.5, 0.35)
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_sgqj6")
+position = Vector2(-3440, 489.2)
+texture = SubResource("NoiseTexture2D_eglba")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 48)
+
+[node name="@Sprite2D@5" type="Sprite2D" parent="Depth/Haze" unique_id=2030809724]
+modulate = Color(0.4, 0.36, 0.5, 0.35)
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_qqs5o")
+position = Vector2(-3440, 659.2)
+texture = SubResource("NoiseTexture2D_5ogqx")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 48)
+
+[node name="Colonnade" type="Parallax2D" parent="Depth" unique_id=1165169462]
+z_index = -120
+scroll_scale = Vector2(0.5, 0.5)
+script = ExtResource("2_usp1s")
+design_camera = Vector2(2560, 384)
+
+[node name="Band" type="Sprite2D" parent="Depth/Colonnade" unique_id=1718845803]
+modulate = Color(0.2, 0.18, 0.27, 1)
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(966.5, -72)
+texture = ExtResource("4_6jdot")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 3600, 1120)
+
+[node name="Motes" type="Parallax2D" parent="Depth" unique_id=219895706]
+z_index = -119
+scroll_scale = Vector2(0.6, 0.6)
+script = ExtResource("2_usp1s")
+design_camera = Vector2(2560, 384)
+
+[node name="Dust" type="CPUParticles2D" parent="Depth/Motes" unique_id=1241719811]
+z_index = -15
+position = Vector2(2560, 383.99997)
+amount = 203
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(1626.8, 281.59998)
+direction = Vector2(1, -0.2)
+spread = 180.0
+gravity = Vector2(0, 1.5)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+scale_amount_max = 1.5
+color_ramp = SubResource("Gradient_3mact")
+
+[node name="Outside" type="Node2D" parent="Depth" unique_id=1791374635]
+z_index = -110
+
+[node name="Fill" type="ColorRect" parent="Depth/Outside" unique_id=376232521]
+offset_left = -600.0
+offset_top = -600.0
+offset_right = 5720.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="@ColorRect@6" type="ColorRect" parent="Depth/Outside" unique_id=179682870]
+offset_left = -600.0
+offset_top = 768.0
+offset_right = 5720.0
+offset_bottom = 1368.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="@ColorRect@7" type="ColorRect" parent="Depth/Outside" unique_id=1571188603]
+offset_left = -600.0
+offset_bottom = 768.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="@ColorRect@8" type="ColorRect" parent="Depth/Outside" unique_id=535388046]
+offset_left = 5120.0
+offset_right = 5720.0
+offset_bottom = 768.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)

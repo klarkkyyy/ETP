@@ -19,14 +19,18 @@ extends Node
 
 const PATH := "user://achievements.json"
 
-enum Rarity { COMMON, RARE, EPIC, LEGENDARY }
-const RARITY_NAMES := ["COMMON", "RARE", "EPIC", "LEGENDARY"]
+enum Rarity { COMMON, RARE, EPIC, LEGENDARY, IMPOSSIBLE }
+const RARITY_NAMES := ["COMMON", "RARE", "EPIC", "LEGENDARY", "IMPOSSIBLE"]
 const RARITY_COLORS := [
 	Color(0.78, 0.8, 0.86),   # common: silver
 	Color(0.4, 0.75, 1.0),    # rare: blue
 	Color(0.78, 0.5, 1.0),    # epic: purple
 	Color(1.0, 0.8, 0.3),     # legendary: gold
+	Color(1.0, 0.28, 0.25),   # impossible: red
 ]
+## Unlocked once every other achievement in LIST is: new ones added to LIST
+## count automatically.
+const ALL_OF_THEM := "all_of_them"
 
 ## In display order. `hidden`: the name and text stay "???" until unlocked
 ## (the secrets), with `hint` shown instead. `play_id`: Google Play's id.
@@ -43,6 +47,7 @@ const LIST := [
 	{"id": "overseer", "title": "Out of Sight", "text": "Escape the Overseer.", "rarity": Rarity.RARE},
 	{"id": "tally", "title": "Keeping Count", "text": "Clear Level 11, the Tally.", "rarity": Rarity.RARE},
 	{"id": "chimes", "title": "Ring Out", "text": "Clear Level 12, the Chimes.", "rarity": Rarity.RARE},
+	{"id": "false_dawn", "title": "False Dawn", "text": "Clear Level 13 and see the sky for what it is.", "rarity": Rarity.RARE},
 	# Echoes
 	{"id": "second_self", "title": "A Second Pair of Hands", "text": "Unlock your second echo.", "rarity": Rarity.COMMON},
 	{"id": "three_of_me", "title": "Three of Me", "text": "Have three echoes out at once.", "rarity": Rarity.COMMON},
@@ -61,6 +66,9 @@ const LIST := [
 	{"id": "brake_check", "title": "Brake Check", "text": "Ride Level 11's mine cart into its brake and live.", "rarity": Rarity.RARE},
 	{"id": "chimes_flawless", "title": "Not a Note Out of Place", "text": "Clear Level 12 in one run without dying, within its echo goal.", "rarity": Rarity.EPIC},
 	{"id": "peals", "title": "Change Ringer", "text": "Get through Level 12's three bell doors without falling.", "rarity": Rarity.RARE},
+	{"id": "false_dawn_flawless", "title": "Not Fooled", "text": "Clear Level 13 in one run without dying, within its echo goal.", "rarity": Rarity.EPIC},
+	{"id": "no_cover", "title": "No Umbrella", "text": "Get through both of Level 13's shelters without an echo out.", "rarity": Rarity.EPIC},
+	{"id": "weathered", "title": "Weathered the Storm", "text": "Cross Level 13's dome to the end without falling.", "rarity": Rarity.RARE},
 	{"id": "perfect_pitch", "title": "Perfect Pitch", "text": "Open Level 12's bell tower gate with all three bells struck within half a second of each other.", "rarity": Rarity.RARE},
 	{"id": "again", "title": "Again. And Again.", "text": "Fall 100 times.", "rarity": Rarity.COMMON},
 	{"id": "decades", "title": "Decades of Practice", "text": "Fall 500 times.", "rarity": Rarity.RARE},
@@ -68,6 +76,8 @@ const LIST := [
 	{"id": "familiar_face", "title": "A Familiar Face", "text": "Catch the amber stranger's eye.", "rarity": Rarity.COMMON},
 	{"id": "fallen_voices", "title": "Voices of the Fallen", "text": "Hear from all eight of the fallen.", "rarity": Rarity.RARE},
 	# Secrets
+	{"id": "l1_under_the_floor", "title": "Under the Floor", "text": "Find the passage under Level 1's first room.", "rarity": Rarity.COMMON,
+		"hidden": true, "hint": "Something is hidden in Level 1."},
 	{"id": "l3_atop_the_shelves", "title": "Atop the Shelves", "text": "Find the chest above the bookshelves.", "rarity": Rarity.COMMON,
 		"hidden": true, "hint": "Something is hidden in Level 3."},
 	{"id": "l5_ossuary", "title": "The Ossuary", "text": "Find the room under the Undercroft.", "rarity": Rarity.RARE,
@@ -76,17 +86,21 @@ const LIST := [
 		"hidden": true, "hint": "Something is hidden in Level 8."},
 	{"id": "l10_under_grate", "title": "The Under-Grate", "text": "Find the crawlway under the grates.", "rarity": Rarity.EPIC,
 		"hidden": true, "hint": "Something is hidden in Level 10."},
+	{"id": "l14_hollow_spire", "title": "The Hollow Spire", "text": "Climb the collapsing chamber behind Level 14's false wall.", "rarity": Rarity.EPIC,
+		"hidden": true, "hint": "Something is hidden in Level 14."},
 	{"id": "all_secrets", "title": "Nothing Stays Hidden", "text": "Find every secret.", "rarity": Rarity.LEGENDARY},
+	# Everything
+	{"id": "all_of_them", "title": "Nothing Left Undone", "text": "Unlock every other achievement.", "rarity": Rarity.IMPOSSIBLE},
 ]
 
 ## Level clears that count, by the name GameManager keeps records under
 ## (LevelList.run_name).
 const CLEARS := {"first_steps": "level_1", "keep_behind": "level_3", "echo_vault": "Level_4", "undercroft": "Level_5", "gauntlet": "Level_6",
 	"outfall": "Level_10", "overseer": "Boss_2", "tally": "Level_11",
-	"chimes": "Level_12"}
+	"chimes": "Level_12", "false_dawn": "Level_13"}
 ## Clears that need a star and no deaths in that same run (checked as the run ends).
 const FLAWLESS := {"vault_flawless": "Level_4", "pest_control": "Level_5", "tally_flawless": "Level_11",
-	"chimes_flawless": "Level_12"}
+	"chimes_flawless": "Level_12", "false_dawn_flawless": "Level_13"}
 const DEATHLESS_FROM := 4   # "Untouched": Level 4 and later
 const DEATHS := {"again": 100, "decades": 500}
 
@@ -137,11 +151,21 @@ func unlock(id: String, quiet := false) -> void:
 	unlocked[id] = int(Time.get_unix_time_from_system())
 	_save()
 	unlocked_achievement.emit(id)
-	if quiet:
+	if not quiet:
+		_toasts.append(id)
+		if not _toasting:
+			_show_toasts()
+	if id != ALL_OF_THEM:
+		_check_all(quiet)
+
+## Every achievement but the last one unlocked: the last one too.
+func _check_all(quiet := false) -> void:
+	if unlocked.has(ALL_OF_THEM):
 		return
-	_toasts.append(id)
-	if not _toasting:
-		_show_toasts()
+	for a in LIST:
+		if a["id"] != ALL_OF_THEM and not unlocked.has(a["id"]):
+			return
+	unlock(ALL_OF_THEM, quiet)
 
 
 # ── Watching the game ────────────────────────────────────────────────────────
@@ -209,6 +233,7 @@ func _check_progress(quiet := false) -> void:
 			all_secrets = false
 	if all_secrets:
 		give.call("all_secrets")
+	_check_all(quiet)   # a save that already holds every other one
 
 ## Echoes.end_run's result for a cleared level.
 func on_run_cleared(r: Dictionary) -> void:

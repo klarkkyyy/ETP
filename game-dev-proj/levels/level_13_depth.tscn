@@ -1,0 +1,1323 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/parallax_region.gd" id="1_w585g"]
+[ext_resource type="Script" path="res://scripts/parallax_anchor.gd" id="2_i1qgr"]
+[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/library/bg_00_library.png" id="3_fdlgt"]
+[ext_resource type="Script" path="res://scripts/x_fade.gd" id="4_njf75"]
+[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_00.png" id="5_k7chq"]
+[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_01.png" id="6_dopid"]
+[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_02.png" id="7_025qr"]
+[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_03.png" id="8_qwcyb"]
+[ext_resource type="Script" path="res://scripts/room_only.gd" id="9_ixlnl"]
+
+[node name="FalseDawnDepth" type="Node2D" unique_id=1221399282]
+
+[node name="Depth" type="Node2D" parent="." unique_id=1275862807]
+script = ExtResource("1_w585g")
+area = Rect2(-200, -200, 4880, 1552)
+
+[node name="Dome" type="Parallax2D" parent="Depth" unique_id=641817421]
+z_index = -138
+scroll_scale = Vector2(0.06, 0.06)
+script = ExtResource("2_i1qgr")
+design_camera = Vector2(2240, 512)
+
+[node name="Band" type="Sprite2D" parent="Depth/Dome" unique_id=548068065]
+modulate = Color(0.42, 0.4, 0.52, 1)
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(1692.22, 160.95999)
+texture = ExtResource("3_fdlgt")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1440, 960)
+
+[node name="Sky" type="Parallax2D" parent="Depth" unique_id=392704641]
+z_index = -136
+scroll_scale = Vector2(0, 0)
+script = ExtResource("2_i1qgr")
+design_camera = Vector2(2240, 512)
+
+[node name="FadeOut" type="Node2D" parent="Depth/Sky" unique_id=892475988]
+script = ExtResource("4_njf75")
+from_x = 3350.0
+to_x = 4250.0
+fade_out = true
+
+[node name="Dusk" type="Sprite2D" parent="Depth/Sky/FadeOut" unique_id=511061183]
+texture_filter = 1
+position = Vector2(1973, 344)
+scale = Vector2(2.225, 2.225)
+texture = ExtResource("5_k7chq")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="Depth" unique_id=1726425045]
+z_index = -135
+scroll_scale = Vector2(0.04, 0.04)
+autoscroll = Vector2(-5, 0)
+script = ExtResource("2_i1qgr")
+design_camera = Vector2(2240, 512)
+
+[node name="FadeOut" type="Node2D" parent="Depth/Clouds" unique_id=875826032]
+script = ExtResource("4_njf75")
+from_x = 3300.0
+to_x = 3700.0
+fade_out = true
+
+[node name="Band" type="Sprite2D" parent="Depth/Clouds/FadeOut" unique_id=206721690]
+modulate = Color(1, 1, 1, 0.8)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-9160, 364)
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("6_dopid")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 160)
+
+[node name="HillsFar" type="Parallax2D" parent="Depth" unique_id=353403051]
+z_index = -134
+scroll_scale = Vector2(0.1, 0.1)
+script = ExtResource("2_i1qgr")
+design_camera = Vector2(2240, 512)
+
+[node name="FadeOut" type="Node2D" parent="Depth/HillsFar" unique_id=267379971]
+script = ExtResource("4_njf75")
+from_x = 3400.0
+to_x = 3790.0
+fade_out = true
+
+[node name="Band" type="Sprite2D" parent="Depth/HillsFar/FadeOut" unique_id=536962705]
+modulate = Color(0.85, 0.85, 0.95, 1)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-7360, 422)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("7_025qr")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 160)
+
+[node name="Fill" type="ColorRect" parent="Depth/HillsFar/FadeOut" unique_id=9261353]
+offset_left = 1211.7
+offset_top = 676.0
+offset_right = 3268.3
+offset_bottom = 1291.2
+mouse_filter = 2
+color = Color(0.27, 0.29333335, 0.43960783, 1)
+
+[node name="HillsNear" type="Parallax2D" parent="Depth" unique_id=645916898]
+z_index = -133
+scroll_scale = Vector2(0.2, 0.2)
+script = ExtResource("2_i1qgr")
+design_camera = Vector2(2240, 512)
+
+[node name="FadeOut" type="Node2D" parent="Depth/HillsNear" unique_id=964765882]
+script = ExtResource("4_njf75")
+from_x = 3350.0
+to_x = 3700.0
+fade_out = true
+
+[node name="Band" type="Sprite2D" parent="Depth/HillsNear/FadeOut" unique_id=858560014]
+modulate = Color(0.7, 0.7, 0.82, 1)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-7200, 472)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("8_qwcyb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 160)
+
+[node name="Fill" type="ColorRect" parent="Depth/HillsNear/FadeOut" unique_id=1265918660]
+offset_left = 1010.4
+offset_top = 726.0
+offset_right = 3469.6
+offset_bottom = 1342.4
+mouse_filter = 2
+color = Color(0.20039216, 0.23058824, 0.42125493, 1)
+
+[node name="Cracks" type="Parallax2D" parent="Depth" unique_id=771684929]
+z_index = -135
+scroll_scale = Vector2(0.45, 0.45)
+script = ExtResource("2_i1qgr")
+design_camera = Vector2(2240, 512)
+
+[node name="FadeOut" type="Node2D" parent="Depth/Cracks" unique_id=653689989]
+script = ExtResource("4_njf75")
+from_x = 3500.0
+to_x = 4250.0
+fade_out = true
+
+[node name="FadeIn" type="Node2D" parent="Depth/Cracks/FadeOut" unique_id=502176953]
+script = ExtResource("4_njf75")
+from_x = 1300.0
+to_x = 1550.0
+
+[node name="Crack" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=964077123]
+
+[node name="@Line2D@2" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/Crack" unique_id=795648705]
+points = PackedVector2Array(1870.2386, 396.98685, 1849.244, 420.9419, 1834.3192, 432.49255, 1810.7688, 445.64346, 1790.2756, 469.0238)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@3" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/Crack" unique_id=1798806385]
+points = PackedVector2Array(1870.2386, 396.98685, 1849.244, 420.9419, 1834.3192, 432.49255, 1810.7688, 445.64346, 1790.2756, 469.0238)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@4" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/Crack" unique_id=853045759]
+points = PackedVector2Array(1870.2386, 396.98685, 1849.244, 420.9419, 1834.3192, 432.49255, 1810.7688, 445.64346, 1790.2756, 469.0238)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@5" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/Crack" unique_id=1040781313]
+points = PackedVector2Array(1810.7688, 445.64346, 1798.259, 443.65112)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@6" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/Crack" unique_id=1917610831]
+points = PackedVector2Array(1810.7688, 445.64346, 1798.259, 443.65112)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@7" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1378014766]
+
+[node name="@Line2D@8" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@7" unique_id=1727187161]
+points = PackedVector2Array(2293.442, 424.72882, 2320.9727, 430.27472, 2339.67, 432.76675, 2363.723, 444.9658, 2380.8193, 459.70984, 2401.8901, 469.15533)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@9" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@7" unique_id=792615743]
+points = PackedVector2Array(2293.442, 424.72882, 2320.9727, 430.27472, 2339.67, 432.76675, 2363.723, 444.9658, 2380.8193, 459.70984, 2401.8901, 469.15533)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@10" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@7" unique_id=1759595631]
+points = PackedVector2Array(2293.442, 424.72882, 2320.9727, 430.27472, 2339.67, 432.76675, 2363.723, 444.9658, 2380.8193, 459.70984, 2401.8901, 469.15533)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@11" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@7" unique_id=665873630]
+points = PackedVector2Array(2380.8193, 459.70984, 2393.8203, 448.4294)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@12" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@7" unique_id=351083010]
+points = PackedVector2Array(2380.8193, 459.70984, 2393.8203, 448.4294)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@13" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@7" unique_id=121184360]
+points = PackedVector2Array(2363.723, 444.9658, 2382.0012, 433.288)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@14" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@7" unique_id=408327573]
+points = PackedVector2Array(2363.723, 444.9658, 2382.0012, 433.288)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@15" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=535028921]
+
+[node name="@Line2D@16" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@15" unique_id=512218162]
+points = PackedVector2Array(2315.335, 481.29398, 2296.6636, 496.61765, 2278.3083, 517.8036, 2257.207, 532.82684, 2240.8416, 555.6883, 2233.2231, 573.6162, 2228.657, 606.0527)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@17" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@15" unique_id=1246986120]
+points = PackedVector2Array(2315.335, 481.29398, 2296.6636, 496.61765, 2278.3083, 517.8036, 2257.207, 532.82684, 2240.8416, 555.6883, 2233.2231, 573.6162, 2228.657, 606.0527)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@18" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@15" unique_id=460423784]
+points = PackedVector2Array(2315.335, 481.29398, 2296.6636, 496.61765, 2278.3083, 517.8036, 2257.207, 532.82684, 2240.8416, 555.6883, 2233.2231, 573.6162, 2228.657, 606.0527)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@19" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@15" unique_id=2040530687]
+points = PackedVector2Array(2278.3083, 517.8036, 2288.839, 527.9675)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@20" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@15" unique_id=1816326264]
+points = PackedVector2Array(2278.3083, 517.8036, 2288.839, 527.9675)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@21" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@15" unique_id=1435118270]
+points = PackedVector2Array(2278.3083, 517.8036, 2293.4583, 526.4444)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@22" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@15" unique_id=1089611149]
+points = PackedVector2Array(2278.3083, 517.8036, 2293.4583, 526.4444)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@23" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=110345083]
+
+[node name="@Line2D@24" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@23" unique_id=989429928]
+points = PackedVector2Array(2121.0588, 423.1214, 2108.7815, 439.64288, 2084.7012, 460.7677, 2064.9827, 469.97852, 2040.6989, 477.2197, 2012.4993, 476.52307)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@25" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@23" unique_id=1323246825]
+points = PackedVector2Array(2121.0588, 423.1214, 2108.7815, 439.64288, 2084.7012, 460.7677, 2064.9827, 469.97852, 2040.6989, 477.2197, 2012.4993, 476.52307)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@26" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@23" unique_id=747975552]
+points = PackedVector2Array(2121.0588, 423.1214, 2108.7815, 439.64288, 2084.7012, 460.7677, 2064.9827, 469.97852, 2040.6989, 477.2197, 2012.4993, 476.52307)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@27" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@23" unique_id=195302542]
+points = PackedVector2Array(2040.6989, 477.2197, 2035.6327, 466.7362)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@28" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@23" unique_id=487933929]
+points = PackedVector2Array(2040.6989, 477.2197, 2035.6327, 466.7362)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@29" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=442115219]
+
+[node name="@Line2D@30" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@29" unique_id=186756878]
+points = PackedVector2Array(2309.6123, 500.76282, 2317.5984, 519.94366, 2322.598, 542.35864, 2332.0693, 559.6082, 2346.7393, 586.9919)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@31" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@29" unique_id=1915801940]
+points = PackedVector2Array(2309.6123, 500.76282, 2317.5984, 519.94366, 2322.598, 542.35864, 2332.0693, 559.6082, 2346.7393, 586.9919)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@32" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@29" unique_id=775631389]
+points = PackedVector2Array(2309.6123, 500.76282, 2317.5984, 519.94366, 2322.598, 542.35864, 2332.0693, 559.6082, 2346.7393, 586.9919)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@33" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@29" unique_id=593167426]
+points = PackedVector2Array(2332.0693, 559.6082, 2349.2847, 568.1775)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@34" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@29" unique_id=1750981397]
+points = PackedVector2Array(2332.0693, 559.6082, 2349.2847, 568.1775)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@35" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1739822923]
+
+[node name="@Line2D@36" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@35" unique_id=949797532]
+points = PackedVector2Array(2380.4521, 498.65924, 2372.7078, 531.64, 2364.4646, 562.401, 2351.603, 586.14655, 2328.8708, 606.41174, 2307.7395, 615.8883, 2288.5894, 626.5153, 2267.5073, 631.9501)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@37" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@35" unique_id=49303831]
+points = PackedVector2Array(2380.4521, 498.65924, 2372.7078, 531.64, 2364.4646, 562.401, 2351.603, 586.14655, 2328.8708, 606.41174, 2307.7395, 615.8883, 2288.5894, 626.5153, 2267.5073, 631.9501)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@38" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@35" unique_id=882242917]
+points = PackedVector2Array(2380.4521, 498.65924, 2372.7078, 531.64, 2364.4646, 562.401, 2351.603, 586.14655, 2328.8708, 606.41174, 2307.7395, 615.8883, 2288.5894, 626.5153, 2267.5073, 631.9501)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@39" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@35" unique_id=1420196829]
+points = PackedVector2Array(2372.7078, 531.64, 2355.5498, 519.99207)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@40" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@35" unique_id=1590550107]
+points = PackedVector2Array(2372.7078, 531.64, 2355.5498, 519.99207)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@41" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@35" unique_id=1523709243]
+points = PackedVector2Array(2267.5073, 631.9501, 2253.2515, 619.9119)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@42" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@35" unique_id=547513924]
+points = PackedVector2Array(2267.5073, 631.9501, 2253.2515, 619.9119)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@43" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1269582111]
+
+[node name="@Line2D@44" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@43" unique_id=1266373462]
+points = PackedVector2Array(2367.5288, 415.09534, 2387.664, 440.0528, 2394.9941, 457.63278, 2401.4753, 486.17026, 2407.2375, 506.75897, 2418.5088, 533.1381)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@45" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@43" unique_id=1494392901]
+points = PackedVector2Array(2367.5288, 415.09534, 2387.664, 440.0528, 2394.9941, 457.63278, 2401.4753, 486.17026, 2407.2375, 506.75897, 2418.5088, 533.1381)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@46" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@43" unique_id=163429631]
+points = PackedVector2Array(2367.5288, 415.09534, 2387.664, 440.0528, 2394.9941, 457.63278, 2401.4753, 486.17026, 2407.2375, 506.75897, 2418.5088, 533.1381)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@47" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@43" unique_id=1205399079]
+points = PackedVector2Array(2418.5088, 533.1381, 2415.075, 549.4541)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@48" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@43" unique_id=1296590608]
+points = PackedVector2Array(2418.5088, 533.1381, 2415.075, 549.4541)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@49" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@43" unique_id=2124087729]
+points = PackedVector2Array(2418.5088, 533.1381, 2408.3713, 547.991)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@50" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@43" unique_id=1177103673]
+points = PackedVector2Array(2418.5088, 533.1381, 2408.3713, 547.991)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@51" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=99767782]
+
+[node name="@Line2D@52" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@51" unique_id=727825123]
+points = PackedVector2Array(2585.31, 396.74347, 2587.436, 429.31042, 2596.1455, 459.13513, 2607.7246, 477.86823, 2627.082, 504.77386, 2640.5706, 522.3537, 2655.2922, 536.22205, 2666.645, 550.2668)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@53" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@51" unique_id=113859800]
+points = PackedVector2Array(2585.31, 396.74347, 2587.436, 429.31042, 2596.1455, 459.13513, 2607.7246, 477.86823, 2627.082, 504.77386, 2640.5706, 522.3537, 2655.2922, 536.22205, 2666.645, 550.2668)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@54" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@51" unique_id=240563538]
+points = PackedVector2Array(2585.31, 396.74347, 2587.436, 429.31042, 2596.1455, 459.13513, 2607.7246, 477.86823, 2627.082, 504.77386, 2640.5706, 522.3537, 2655.2922, 536.22205, 2666.645, 550.2668)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@55" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@51" unique_id=283176990]
+points = PackedVector2Array(2655.2922, 536.22205, 2673.5466, 536.044)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@56" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@51" unique_id=586384164]
+points = PackedVector2Array(2655.2922, 536.22205, 2673.5466, 536.044)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@57" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@51" unique_id=682780013]
+points = PackedVector2Array(2640.5706, 522.3537, 2637.4185, 542.0061)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@58" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@51" unique_id=1419112803]
+points = PackedVector2Array(2640.5706, 522.3537, 2637.4185, 542.0061)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@59" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=593656587]
+
+[node name="@Line2D@60" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@59" unique_id=2104984878]
+points = PackedVector2Array(2565.9956, 454.08713, 2571.8083, 473.42654, 2590.1106, 498.5895, 2599.9302, 521.00446, 2605.2546, 552.4696, 2614.3503, 572.90204, 2629.8567, 589.49036)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@61" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@59" unique_id=1659399791]
+points = PackedVector2Array(2565.9956, 454.08713, 2571.8083, 473.42654, 2590.1106, 498.5895, 2599.9302, 521.00446, 2605.2546, 552.4696, 2614.3503, 572.90204, 2629.8567, 589.49036)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@62" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@59" unique_id=1354839988]
+points = PackedVector2Array(2565.9956, 454.08713, 2571.8083, 473.42654, 2590.1106, 498.5895, 2599.9302, 521.00446, 2605.2546, 552.4696, 2614.3503, 572.90204, 2629.8567, 589.49036)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@63" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@59" unique_id=605891820]
+points = PackedVector2Array(2605.2546, 552.4696, 2605.0608, 563.57794)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@64" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@59" unique_id=494565072]
+points = PackedVector2Array(2605.2546, 552.4696, 2605.0608, 563.57794)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@65" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1235173207]
+
+[node name="@Line2D@66" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@65" unique_id=1860152727]
+points = PackedVector2Array(2657.1177, 458.24725, 2658.8967, 482.0664, 2670.4956, 512.1623, 2674.9785, 536.8028, 2684.9453, 556.0569, 2690.968, 573.79974)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@67" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@65" unique_id=1645478320]
+points = PackedVector2Array(2657.1177, 458.24725, 2658.8967, 482.0664, 2670.4956, 512.1623, 2674.9785, 536.8028, 2684.9453, 556.0569, 2690.968, 573.79974)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@68" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@65" unique_id=1224631643]
+points = PackedVector2Array(2657.1177, 458.24725, 2658.8967, 482.0664, 2670.4956, 512.1623, 2674.9785, 536.8028, 2684.9453, 556.0569, 2690.968, 573.79974)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@69" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@65" unique_id=218228886]
+points = PackedVector2Array(2670.4956, 512.1623, 2687.8943, 513.5984)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@70" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@65" unique_id=1104934164]
+points = PackedVector2Array(2670.4956, 512.1623, 2687.8943, 513.5984)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@71" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1315935302]
+
+[node name="@Line2D@72" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@71" unique_id=1146474745]
+points = PackedVector2Array(2606.187, 451.3146, 2617.3833, 471.39462, 2636.7244, 490.86945, 2648.7998, 512.6535, 2656.8694, 545.30853, 2659.8484, 572.87, 2669.5571, 603.4186)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@73" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@71" unique_id=1503245197]
+points = PackedVector2Array(2606.187, 451.3146, 2617.3833, 471.39462, 2636.7244, 490.86945, 2648.7998, 512.6535, 2656.8694, 545.30853, 2659.8484, 572.87, 2669.5571, 603.4186)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@74" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@71" unique_id=1772113305]
+points = PackedVector2Array(2606.187, 451.3146, 2617.3833, 471.39462, 2636.7244, 490.86945, 2648.7998, 512.6535, 2656.8694, 545.30853, 2659.8484, 572.87, 2669.5571, 603.4186)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@75" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@71" unique_id=551957682]
+points = PackedVector2Array(2648.7998, 512.6535, 2664.5273, 516.9614)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@76" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@71" unique_id=2092533385]
+points = PackedVector2Array(2648.7998, 512.6535, 2664.5273, 516.9614)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@77" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@71" unique_id=1977334056]
+points = PackedVector2Array(2617.3833, 471.39462, 2607.5486, 487.34015)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@78" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@71" unique_id=1383822317]
+points = PackedVector2Array(2617.3833, 471.39462, 2607.5486, 487.34015)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@79" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=976694684]
+
+[node name="@Line2D@80" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@79" unique_id=775727998]
+points = PackedVector2Array(2631.3904, 507.23245, 2608.6433, 523.9635, 2591.7974, 547.82544, 2581.5266, 575.4587, 2567.0544, 593.2443, 2551.802, 607.48444, 2537.3757, 625.6121, 2513.7463, 643.00507)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@81" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@79" unique_id=2012051990]
+points = PackedVector2Array(2631.3904, 507.23245, 2608.6433, 523.9635, 2591.7974, 547.82544, 2581.5266, 575.4587, 2567.0544, 593.2443, 2551.802, 607.48444, 2537.3757, 625.6121, 2513.7463, 643.00507)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@82" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@79" unique_id=1322242913]
+points = PackedVector2Array(2631.3904, 507.23245, 2608.6433, 523.9635, 2591.7974, 547.82544, 2581.5266, 575.4587, 2567.0544, 593.2443, 2551.802, 607.48444, 2537.3757, 625.6121, 2513.7463, 643.00507)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@83" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@79" unique_id=691140514]
+points = PackedVector2Array(2513.7463, 643.00507, 2511.2595, 657.34235)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@84" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@79" unique_id=767246467]
+points = PackedVector2Array(2513.7463, 643.00507, 2511.2595, 657.34235)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@85" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1584442682]
+
+[node name="@Line2D@86" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@85" unique_id=1021265456]
+points = PackedVector2Array(2427.044, 472.27225, 2431.3464, 498.8043, 2444.583, 529.8018, 2462.6067, 553.31384, 2485.639, 569.93384, 2498.1082, 583.11206, 2522.4229, 595.95337, 2550.2114, 614.69885)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@87" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@85" unique_id=519824484]
+points = PackedVector2Array(2427.044, 472.27225, 2431.3464, 498.8043, 2444.583, 529.8018, 2462.6067, 553.31384, 2485.639, 569.93384, 2498.1082, 583.11206, 2522.4229, 595.95337, 2550.2114, 614.69885)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@88" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@85" unique_id=1699054551]
+points = PackedVector2Array(2427.044, 472.27225, 2431.3464, 498.8043, 2444.583, 529.8018, 2462.6067, 553.31384, 2485.639, 569.93384, 2498.1082, 583.11206, 2522.4229, 595.95337, 2550.2114, 614.69885)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@89" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@85" unique_id=1460924270]
+points = PackedVector2Array(2485.639, 569.93384, 2505.3574, 567.1321)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@90" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@85" unique_id=736306777]
+points = PackedVector2Array(2485.639, 569.93384, 2505.3574, 567.1321)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@91" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=737769880]
+
+[node name="@Line2D@92" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@91" unique_id=1006690366]
+points = PackedVector2Array(2423.9534, 462.81543, 2395.0923, 474.4343, 2361.3994, 478.66498, 2327.6338, 481.5936, 2303.9373, 488.0015)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@93" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@91" unique_id=1710415375]
+points = PackedVector2Array(2423.9534, 462.81543, 2395.0923, 474.4343, 2361.3994, 478.66498, 2327.6338, 481.5936, 2303.9373, 488.0015)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@94" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@91" unique_id=565656219]
+points = PackedVector2Array(2423.9534, 462.81543, 2395.0923, 474.4343, 2361.3994, 478.66498, 2327.6338, 481.5936, 2303.9373, 488.0015)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@95" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@91" unique_id=1070806837]
+points = PackedVector2Array(2361.3994, 478.66498, 2359.5476, 490.48456)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@96" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@91" unique_id=391498801]
+points = PackedVector2Array(2361.3994, 478.66498, 2359.5476, 490.48456)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@97" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=750957227]
+
+[node name="@Line2D@98" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@97" unique_id=1470350357]
+points = PackedVector2Array(2674.393, 446.1914, 2687.1628, 475.04855, 2701.3176, 493.67276, 2722.2583, 513.2366, 2736.6504, 534.7335, 2754.5144, 548.7602, 2781.956, 560.6228)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@99" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@97" unique_id=1384838183]
+points = PackedVector2Array(2674.393, 446.1914, 2687.1628, 475.04855, 2701.3176, 493.67276, 2722.2583, 513.2366, 2736.6504, 534.7335, 2754.5144, 548.7602, 2781.956, 560.6228)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@100" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@97" unique_id=98841502]
+points = PackedVector2Array(2674.393, 446.1914, 2687.1628, 475.04855, 2701.3176, 493.67276, 2722.2583, 513.2366, 2736.6504, 534.7335, 2754.5144, 548.7602, 2781.956, 560.6228)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@101" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@97" unique_id=912668150]
+points = PackedVector2Array(2754.5144, 548.7602, 2754.9038, 569.69763)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@102" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@97" unique_id=1775313422]
+points = PackedVector2Array(2754.5144, 548.7602, 2754.9038, 569.69763)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@103" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=50439120]
+
+[node name="@Line2D@104" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@103" unique_id=416621670]
+points = PackedVector2Array(2763.2703, 433.02988, 2754.9946, 452.464, 2743.4268, 469.11115, 2725.6716, 493.57974, 2712.1663, 518.7975, 2695.8188, 537.96875, 2683.0845, 553.8001, 2661.858, 576.9626)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@105" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@103" unique_id=1876644420]
+points = PackedVector2Array(2763.2703, 433.02988, 2754.9946, 452.464, 2743.4268, 469.11115, 2725.6716, 493.57974, 2712.1663, 518.7975, 2695.8188, 537.96875, 2683.0845, 553.8001, 2661.858, 576.9626)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@106" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@103" unique_id=612015229]
+points = PackedVector2Array(2763.2703, 433.02988, 2754.9946, 452.464, 2743.4268, 469.11115, 2725.6716, 493.57974, 2712.1663, 518.7975, 2695.8188, 537.96875, 2683.0845, 553.8001, 2661.858, 576.9626)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@107" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@103" unique_id=1189004850]
+points = PackedVector2Array(2743.4268, 469.11115, 2730.4543, 464.7756)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@108" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@103" unique_id=1358515763]
+points = PackedVector2Array(2743.4268, 469.11115, 2730.4543, 464.7756)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@109" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1802458816]
+
+[node name="@Line2D@110" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@109" unique_id=172267368]
+points = PackedVector2Array(2471.0278, 436.31863, 2478.9058, 464.80963, 2485.1035, 486.2629, 2484.3376, 505.70926, 2482.5955, 524.48145, 2488.647, 548.5221, 2500.3237, 574.50214, 2517.4268, 602.03937)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@111" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@109" unique_id=1433704811]
+points = PackedVector2Array(2471.0278, 436.31863, 2478.9058, 464.80963, 2485.1035, 486.2629, 2484.3376, 505.70926, 2482.5955, 524.48145, 2488.647, 548.5221, 2500.3237, 574.50214, 2517.4268, 602.03937)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@112" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@109" unique_id=750574526]
+points = PackedVector2Array(2471.0278, 436.31863, 2478.9058, 464.80963, 2485.1035, 486.2629, 2484.3376, 505.70926, 2482.5955, 524.48145, 2488.647, 548.5221, 2500.3237, 574.50214, 2517.4268, 602.03937)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@113" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@109" unique_id=580804476]
+points = PackedVector2Array(2484.3376, 505.70926, 2497.6355, 505.05124)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@114" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@109" unique_id=1839815924]
+points = PackedVector2Array(2484.3376, 505.70926, 2497.6355, 505.05124)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@115" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@109" unique_id=880173062]
+points = PackedVector2Array(2484.3376, 505.70926, 2494.9072, 504.96866)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@116" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@109" unique_id=1842569796]
+points = PackedVector2Array(2484.3376, 505.70926, 2494.9072, 504.96866)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@117" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1951401318]
+
+[node name="@Line2D@118" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@117" unique_id=1907960502]
+points = PackedVector2Array(2715.9148, 442.34637, 2729.676, 463.02008, 2748.4795, 481.71756, 2771.9253, 498.19577, 2784.9365, 512.8874, 2795.386, 531.2991, 2807.62, 550.2491)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@119" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@117" unique_id=2076390894]
+points = PackedVector2Array(2715.9148, 442.34637, 2729.676, 463.02008, 2748.4795, 481.71756, 2771.9253, 498.19577, 2784.9365, 512.8874, 2795.386, 531.2991, 2807.62, 550.2491)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@120" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@117" unique_id=475963366]
+points = PackedVector2Array(2715.9148, 442.34637, 2729.676, 463.02008, 2748.4795, 481.71756, 2771.9253, 498.19577, 2784.9365, 512.8874, 2795.386, 531.2991, 2807.62, 550.2491)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@121" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@117" unique_id=276014020]
+points = PackedVector2Array(2795.386, 531.2991, 2793.0317, 544.0587)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@122" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@117" unique_id=1547726244]
+points = PackedVector2Array(2795.386, 531.2991, 2793.0317, 544.0587)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@123" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@117" unique_id=38716415]
+points = PackedVector2Array(2729.676, 463.02008, 2743.8132, 461.09064)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@124" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@117" unique_id=1445960433]
+points = PackedVector2Array(2729.676, 463.02008, 2743.8132, 461.09064)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@125" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=277021070]
+
+[node name="@Line2D@126" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@125" unique_id=1252204718]
+points = PackedVector2Array(2725.1226, 486.5827, 2722.2278, 506.86313, 2716.4475, 535.3616, 2713.4006, 553.9513, 2708.8877, 577.32446, 2700.8374, 604.0855, 2690.1218, 634.41626, 2673.6392, 654.96375)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@127" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@125" unique_id=1933661988]
+points = PackedVector2Array(2725.1226, 486.5827, 2722.2278, 506.86313, 2716.4475, 535.3616, 2713.4006, 553.9513, 2708.8877, 577.32446, 2700.8374, 604.0855, 2690.1218, 634.41626, 2673.6392, 654.96375)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@128" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@125" unique_id=1286947811]
+points = PackedVector2Array(2725.1226, 486.5827, 2722.2278, 506.86313, 2716.4475, 535.3616, 2713.4006, 553.9513, 2708.8877, 577.32446, 2700.8374, 604.0855, 2690.1218, 634.41626, 2673.6392, 654.96375)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@129" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@125" unique_id=56918895]
+points = PackedVector2Array(2708.8877, 577.32446, 2715.5305, 590.4517)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@130" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@125" unique_id=1700012929]
+points = PackedVector2Array(2708.8877, 577.32446, 2715.5305, 590.4517)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@131" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1624730281]
+
+[node name="@Line2D@132" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@131" unique_id=2093829846]
+points = PackedVector2Array(2704.0557, 465.2416, 2700.172, 490.2351, 2701.7185, 521.48706, 2698.7227, 540.2337, 2694.7095, 562.9579)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@133" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@131" unique_id=1888554046]
+points = PackedVector2Array(2704.0557, 465.2416, 2700.172, 490.2351, 2701.7185, 521.48706, 2698.7227, 540.2337, 2694.7095, 562.9579)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@134" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@131" unique_id=394935910]
+points = PackedVector2Array(2704.0557, 465.2416, 2700.172, 490.2351, 2701.7185, 521.48706, 2698.7227, 540.2337, 2694.7095, 562.9579)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@135" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@131" unique_id=399926546]
+points = PackedVector2Array(2700.172, 490.2351, 2711.401, 507.81424)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@136" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@131" unique_id=347317408]
+points = PackedVector2Array(2700.172, 490.2351, 2711.401, 507.81424)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@137" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1615243679]
+
+[node name="@Line2D@138" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@137" unique_id=1715396676]
+points = PackedVector2Array(2789.335, 463.08398, 2811.5645, 482.89417, 2830.926, 510.81274, 2854.0452, 530.8987, 2876.6252, 555.803, 2890.3003, 570.3706, 2905.6772, 579.7601, 2934.838, 594.409)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@139" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@137" unique_id=1188864256]
+points = PackedVector2Array(2789.335, 463.08398, 2811.5645, 482.89417, 2830.926, 510.81274, 2854.0452, 530.8987, 2876.6252, 555.803, 2890.3003, 570.3706, 2905.6772, 579.7601, 2934.838, 594.409)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@140" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@137" unique_id=1585925398]
+points = PackedVector2Array(2789.335, 463.08398, 2811.5645, 482.89417, 2830.926, 510.81274, 2854.0452, 530.8987, 2876.6252, 555.803, 2890.3003, 570.3706, 2905.6772, 579.7601, 2934.838, 594.409)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@141" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@137" unique_id=1909760002]
+points = PackedVector2Array(2854.0452, 530.8987, 2853.9414, 541.1774)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@142" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@137" unique_id=1051688443]
+points = PackedVector2Array(2854.0452, 530.8987, 2853.9414, 541.1774)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@143" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=2068117474]
+
+[node name="@Line2D@144" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@143" unique_id=523702836]
+points = PackedVector2Array(2986.2554, 432.8918, 3008.9412, 444.04272, 3032.5105, 467.6724, 3047.0645, 486.46872, 3071.5525, 504.30402, 3089.2236, 529.7106)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@145" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@143" unique_id=209057107]
+points = PackedVector2Array(2986.2554, 432.8918, 3008.9412, 444.04272, 3032.5105, 467.6724, 3047.0645, 486.46872, 3071.5525, 504.30402, 3089.2236, 529.7106)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@146" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@143" unique_id=1976053768]
+points = PackedVector2Array(2986.2554, 432.8918, 3008.9412, 444.04272, 3032.5105, 467.6724, 3047.0645, 486.46872, 3071.5525, 504.30402, 3089.2236, 529.7106)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@147" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@143" unique_id=1868633111]
+points = PackedVector2Array(3089.2236, 529.7106, 3105.1824, 526.96875)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@148" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@143" unique_id=574177643]
+points = PackedVector2Array(3089.2236, 529.7106, 3105.1824, 526.96875)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@149" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@143" unique_id=1951893388]
+points = PackedVector2Array(3032.5105, 467.6724, 3046.112, 470.06082)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@150" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@143" unique_id=635613735]
+points = PackedVector2Array(3032.5105, 467.6724, 3046.112, 470.06082)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@151" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=612319462]
+
+[node name="@Line2D@152" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@151" unique_id=2123261191]
+points = PackedVector2Array(2970.338, 493.80646, 2957.3125, 512.6397, 2944.4282, 530.9608, 2937.775, 547.7924, 2933.638, 580.24756)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@153" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@151" unique_id=916024138]
+points = PackedVector2Array(2970.338, 493.80646, 2957.3125, 512.6397, 2944.4282, 530.9608, 2937.775, 547.7924, 2933.638, 580.24756)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@154" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@151" unique_id=1587255770]
+points = PackedVector2Array(2970.338, 493.80646, 2957.3125, 512.6397, 2944.4282, 530.9608, 2937.775, 547.7924, 2933.638, 580.24756)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@155" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@151" unique_id=1247858446]
+points = PackedVector2Array(2957.3125, 512.6397, 2944.4363, 516.3851)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@156" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@151" unique_id=1056185005]
+points = PackedVector2Array(2957.3125, 512.6397, 2944.4363, 516.3851)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@157" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@151" unique_id=1760652505]
+points = PackedVector2Array(2933.638, 580.24756, 2940.3225, 589.55414)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@158" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@151" unique_id=547924506]
+points = PackedVector2Array(2933.638, 580.24756, 2940.3225, 589.55414)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@159" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=872446394]
+
+[node name="@Line2D@160" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@159" unique_id=297583471]
+points = PackedVector2Array(2661.1306, 476.3836, 2669.9907, 498.526, 2674.043, 530.02563, 2688.2495, 560.3384, 2697.9465, 575.8406, 2707.6025, 592.84064, 2715.2007, 612.5163, 2723.341, 639.842)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@161" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@159" unique_id=2136744309]
+points = PackedVector2Array(2661.1306, 476.3836, 2669.9907, 498.526, 2674.043, 530.02563, 2688.2495, 560.3384, 2697.9465, 575.8406, 2707.6025, 592.84064, 2715.2007, 612.5163, 2723.341, 639.842)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@162" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@159" unique_id=2081046716]
+points = PackedVector2Array(2661.1306, 476.3836, 2669.9907, 498.526, 2674.043, 530.02563, 2688.2495, 560.3384, 2697.9465, 575.8406, 2707.6025, 592.84064, 2715.2007, 612.5163, 2723.341, 639.842)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@163" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@159" unique_id=1624965463]
+points = PackedVector2Array(2707.6025, 592.84064, 2698.6204, 611.61084)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@164" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@159" unique_id=1556366854]
+points = PackedVector2Array(2707.6025, 592.84064, 2698.6204, 611.61084)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@165" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@159" unique_id=1247892239]
+points = PackedVector2Array(2697.9465, 575.8406, 2687.3892, 593.0949)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@166" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@159" unique_id=810650989]
+points = PackedVector2Array(2697.9465, 575.8406, 2687.3892, 593.0949)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@167" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1162291922]
+
+[node name="@Line2D@168" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@167" unique_id=213540340]
+points = PackedVector2Array(2714.1174, 403.80807, 2724.8008, 426.5498, 2733.6023, 444.7896, 2751.8423, 469.56873, 2758.1733, 490.23633, 2758.6973, 523.8673, 2759.6072, 543.80676, 2752.667, 576.7025)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@169" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@167" unique_id=804585468]
+points = PackedVector2Array(2714.1174, 403.80807, 2724.8008, 426.5498, 2733.6023, 444.7896, 2751.8423, 469.56873, 2758.1733, 490.23633, 2758.6973, 523.8673, 2759.6072, 543.80676, 2752.667, 576.7025)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@170" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@167" unique_id=899321935]
+points = PackedVector2Array(2714.1174, 403.80807, 2724.8008, 426.5498, 2733.6023, 444.7896, 2751.8423, 469.56873, 2758.1733, 490.23633, 2758.6973, 523.8673, 2759.6072, 543.80676, 2752.667, 576.7025)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@171" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@167" unique_id=1807181038]
+points = PackedVector2Array(2758.6973, 523.8673, 2745.775, 532.1439)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@172" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@167" unique_id=1199767377]
+points = PackedVector2Array(2758.6973, 523.8673, 2745.775, 532.1439)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@173" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1257154702]
+
+[node name="@Line2D@174" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@173" unique_id=886312827]
+points = PackedVector2Array(3064.323, 502.4258, 3091.769, 512.6686, 3115.759, 520.5486, 3136.0647, 526.7831, 3158.533, 539.06757, 3179.1887, 549.70636, 3208.6223, 564.26575)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@175" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@173" unique_id=2027303696]
+points = PackedVector2Array(3064.323, 502.4258, 3091.769, 512.6686, 3115.759, 520.5486, 3136.0647, 526.7831, 3158.533, 539.06757, 3179.1887, 549.70636, 3208.6223, 564.26575)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@176" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@173" unique_id=1407633278]
+points = PackedVector2Array(3064.323, 502.4258, 3091.769, 512.6686, 3115.759, 520.5486, 3136.0647, 526.7831, 3158.533, 539.06757, 3179.1887, 549.70636, 3208.6223, 564.26575)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@177" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@173" unique_id=1788249768]
+points = PackedVector2Array(3136.0647, 526.7831, 3145.7493, 545.4488)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@178" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@173" unique_id=488199625]
+points = PackedVector2Array(3136.0647, 526.7831, 3145.7493, 545.4488)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@179" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1391335409]
+
+[node name="@Line2D@180" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@179" unique_id=1458276379]
+points = PackedVector2Array(3050.0156, 435.74908, 3028.671, 458.75107, 3019.934, 478.1051, 3008.5864, 493.29648, 2999.621, 521.71967, 2986.7053, 538.84924, 2971.1226, 551.02484, 2947.2312, 565.52594)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@181" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@179" unique_id=123354532]
+points = PackedVector2Array(3050.0156, 435.74908, 3028.671, 458.75107, 3019.934, 478.1051, 3008.5864, 493.29648, 2999.621, 521.71967, 2986.7053, 538.84924, 2971.1226, 551.02484, 2947.2312, 565.52594)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@182" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@179" unique_id=984025021]
+points = PackedVector2Array(3050.0156, 435.74908, 3028.671, 458.75107, 3019.934, 478.1051, 3008.5864, 493.29648, 2999.621, 521.71967, 2986.7053, 538.84924, 2971.1226, 551.02484, 2947.2312, 565.52594)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@183" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@179" unique_id=440128009]
+points = PackedVector2Array(2986.7053, 538.84924, 2970.069, 537.69965)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@184" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@179" unique_id=1577275173]
+points = PackedVector2Array(2986.7053, 538.84924, 2970.069, 537.69965)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@185" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=2024564901]
+
+[node name="@Line2D@186" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@185" unique_id=293293340]
+points = PackedVector2Array(3083.8765, 388.37347, 3089.62, 406.13693, 3094.0603, 427.7124, 3105.779, 448.1095, 3121.4807, 462.35516, 3149.633, 479.53607, 3170.8696, 489.22147, 3197.2656, 501.2852)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@187" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@185" unique_id=1015683971]
+points = PackedVector2Array(3083.8765, 388.37347, 3089.62, 406.13693, 3094.0603, 427.7124, 3105.779, 448.1095, 3121.4807, 462.35516, 3149.633, 479.53607, 3170.8696, 489.22147, 3197.2656, 501.2852)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@188" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@185" unique_id=1394650297]
+points = PackedVector2Array(3083.8765, 388.37347, 3089.62, 406.13693, 3094.0603, 427.7124, 3105.779, 448.1095, 3121.4807, 462.35516, 3149.633, 479.53607, 3170.8696, 489.22147, 3197.2656, 501.2852)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@189" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@185" unique_id=356846448]
+points = PackedVector2Array(3121.4807, 462.35516, 3135.3025, 450.01816)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@190" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@185" unique_id=1752970985]
+points = PackedVector2Array(3121.4807, 462.35516, 3135.3025, 450.01816)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@191" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@185" unique_id=462402022]
+points = PackedVector2Array(3105.779, 448.1095, 3115.6013, 466.88773)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@192" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@185" unique_id=1047805130]
+points = PackedVector2Array(3105.779, 448.1095, 3115.6013, 466.88773)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@193" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=443930089]
+
+[node name="@Line2D@194" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@193" unique_id=277615051]
+points = PackedVector2Array(3056.8752, 389.93054, 3085.3464, 403.95764, 3103.2024, 411.93512, 3123.6072, 423.41492, 3142.381, 433.99466, 3165.8064, 438.18808, 3195.4436, 442.40955, 3215.5088, 444.95313)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@195" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@193" unique_id=2070760908]
+points = PackedVector2Array(3056.8752, 389.93054, 3085.3464, 403.95764, 3103.2024, 411.93512, 3123.6072, 423.41492, 3142.381, 433.99466, 3165.8064, 438.18808, 3195.4436, 442.40955, 3215.5088, 444.95313)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@196" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@193" unique_id=651980184]
+points = PackedVector2Array(3056.8752, 389.93054, 3085.3464, 403.95764, 3103.2024, 411.93512, 3123.6072, 423.41492, 3142.381, 433.99466, 3165.8064, 438.18808, 3195.4436, 442.40955, 3215.5088, 444.95313)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@197" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@193" unique_id=1273791624]
+points = PackedVector2Array(3085.3464, 403.95764, 3089.9924, 413.18396)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@198" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@193" unique_id=885516709]
+points = PackedVector2Array(3085.3464, 403.95764, 3089.9924, 413.18396)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@199" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@193" unique_id=833723973]
+points = PackedVector2Array(3123.6072, 423.41492, 3135.5464, 410.9763)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@200" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@193" unique_id=299484172]
+points = PackedVector2Array(3123.6072, 423.41492, 3135.5464, 410.9763)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@201" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=672398037]
+
+[node name="@Line2D@202" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@201" unique_id=302162309]
+points = PackedVector2Array(3079.9622, 458.07883, 3108.1409, 471.96457, 3125.187, 482.87375, 3155.3762, 493.9443, 3174.5703, 495.11884, 3197.736, 500.01108)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@203" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@201" unique_id=1378852580]
+points = PackedVector2Array(3079.9622, 458.07883, 3108.1409, 471.96457, 3125.187, 482.87375, 3155.3762, 493.9443, 3174.5703, 495.11884, 3197.736, 500.01108)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@204" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@201" unique_id=1780796014]
+points = PackedVector2Array(3079.9622, 458.07883, 3108.1409, 471.96457, 3125.187, 482.87375, 3155.3762, 493.9443, 3174.5703, 495.11884, 3197.736, 500.01108)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@205" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@201" unique_id=745774969]
+points = PackedVector2Array(3174.5703, 495.11884, 3183.16, 487.54886)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@206" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@201" unique_id=388770195]
+points = PackedVector2Array(3174.5703, 495.11884, 3183.16, 487.54886)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@207" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@201" unique_id=1146944559]
+points = PackedVector2Array(3155.3762, 493.9443, 3159.214, 503.61118)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@208" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@201" unique_id=1344068753]
+points = PackedVector2Array(3155.3762, 493.9443, 3159.214, 503.61118)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@209" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=566000449]
+
+[node name="@Line2D@210" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@209" unique_id=839903881]
+points = PackedVector2Array(3162.2488, 506.0033, 3181.207, 534.07587, 3186.2844, 553.99524, 3188.8645, 576.18286, 3185.3394, 596.9825, 3179.4119, 614.07404, 3175.6982, 632.7536, 3169.9297, 665.5317)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@211" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@209" unique_id=546716434]
+points = PackedVector2Array(3162.2488, 506.0033, 3181.207, 534.07587, 3186.2844, 553.99524, 3188.8645, 576.18286, 3185.3394, 596.9825, 3179.4119, 614.07404, 3175.6982, 632.7536, 3169.9297, 665.5317)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@212" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@209" unique_id=1771636872]
+points = PackedVector2Array(3162.2488, 506.0033, 3181.207, 534.07587, 3186.2844, 553.99524, 3188.8645, 576.18286, 3185.3394, 596.9825, 3179.4119, 614.07404, 3175.6982, 632.7536, 3169.9297, 665.5317)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@213" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@209" unique_id=1455549382]
+points = PackedVector2Array(3169.9297, 665.5317, 3149.443, 672.91724)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@214" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@209" unique_id=1115921099]
+points = PackedVector2Array(3169.9297, 665.5317, 3149.443, 672.91724)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@215" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@209" unique_id=1944864529]
+points = PackedVector2Array(3185.3394, 596.9825, 3195.3606, 606.4956)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@216" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@209" unique_id=713881976]
+points = PackedVector2Array(3185.3394, 596.9825, 3195.3606, 606.4956)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@217" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1799561865]
+
+[node name="@Line2D@218" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@217" unique_id=1354849109]
+points = PackedVector2Array(3212.6614, 480.42093, 3194.702, 498.27307, 3181.0542, 513.9014, 3170.5513, 528.9183, 3155.1663, 554.23566, 3132.8748, 576.6719, 3118.9712, 598.0107, 3106.316, 617.8295)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@219" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@217" unique_id=2005406438]
+points = PackedVector2Array(3212.6614, 480.42093, 3194.702, 498.27307, 3181.0542, 513.9014, 3170.5513, 528.9183, 3155.1663, 554.23566, 3132.8748, 576.6719, 3118.9712, 598.0107, 3106.316, 617.8295)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@220" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@217" unique_id=1633467538]
+points = PackedVector2Array(3212.6614, 480.42093, 3194.702, 498.27307, 3181.0542, 513.9014, 3170.5513, 528.9183, 3155.1663, 554.23566, 3132.8748, 576.6719, 3118.9712, 598.0107, 3106.316, 617.8295)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@221" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@217" unique_id=707482275]
+points = PackedVector2Array(3181.0542, 513.9014, 3167.1594, 515.9976)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@222" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@217" unique_id=1376019815]
+points = PackedVector2Array(3181.0542, 513.9014, 3167.1594, 515.9976)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@223" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@217" unique_id=452414171]
+points = PackedVector2Array(3132.8748, 576.6719, 3120.7517, 577.70917)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@224" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@217" unique_id=503774636]
+points = PackedVector2Array(3132.8748, 576.6719, 3120.7517, 577.70917)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@225" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1477896973]
+
+[node name="@Line2D@226" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@225" unique_id=1367782942]
+points = PackedVector2Array(2896.751, 434.79037, 2877.1875, 457.43307, 2860.399, 471.1529, 2842.46, 483.70364, 2819.4524, 501.85672, 2795.3174, 520.35486, 2773.1995, 536.3395, 2748.9414, 553.55414)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@227" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@225" unique_id=2097869752]
+points = PackedVector2Array(2896.751, 434.79037, 2877.1875, 457.43307, 2860.399, 471.1529, 2842.46, 483.70364, 2819.4524, 501.85672, 2795.3174, 520.35486, 2773.1995, 536.3395, 2748.9414, 553.55414)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@228" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@225" unique_id=2030842620]
+points = PackedVector2Array(2896.751, 434.79037, 2877.1875, 457.43307, 2860.399, 471.1529, 2842.46, 483.70364, 2819.4524, 501.85672, 2795.3174, 520.35486, 2773.1995, 536.3395, 2748.9414, 553.55414)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@229" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@225" unique_id=1390616532]
+points = PackedVector2Array(2842.46, 483.70364, 2832.0479, 479.60266)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@230" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@225" unique_id=154521430]
+points = PackedVector2Array(2842.46, 483.70364, 2832.0479, 479.60266)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@231" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=687088751]
+
+[node name="@Line2D@232" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@231" unique_id=1627742387]
+points = PackedVector2Array(3108.3093, 501.74503, 3109.5173, 528.1251, 3107.6387, 553.11206, 3098.2273, 579.04584, 3087.571, 607.28235, 3071.3298, 630.0365, 3055.507, 648.05566, 3037.6777, 658.3159)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@233" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@231" unique_id=1110415925]
+points = PackedVector2Array(3108.3093, 501.74503, 3109.5173, 528.1251, 3107.6387, 553.11206, 3098.2273, 579.04584, 3087.571, 607.28235, 3071.3298, 630.0365, 3055.507, 648.05566, 3037.6777, 658.3159)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@234" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@231" unique_id=1302649665]
+points = PackedVector2Array(3108.3093, 501.74503, 3109.5173, 528.1251, 3107.6387, 553.11206, 3098.2273, 579.04584, 3087.571, 607.28235, 3071.3298, 630.0365, 3055.507, 648.05566, 3037.6777, 658.3159)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@235" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@231" unique_id=1908073939]
+points = PackedVector2Array(3098.2273, 579.04584, 3086.041, 571.7757)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@236" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@231" unique_id=2101382392]
+points = PackedVector2Array(3098.2273, 579.04584, 3086.041, 571.7757)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@237" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@231" unique_id=889980811]
+points = PackedVector2Array(3071.3298, 630.0365, 3056.6047, 622.8634)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@238" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@231" unique_id=234709566]
+points = PackedVector2Array(3071.3298, 630.0365, 3056.6047, 622.8634)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Node2D@239" type="Node2D" parent="Depth/Cracks/FadeOut/FadeIn" unique_id=1650436929]
+
+[node name="@Line2D@240" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@239" unique_id=618056812]
+points = PackedVector2Array(3324.7075, 490.3531, 3344.2244, 505.34177, 3366.8176, 521.3107, 3391.6724, 541.78973, 3408.394, 569.18994, 3423.6833, 587.4586, 3432.6404, 609.9029)
+width = 5.0
+default_color = Color(1, 0.9, 0.7, 0.18)
+
+[node name="@Line2D@241" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@239" unique_id=469128515]
+points = PackedVector2Array(3324.7075, 490.3531, 3344.2244, 505.34177, 3366.8176, 521.3107, 3391.6724, 541.78973, 3408.394, 569.18994, 3423.6833, 587.4586, 3432.6404, 609.9029)
+width = 2.5
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@242" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@239" unique_id=2081100681]
+points = PackedVector2Array(3324.7075, 490.3531, 3344.2244, 505.34177, 3366.8176, 521.3107, 3391.6724, 541.78973, 3408.394, 569.18994, 3423.6833, 587.4586, 3432.6404, 609.9029)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="@Line2D@243" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@239" unique_id=350253436]
+points = PackedVector2Array(3391.6724, 541.78973, 3382.6826, 560.9174)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.16, 1)
+
+[node name="@Line2D@244" type="Line2D" parent="Depth/Cracks/FadeOut/FadeIn/@Node2D@239" unique_id=837622289]
+points = PackedVector2Array(3391.6724, 541.78973, 3382.6826, 560.9174)
+width = 1.0
+default_color = Color(1, 0.96, 0.86, 0.95)
+
+[node name="ForeRooms" type="Node2D" parent="Depth" unique_id=2033785099]
+z_index = 40
+
+[node name="Room0" type="Node2D" parent="Depth/ForeRooms" unique_id=171689335]
+script = ExtResource("9_ixlnl")
+room = Rect2(4032, 640, 448, 256)
+
+[node name="Rubble0" type="Node2D" parent="Depth/ForeRooms/Room0" unique_id=1783082128]
+position = Vector2(4049.2231, 856.12054)
+
+[node name="Rubble" type="Polygon2D" parent="Depth/ForeRooms/Room0/Rubble0" unique_id=1724782702]
+color = Color(0.03, 0.022, 0.035, 1)
+polygon = PackedVector2Array(-82.22562, 720, -82.22562, 23.4, -63.95326, 13.5491705, -45.6809, 0.47394362, -27.40854, -5.544941, -9.13618, -6.530929, 9.13618, -7.197185, 27.40854, -1.4163276, 45.6809, 0.51083785, 63.95326, 13.986364, 82.22562, 23.4, 82.22562, 720)
+
+[node name="Rubble1" type="Node2D" parent="Depth/ForeRooms/Room0" unique_id=1415928681]
+position = Vector2(4090.3665, 867.2896)
+
+[node name="Rubble" type="Polygon2D" parent="Depth/ForeRooms/Room0/Rubble1" unique_id=1662440355]
+color = Color(0.05, 0.04, 0.055, 1)
+polygon = PackedVector2Array(-49.33289, 720, -49.33289, 17.1, -38.370026, 8.608393, -27.40716, 2.9723933, -16.444296, -1.7425219, -5.481432, -6.156106, 5.481432, -2.4378798, 16.444296, 2.3391223, 27.40716, 3.5174577, 38.370026, 13.103271, 49.33289, 17.1, 49.33289, 720)
+
+[node name="Rubble2" type="Node2D" parent="Depth/ForeRooms/Room0" unique_id=911883244]
+position = Vector2(4091.177, 866.2722)
+
+[node name="Rubble" type="Polygon2D" parent="Depth/ForeRooms/Room0/Rubble2" unique_id=259354854]
+color = Color(0.05, 0.04, 0.055, 1)
+polygon = PackedVector2Array(-46.7517, 720, -46.7517, 17.1, -36.362434, 11.421085, -25.973167, 6.649398, -15.5839, -1.5469339, -5.1946335, -6.993429, 5.1946335, -4.1143746, 15.5839, 0.18060833, 25.973167, 6.235143, 36.362434, 12.555172, 46.7517, 17.1, 46.7517, 720)
+
+[node name="Room1" type="Node2D" parent="Depth/ForeRooms" unique_id=671064297]
+script = ExtResource("9_ixlnl")
+room = Rect2(4032, 896, 448, 256)
+
+[node name="Rubble0" type="Node2D" parent="Depth/ForeRooms/Room1" unique_id=765316237]
+position = Vector2(4112.606, 1105.5188)
+
+[node name="Rubble" type="Polygon2D" parent="Depth/ForeRooms/Room1/Rubble0" unique_id=1637766275]
+color = Color(0.03, 0.022, 0.035, 1)
+polygon = PackedVector2Array(-75.03155, 720, -75.03155, 23.4, -58.357872, 15.736062, -41.684193, 10.146972, -25.010515, 3.6954262, -8.336839, -2.266745, 8.336839, -7.098044, 25.010515, -4.017237, 41.684193, 7.924566, 58.357872, 11.657694, 75.03155, 23.4, 75.03155, 720)
+
+[node name="Rubble1" type="Node2D" parent="Depth/ForeRooms/Room1" unique_id=1602637783]
+position = Vector2(4138.74, 1107.2484)
+
+[node name="Rubble" type="Polygon2D" parent="Depth/ForeRooms/Room1/Rubble1" unique_id=1969920315]
+color = Color(0.05, 0.04, 0.055, 1)
+polygon = PackedVector2Array(-47.574276, 720, -47.574276, 17.1, -37.002216, 12.233825, -26.430153, 5.969494, -15.858092, -0.4458624, -5.286031, -5.9807935, 5.286031, -4.7282257, 15.858092, -4.26234, 26.430153, 4.0743227, 37.002216, 13.713425, 47.574276, 17.1, 47.574276, 720)
+
+[node name="Rubble2" type="Node2D" parent="Depth/ForeRooms/Room1" unique_id=37168271]
+position = Vector2(4083.7385, 1127.6057)
+
+[node name="Rubble" type="Polygon2D" parent="Depth/ForeRooms/Room1/Rubble2" unique_id=1320043830]
+color = Color(0.05, 0.04, 0.055, 1)
+polygon = PackedVector2Array(-58.55518, 720, -58.55518, 17.1, -45.54292, 10.80169, -32.530655, 1.0671024, -19.518393, 2.0688155, -6.506131, -4.232228, 6.506131, -4.0433335, 19.518393, -2.898762, 32.530655, 4.379084, 45.54292, 12.404099, 58.55518, 17.1, 58.55518, 720)
