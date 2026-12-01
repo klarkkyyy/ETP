@@ -67,7 +67,10 @@ func go(path: String) -> void:
 	_tip.text = TIPS[randi() % TIPS.size()]
 	_root.modulate.a = 1.0
 	_root.show()
-	if ResourceLoader.load_threaded_request(path, "", true) != OK:   # sub-threads: game.tscn reads ~40% faster
+	# No sub-threads: they read game.tscn faster but sometimes left a level's
+	# TileSet without its collision, so Ren dropped through the floor into the
+	# void (level select starts on mobile, 2026-12-01).
+	if ResourceLoader.load_threaded_request(path, "", false) != OK:
 		_finish(load(path))   # no thread: load the usual way
 		return
 	set_process(true)

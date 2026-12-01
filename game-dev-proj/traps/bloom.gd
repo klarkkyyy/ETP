@@ -68,9 +68,13 @@ func _physics_process(_delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_sway += delta * 1.3
+	# the sway leans the whole node (a skew is nearly free); only the squash
+	# after a throw redraws it. Redrawing every bloom every frame made Level 13
+	# about 3.5x slower (2026-12-01).
+	skew = sin(_sway) * (0.06 if style == Style.FLOWER else 0.08)
 	if _squash > 0.0:
 		_squash = maxf(0.0, _squash - delta * 4.0)
-	queue_redraw()
+		queue_redraw()
 
 
 func _draw() -> void:
@@ -87,7 +91,7 @@ func _draw_glowcap() -> void:
 	var w := 9.0 * (1.0 + 0.35 * t)
 	var h := 6.0 * (1.0 - 0.45 * t)
 	var stem_h := 5.0 * (1.0 - 0.3 * t)
-	var lean := sin(_sway) * 0.4
+	var lean := 0.0
 	var top := Vector2(lean, -stem_h)
 	# glow, so it reads in the dark
 	draw_circle(top + Vector2(0, -h * 0.5), 11.0 + 4.0 * t, Color(tint, 0.10 + 0.22 * t))
@@ -108,7 +112,7 @@ func _draw_flower() -> void:
 	# stem and two leaves
 	var stem := tint.darkened(0.55)
 	stem = Color(stem.r * 0.6, stem.g * 0.9 + 0.15, stem.b * 0.6)
-	var lean := sin(_sway) * 0.6
+	var lean := 0.0
 	# squashed flat as it throws, then springing back taller
 	var t := _squash
 	var h := 9.0 * (1.0 - 0.45 * t * t) + 3.0 * t * (1.0 - t) * 4.0

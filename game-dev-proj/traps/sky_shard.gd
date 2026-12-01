@@ -43,6 +43,8 @@ var _seen: Array = []       # spawn times already dropped
 var _player: Node2D
 var _bits: CPUParticles2D
 var _rng := RandomNumberGenerator.new()
+var _was_busy := true
+var _was_raining := false
 
 
 func _ready() -> void:
@@ -121,7 +123,16 @@ func _physics_process(delta: float) -> void:
 		keep.append(nd)
 		_hit_ren(nd)
 	_drops = keep
-	queue_redraw()
+	# redraw only while something on it changes (a shard in the air, the
+	# crack warming up, a shower starting or ending): a redraw every frame
+	# for every crack was a big part of Level 13's lag on phones
+	var raining := raining_at(clock)
+	var next := next_drop_in()
+	var busy := not _drops.is_empty() or (next <= warn and raining_at(clock + next))
+	if busy or _was_busy or raining != _was_raining:
+		queue_redraw()
+	_was_busy = busy
+	_was_raining = raining
 
 
 func _near() -> bool:
