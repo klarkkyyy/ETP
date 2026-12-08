@@ -48,6 +48,7 @@ const LIST := [
 	{"id": "tally", "title": "Keeping Count", "text": "Clear Level 11, the Tally.", "rarity": Rarity.RARE},
 	{"id": "chimes", "title": "Ring Out", "text": "Clear Level 12, the Chimes.", "rarity": Rarity.RARE},
 	{"id": "false_dawn", "title": "False Dawn", "text": "Clear Level 13 and see the sky for what it is.", "rarity": Rarity.RARE},
+	{"id": "the_keep", "title": "The Keep", "text": "Clear Level 15 and climb out into the dawn.", "rarity": Rarity.RARE},
 	# Echoes
 	{"id": "second_self", "title": "A Second Pair of Hands", "text": "Unlock your second echo.", "rarity": Rarity.COMMON},
 	{"id": "three_of_me", "title": "Three of Me", "text": "Have three echoes out at once.", "rarity": Rarity.COMMON},
@@ -69,6 +70,10 @@ const LIST := [
 	{"id": "false_dawn_flawless", "title": "Not Fooled", "text": "Clear Level 13 in one run without dying, within its echo goal.", "rarity": Rarity.EPIC},
 	{"id": "no_cover", "title": "No Umbrella", "text": "Get through both of Level 13's shelters without an echo out.", "rarity": Rarity.EPIC},
 	{"id": "weathered", "title": "Weathered the Storm", "text": "Cross Level 13's dome to the end without falling.", "rarity": Rarity.RARE},
+	{"id": "the_keep_flawless", "title": "Better Than His Tries", "text": "Clear Level 15 in one run without dying, within its echo goal.", "rarity": Rarity.EPIC},
+	{"id": "bare_hands", "title": "Bare Hands", "text": "Climb Level 15's Arrow Stair and Crossfire without an echo out.", "rarity": Rarity.EPIC},
+	{"id": "where_he_fell", "title": "Where He Fell", "text": "Cross Level 15's Hall of Lies without falling.", "rarity": Rarity.RARE},
+	{"id": "never_looked_down", "title": "Never Looked Down", "text": "Climb out of Level 15's collapsing tower without falling.", "rarity": Rarity.RARE},
 	{"id": "perfect_pitch", "title": "Perfect Pitch", "text": "Open Level 12's bell tower gate with all three bells struck within half a second of each other.", "rarity": Rarity.RARE},
 	{"id": "again", "title": "Again. And Again.", "text": "Fall 100 times.", "rarity": Rarity.COMMON},
 	{"id": "decades", "title": "Decades of Practice", "text": "Fall 500 times.", "rarity": Rarity.RARE},
@@ -97,10 +102,11 @@ const LIST := [
 ## (LevelList.run_name).
 const CLEARS := {"first_steps": "level_1", "keep_behind": "level_3", "echo_vault": "Level_4", "undercroft": "Level_5", "gauntlet": "Level_6",
 	"outfall": "Level_10", "overseer": "Boss_2", "tally": "Level_11",
-	"chimes": "Level_12", "false_dawn": "Level_13"}
+	"chimes": "Level_12", "false_dawn": "Level_13", "the_keep": "Level_15"}
 ## Clears that need a star and no deaths in that same run (checked as the run ends).
 const FLAWLESS := {"vault_flawless": "Level_4", "pest_control": "Level_5", "tally_flawless": "Level_11",
-	"chimes_flawless": "Level_12", "false_dawn_flawless": "Level_13"}
+	"chimes_flawless": "Level_12", "false_dawn_flawless": "Level_13",
+	"the_keep_flawless": "Level_15"}
 const DEATHLESS_FROM := 4   # "Untouched": Level 4 and later
 const DEATHS := {"again": 100, "decades": 500}
 

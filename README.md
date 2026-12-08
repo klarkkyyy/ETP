@@ -472,3 +472,25 @@
 <img width="1152" height="648" alt="Level 14 - The Rampart" src="docs/level_14/the_rampart.png" />
 <img width="1152" height="648" alt="Level 14 - The Tide" src="docs/level_14/the_tide.png" />
 <img width="1152" height="648" alt="Level 14 - The Arena" src="docs/level_14/the_arena.png" />
+
+<h2 align = "center"> 12/8/2026 </h2>
+===========================================================================================
+<h3 align = "center">Level 15: The Keep (v0.9)</h3>
+
+- "update: added level 15, the last level before the final boss"
+- **Level 15: The Keep.** Level 14 went down into the castle; Level 15 climbs back up the inside of its keep, 23 screens snaking up eight storeys, to the battlements under a real dawn and the Warden's gate
+- New: **the Warden's ghosts**. Amber replays of the Warden's own failed runs play through the rooms and die where he died, on the spikes, the spears, the blades. They show you what a room does, never how to get through it. In some rooms each of his tries gets a little further than the last
+- New: **false floors**. Some of the floor is only painted stone over a spiked pit, and looks exactly like the rest. The only way to tell is to watch where his ghosts fall
+- Rooms include **the Crossfire** (spears from both walls), **the Gallery** (three long swinging blades over a pit), **the Hall of Lies** (false floors under ceiling thorns), **the Bell Stair** (two bells to ring at once under a spear line), **the Ladder** (a wall no jump reaches: stand on two echoes), **the Cloister** (leave an echo out in the rain while you wait for the lift), **the Collapse** and **the Last Walk** along the walls to the gate
+- Its own background: inside, great bells swinging far back, clockwork turning and weights rising and falling, light through arrow slits, cold low down and warmer the higher you climb; on the walls, the sun comes up while you cross them, over the rest of the castle on its hill, mist in the valley, birds and two layers of cloud
+- Echo goal 8
+- New achievements: **The Keep** and **Better Than His Tries** (clear it in one run without dying, within the echo goal), **Bare Hands** (climb the Arrow Stair and the Crossfire with no echo out), **Never Looked Down** (climb out of the collapsing tower without falling), and **Where He Fell** (cross the Hall of Lies without falling)
+- Level select: one page per chapter, each ending on its boss, and it opens on the chapter you're up to
+
+<h4 align = "center">Image Sample</h4>
+
+<img width="1152" height="648" alt="Level 15 - The Gallery" src="docs/level_15/the_gallery.png" />
+<img width="1152" height="648" alt="Level 15 - The Hall of Lies" src="docs/level_15/hall_of_lies.png" />
+<img width="1152" height="648" alt="Level 15 - The Bell Stair" src="docs/level_15/bell_stair.png" />
+<img width="1152" height="648" alt="Level 15 - The Cloister" src="docs/level_15/the_cloister.png" />
+<img width="1152" height="648" alt="Level 15 - The Gate" src="docs/level_15/the_gate.png" />

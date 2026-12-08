@@ -200,8 +200,9 @@
 [ext_resource type="PackedScene" path="res://levels/level_2_stacks.tscn" id="212_lvl2"]
 [ext_resource type="PackedScene" path="res://levels/level_11.tscn" id="213_lvl11"]
 [ext_resource type="PackedScene" path="res://levels/level_12.tscn" id="214_lvl12"]
+[ext_resource type="PackedScene" uid="uid://ba8r2dw2fk55h" path="res://levels/level_14.tscn" id="215_lvl14"]
 [ext_resource type="PackedScene" path="res://levels/level_13.tscn" id="216_lvl13"]
-[ext_resource type="PackedScene" path="res://levels/level_14.tscn" id="215_lvl14"]
+[ext_resource type="PackedScene" path="res://levels/level_15.tscn" id="217_lvl15"]
 [ext_resource type="Script" uid="uid://d3hbty500qum7" path="res://scripts/switch_platforms.gd" id="300_swplat"]
 [ext_resource type="Script" uid="uid://bmxa30lbw0ysj" path="res://spike_trap/all_pads_trigger.gd" id="all_pads_trigger"]
 [ext_resource type="Script" uid="uid://qeaiikbwiqc3" path="res://scripts/darkness.gd" id="darkness_script"]
@@ -24842,12 +24843,6 @@ position = Vector2(130, 159)
 [node name="CeilingLight6" parent="level 1/roomSections/room1" unique_id=1337897391 instance=ExtResource("21_i0anx")]
 position = Vector2(-45, 158)
 
-[node name="SecretChest" parent="level 1" unique_id=1101010103 instance=ExtResource("l3_secret_chest")]
-z_index = 1
-position = Vector2(2670, -171)
-secret_id = "l1_under_the_floor"
-title = "Under the Floor"
-
 [node name="room2" type="Area2D" parent="level 1/roomSections" unique_id=1456730200]
 z_index = 1
 position = Vector2(2925, -362)
@@ -25141,6 +25136,12 @@ script = ExtResource("16_au68y")
 visible = false
 position = Vector2(-4, 88)
 shape = SubResource("RectangleShape2D_0d1sk")
+
+[node name="SecretChest" parent="level 1" unique_id=1101010103 instance=ExtResource("l3_secret_chest")]
+z_index = 1
+position = Vector2(2670, -171)
+secret_id = "l1_under_the_floor"
+title = "Under the Floor"
 
 [node name="StrangerOnTheLanding" type="Node2D" parent="level 1" unique_id=1992623644]
 position = Vector2(2850, -380)
@@ -26393,6 +26394,9 @@ position = Vector2(29000, -9600)
 
 [node name="Level_14" parent="." unique_id=1420214014 instance=ExtResource("215_lvl14")]
 position = Vector2(34500, -9600)
+
+[node name="Level_15" parent="." unique_id=1520215015 instance=ExtResource("217_lvl15")]
+position = Vector2(41000, -9600)
 
 [connection signal="body_entered" from="start/TitleTrigger" to="start/TitleTrigger" method="_on_body_entered"]
 [connection signal="body_entered" from="start/TitleTrigger" to="start/CanvasLayer2" method="_on_title_trigger_body_entered"]

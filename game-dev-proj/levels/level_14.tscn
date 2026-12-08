@@ -1823,7 +1823,7 @@ position = Vector2(3400, 696)
 position = Vector2(3432, 705)
 collision_mask = 2
 this_id = "teleport_l14_out"
-destination_id = "teleport_l6_boss"
+destination_id = "teleport_l15_in"
 sets_checkpoint = true
 
 [node name="Hint" type="Node2D" parent="Exit" unique_id=35938556]

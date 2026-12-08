@@ -3,13 +3,15 @@
 # name under it), old flash-game style. Reached levels can be started from
 # their beginning; the rest are locked. Levels with an echo goal show their
 # star, and cleared levels their fastest time and fewest deaths. "Resume from last lantern" picks up exactly where the save left off.
-# The tiles come in pages of two rows; Prev/Next turn them.
+# One page per chapter: the levels up to and including a boss (Levels 1-5 +
+# Boss, 6-10 + Boss 2, 11-15 + the final boss), three across, two down.
+# Prev/Next turn them.
 extends CanvasLayer
 
 signal closed
 
-const TILE = Vector2(176, 99)  # thumbnail size, 16:9
-const COLUMNS = 4
+const TILE = Vector2(196, 110)  # thumbnail size, 16:9
+const COLUMNS = 3
 const ROWS = 2
 const PER_PAGE = COLUMNS * ROWS
 
@@ -63,10 +65,12 @@ func _ready() -> void:
 	nav.add_child(_next)
 	nav.visible = _page_count() > 1
 	col.add_child(nav)
-	# open on the page with the furthest level reached
-	for i in LevelList.LEVELS.size():
-		if LevelList.LEVELS[i]["id"] in _unlocked:
-			_page = i / PER_PAGE
+	# open on the chapter with the furthest level reached
+	var pages := _pages()
+	for i in pages.size():
+		for e in pages[i]:
+			if e["id"] in _unlocked:
+				_page = i
 	_show_page()
 
 	var back := MenuStyle.button("Back")
@@ -77,8 +81,22 @@ func _ready() -> void:
 	_first.grab_focus()
 
 
+## The levels split into chapters, each ending on a boss (a level whose id
+## starts with "boss"); whatever follows the last boss is the last chapter.
+func _pages() -> Array:
+	var pages: Array = [[]]
+	for e in LevelList.LEVELS:
+		if pages[-1].size() >= PER_PAGE:
+			pages.append([])
+		pages[-1].append(e)
+		if str(e["id"]).begins_with("boss"):
+			pages.append([])
+	if pages[-1].is_empty():
+		pages.pop_back()
+	return pages
+
 func _page_count() -> int:
-	return ceili(LevelList.LEVELS.size() / float(PER_PAGE))
+	return _pages().size()
 
 func _turn(step: int) -> void:
 	_page = clampi(_page + step, 0, _page_count() - 1)
@@ -93,7 +111,7 @@ func _show_page() -> void:
 	for c in _grid.get_children():
 		_grid.remove_child(c)
 		c.queue_free()
-	var levels: Array = LevelList.LEVELS.slice(_page * PER_PAGE, (_page + 1) * PER_PAGE)
+	var levels: Array = _pages()[_page]
 	for e in levels:
 		_grid.add_child(_tile(e, e["id"] in _unlocked, _data))
 	# empty slots keep a short last page the same size, so the buttons don't move
@@ -102,7 +120,7 @@ func _show_page() -> void:
 		gap.custom_minimum_size = TILE + Vector2(12, 60)
 		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_grid.add_child(gap)
-	_page_label.text = "Page %d / %d" % [_page + 1, _page_count()]
+	_page_label.text = "Chapter %d / %d" % [_page + 1, _page_count()]
 	_prev.disabled = _page == 0
 	_next.disabled = _page >= _page_count() - 1
 

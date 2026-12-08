@@ -10,6 +10,7 @@ var max_distance: float = 900.0
 var _travelled := 0.0
 
 func _ready() -> void:
+	add_to_group("spear")   # warden_ghost.gd looks for spears in flight
 	$Sprite.flip_h = direction < 0
 	$Sprite.play("fly")
 	body_entered.connect(_on_body_entered)
