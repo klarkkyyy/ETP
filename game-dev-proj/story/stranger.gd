@@ -90,8 +90,12 @@ func _ready() -> void:
 		queue_free()
 		return
 	visible = false
-	await get_tree().physics_frame
-	await get_tree().physics_frame
+	for i in 2:
+		if not is_inside_tree():
+			return   # the level was loaded on its own and is being swapped for game.tscn
+		await get_tree().physics_frame
+	if not is_inside_tree():
+		return
 	_mat = ShaderMaterial.new()
 	_mat.shader = Shader.new()
 	_mat.shader.code = SHADER

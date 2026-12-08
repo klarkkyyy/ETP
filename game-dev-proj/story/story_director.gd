@@ -82,6 +82,12 @@ const ARRIVAL_BEATS := {
 		{"who": HERO, "text": "Banners. Armour. Someone lived down here."},
 		{"who": WARDEN, "text": "Someone kept it. Mind your step, Ren. Nothing here wants you to stay."},
 	],
+	# Level 14's exit -> Level 15: back up, through the castle's keep.
+	"teleport_l15_in": [
+		{"who": HERO, "text": "Up again. Down, then up, then down again."},
+		{"who": WARDEN, "text": "Not this time. The keep goes all the way to the top."},
+		{"who": WARDEN, "text": "You're close now, Ren. Closer than almost anyone gets."},
+	],
 }
 
 const BOSS_BEATS := {
@@ -136,6 +142,30 @@ const EVENT_BEATS := {
 	"dome": [
 		{"who": HERO, "text": "So there's no way out up here."},
 		{"who": WARDEN, "text": "There never was. The way up goes down first. It always has."},
+	],
+	# Level 15: the first of the Warden's old tries.
+	"tries": [
+		{"who": HERO, "text": "Someone's in here. He keeps... falling."},
+		{"who": WARDEN, "text": "Old tries. The keep remembers every one of them."},
+		{"who": HERO, "text": "Whose?"},
+		{"who": WARDEN, "text": "...Watch where they stop. Then don't stop there."},
+	],
+	# Level 15: the left-hand tower starts to come down.
+	"collapse": [
+		{"who": WARDEN, "text": "It's coming down. Climb, Ren. Don't stop."},
+	],
+	# Level 15: out on the battlements, under a real sky.
+	"dawn": [
+		{"who": HERO, "text": "Light. Is it... is it real this time?"},
+		{"who": WARDEN, "text": "It's real. The only real thing up here."},
+		{"who": HERO, "text": "It's warm."},
+	],
+	# Level 15's end: the gate, and him by it.
+	"gate": [
+		{"who": HERO, "text": "The gate. That's it, isn't it? The way out."},
+		{"who": WARDEN, "text": "One last climb past it. I'll be running it too."},
+		{"who": HERO, "text": "With me?"},
+		{"who": WARDEN, "text": "Against you. Go through when you're ready."},
 	],
 	# Boss 2: just before the Overseer wakes and the chase begins.
 	"overseer": [
