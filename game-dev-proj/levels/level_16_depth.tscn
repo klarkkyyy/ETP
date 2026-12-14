@@ -1,0 +1,1330 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/parallax_region.gd" id="1_4g3nh"]
+[ext_resource type="Script" path="res://scripts/parallax_anchor.gd" id="2_1tpro"]
+[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_00.png" id="3_wu8wc"]
+[ext_resource type="Script" path="res://scripts/climb_sky.gd" id="4_irm6k"]
+[ext_resource type="Script" path="res://scripts/ambient_motion.gd" id="5_duh41"]
+[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_01.png" id="6_n0smk"]
+[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_02.png" id="7_scxc6"]
+[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_03.png" id="8_0pr1f"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_b8xca"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ubcse"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pn53q"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rnshn"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jntps"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nsapj"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_upefa"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8w7md"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_itnch"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d45bk"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hbgaa"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_law5h"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lamqw"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aip3r"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_atb2t"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2yrgc"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_r88mi"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_huhw8"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_slj5y"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g8cy4"]
+gradient = SubResource("Gradient_slj5y")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_aa2an"]
+offsets = PackedFloat32Array(0, 1, 0.42, 0.48)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kx4ak"]
+gradient = SubResource("Gradient_aa2an")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s8l7s"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3fcsl"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_455l2"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_irl47"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gl3lt"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_7101p"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h041s"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d7fsx"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3o7jb"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xwpxl"]
+blend_mode = 1
+
+[sub_resource type="Shader" id="Shader_lcecx"]
+code = "shader_type canvas_item;
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	COLOR.a *= sin(UV.y * PI);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jcltd"]
+shader = SubResource("Shader_lcecx")
+
+[sub_resource type="Gradient" id="Gradient_2a6f3"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_u8tco"]
+seed = 7
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tmlar"]
+width = 256
+height = 48
+noise = SubResource("FastNoiseLite_u8tco")
+color_ramp = SubResource("Gradient_2a6f3")
+seamless = true
+
+[sub_resource type="Shader" id="Shader_eydpt"]
+code = "shader_type canvas_item;
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	COLOR.a *= sin(UV.y * PI);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vtaoo"]
+shader = SubResource("Shader_eydpt")
+
+[sub_resource type="Gradient" id="Gradient_31kru"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_032p4"]
+seed = 7
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1xd1w"]
+width = 256
+height = 48
+noise = SubResource("FastNoiseLite_032p4")
+color_ramp = SubResource("Gradient_31kru")
+seamless = true
+
+[sub_resource type="Shader" id="Shader_y0n54"]
+code = "shader_type canvas_item;
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	COLOR.a *= sin(UV.y * PI);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h74v8"]
+shader = SubResource("Shader_y0n54")
+
+[sub_resource type="Gradient" id="Gradient_mxojc"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_aj4fq"]
+seed = 7
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_obhh5"]
+width = 256
+height = 48
+noise = SubResource("FastNoiseLite_aj4fq")
+color_ramp = SubResource("Gradient_mxojc")
+seamless = true
+
+[node name="SpireDepth" type="Node2D" unique_id=568270217]
+
+[node name="Depth" type="Node2D" parent="." unique_id=2143386291]
+script = ExtResource("1_4g3nh")
+area = Rect2(-200, -200, 1296, 1424)
+
+[node name="Sky" type="Parallax2D" parent="Depth" unique_id=609903364]
+z_index = -137
+scroll_scale = Vector2(0, 0)
+script = ExtResource("2_1tpro")
+design_camera = Vector2(448, 512)
+
+[node name="Dawn" type="Sprite2D" parent="Depth/Sky" unique_id=1526390083]
+modulate = Color(1, 0.86, 0.72, 1)
+texture_filter = 1
+position = Vector2(181, 344)
+scale = Vector2(2.225, 2.225)
+texture = ExtResource("3_wu8wc")
+centered = false
+
+[node name="Warmth" type="ColorRect" parent="Depth/Sky" unique_id=1963845167]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_b8xca")
+offset_left = -19.0
+offset_top = 144.0
+offset_right = 915.0
+offset_bottom = 880.0
+mouse_filter = 2
+color = Color(1, 0.55, 0.3, 1)
+
+[node name="Sunrise" type="Node2D" parent="Depth/Sky" unique_id=1432251865]
+position = Vector2(508, 552)
+script = ExtResource("4_irm6k")
+rise = 110.0
+warmth = NodePath("../Warmth")
+
+[node name="Rays" type="Node2D" parent="Depth/Sky/Sunrise" unique_id=177914563]
+script = ExtResource("5_duh41")
+speed = 0.02
+
+[node name="@Polygon2D@2" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=566511331]
+material = SubResource("CanvasItemMaterial_ubcse")
+color = Color(1, 0.86, 0.6, 0.07982275)
+polygon = PackedVector2Array(0, 0, 300.90488, -28.020405, 302.13422, 6.6178284)
+
+[node name="@Polygon2D@3" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=979642560]
+material = SubResource("CanvasItemMaterial_pn53q")
+color = Color(1, 0.86, 0.6, 0.06868562)
+polygon = PackedVector2Array(0, 0, 246.7979, 107.155205, 238.36125, 124.80127)
+
+[node name="@Polygon2D@4" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=586390340]
+material = SubResource("CanvasItemMaterial_rnshn")
+color = Color(1, 0.86, 0.6, 0.11489002)
+polygon = PackedVector2Array(0, 0, 254.32771, 268.53357, 235.44269, 285.23608)
+
+[node name="@Polygon2D@5" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=411763862]
+material = SubResource("CanvasItemMaterial_jntps")
+color = Color(1, 0.86, 0.6, 0.09358744)
+polygon = PackedVector2Array(0, 0, 134.31943, 246.66113, 114.76757, 256.3432)
+
+[node name="@Polygon2D@6" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=725280102]
+material = SubResource("CanvasItemMaterial_nsapj")
+color = Color(1, 0.86, 0.6, 0.07411799)
+polygon = PackedVector2Array(0, 0, 33.536396, 270.23483, 9.207985, 272.1521)
+
+[node name="@Polygon2D@7" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=775055409]
+material = SubResource("CanvasItemMaterial_upefa")
+color = Color(1, 0.86, 0.6, 0.11325909)
+polygon = PackedVector2Array(0, 0, -102.492615, 226.10225, -119.276344, 217.71567)
+
+[node name="@Polygon2D@8" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=1822227124]
+material = SubResource("CanvasItemMaterial_8w7md")
+color = Color(1, 0.86, 0.6, 0.09206694)
+polygon = PackedVector2Array(0, 0, -180.31544, 207.64679, -203.33385, 185.1653)
+
+[node name="@Polygon2D@9" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=906381480]
+material = SubResource("CanvasItemMaterial_itnch")
+color = Color(1, 0.86, 0.6, 0.09945604)
+polygon = PackedVector2Array(0, 0, -266.00916, 151.77219, -280.22644, 123.56702)
+
+[node name="@Polygon2D@10" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=261608777]
+material = SubResource("CanvasItemMaterial_d45bk")
+color = Color(1, 0.86, 0.6, 0.10383362)
+polygon = PackedVector2Array(0, 0, -262.94977, 25.182606, -264.08926, -5.7974005)
+
+[node name="@Polygon2D@11" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=1685024318]
+material = SubResource("CanvasItemMaterial_hbgaa")
+color = Color(1, 0.86, 0.6, 0.10822706)
+polygon = PackedVector2Array(0, 0, -238.1978, -77.96899, -231.88008, -95.12614)
+
+[node name="@Polygon2D@12" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=30787705]
+material = SubResource("CanvasItemMaterial_law5h")
+color = Color(1, 0.86, 0.6, 0.06637849)
+polygon = PackedVector2Array(0, 0, -249.85971, -200.47224, -226.48006, -226.55196)
+
+[node name="@Polygon2D@13" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=1661958478]
+material = SubResource("CanvasItemMaterial_lamqw")
+color = Color(1, 0.86, 0.6, 0.10097997)
+polygon = PackedVector2Array(0, 0, -136.90167, -242.03297, -107.59075, -256.41034)
+
+[node name="@Polygon2D@14" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=1654330266]
+material = SubResource("CanvasItemMaterial_aip3r")
+color = Color(1, 0.86, 0.6, 0.09363213)
+polygon = PackedVector2Array(0, 0, -34.657173, -312.53104, 1.8513012, -314.4413)
+
+[node name="@Polygon2D@15" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=439966037]
+material = SubResource("CanvasItemMaterial_atb2t")
+color = Color(1, 0.86, 0.6, 0.07835887)
+polygon = PackedVector2Array(0, 0, 116.26708, -325.02725, 137.86452, -316.47137)
+
+[node name="@Polygon2D@16" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=568119014]
+material = SubResource("CanvasItemMaterial_2yrgc")
+color = Color(1, 0.86, 0.6, 0.06500392)
+polygon = PackedVector2Array(0, 0, 216.33353, -238.68398, 236.1341, -219.11397)
+
+[node name="@Polygon2D@17" type="Polygon2D" parent="Depth/Sky/Sunrise/Rays" unique_id=867413941]
+material = SubResource("CanvasItemMaterial_r88mi")
+color = Color(1, 0.86, 0.6, 0.069802195)
+polygon = PackedVector2Array(0, 0, 254.36153, -108.25129, 263.87204, -82.39952)
+
+[node name="SunGlow" type="Sprite2D" parent="Depth/Sky/Sunrise" unique_id=824412511]
+modulate = Color(1, 0.72, 0.42, 0.55)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_huhw8")
+scale = Vector2(1.6, 1.6)
+texture = SubResource("GradientTexture2D_g8cy4")
+
+[node name="Sun" type="Sprite2D" parent="Depth/Sky/Sunrise" unique_id=1784328967]
+modulate = Color(1, 0.9, 0.62, 1)
+texture_filter = 1
+scale = Vector2(0.22, 0.22)
+texture = SubResource("GradientTexture2D_kx4ak")
+
+[node name="Clouds" type="Parallax2D" parent="Depth" unique_id=1057185810]
+z_index = -136
+scroll_scale = Vector2(0.04, 0.04)
+autoscroll = Vector2(-5, 0)
+script = ExtResource("2_1tpro")
+design_camera = Vector2(448, 512)
+
+[node name="Band" type="Sprite2D" parent="Depth/Clouds" unique_id=1425689649]
+modulate = Color(1, 0.86, 0.8, 0.85)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-10952, 324)
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("6_n0smk")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 160)
+
+[node name="HillsFar" type="Parallax2D" parent="Depth" unique_id=542728672]
+z_index = -135
+scroll_scale = Vector2(0.1, 0.1)
+script = ExtResource("2_1tpro")
+design_camera = Vector2(448, 512)
+
+[node name="Band" type="Sprite2D" parent="Depth/HillsFar" unique_id=306211039]
+modulate = Color(0.95, 0.78, 0.74, 1)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-9152, 582)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("7_scxc6")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 160)
+
+[node name="Fill" type="ColorRect" parent="Depth/HillsFar" unique_id=939202899]
+offset_left = -401.1
+offset_top = 836.0
+offset_right = 1297.1
+offset_bottom = 1278.4
+mouse_filter = 2
+color = Color(0.30176473, 0.26917645, 0.34243137, 1)
+
+[node name="Towers" type="Parallax2D" parent="Depth" unique_id=115100473]
+z_index = -134
+scroll_scale = Vector2(0.13, 0.13)
+script = ExtResource("2_1tpro")
+design_camera = Vector2(448, 632)
+
+[node name="@Polygon2D@18" type="Polygon2D" parent="Depth/Towers" unique_id=1031536111]
+color = Color(0.33, 0.22, 0.3, 1)
+polygon = PackedVector2Array(-7.730011, 1252, -7.730011, 653.9059, 39.784588, 648.303, 81.38779, 651.1373, 114.62393, 650.58154, 152.85625, 652.0045, 205.61974, 652.3021, 246.03746, 647.02155, 301.4913, 652.9392, 365.75653, 650.3552, 413.22797, 653.1099, 453.24207, 650.41736, 492.6227, 647.2863, 535.76, 649.8, 573.13367, 650.463, 642.62213, 648.4001, 688.41736, 650.3291, 723.65625, 648.051, 775.9049, 650.3427, 843.1349, 651.05927, 903.73, 1252)
+
+[node name="Fill" type="ColorRect" parent="Depth/Towers" unique_id=915407575]
+offset_left = 71.34056
+offset_top = 615.7622
+offset_right = 83.539246
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@19" type="ColorRect" parent="Depth/Towers" unique_id=350754876]
+offset_left = 71.34056
+offset_top = 610.7622
+offset_right = 75.34056
+offset_bottom = 615.7622
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@20" type="ColorRect" parent="Depth/Towers" unique_id=649251489]
+offset_left = 83.34056
+offset_top = 610.7622
+offset_right = 87.34056
+offset_bottom = 615.7622
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@21" type="ColorRect" parent="Depth/Towers" unique_id=1151916889]
+material = SubResource("CanvasItemMaterial_s8l7s")
+offset_left = 78.28617
+offset_top = 621.7622
+offset_right = 80.28617
+offset_bottom = 624.7622
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@ColorRect@22" type="ColorRect" parent="Depth/Towers" unique_id=1514154080]
+material = SubResource("CanvasItemMaterial_3fcsl")
+offset_left = 76.27974
+offset_top = 631.7622
+offset_right = 78.27974
+offset_bottom = 634.7622
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@Line2D@23" type="Line2D" parent="Depth/Towers" unique_id=401225836]
+points = PackedVector2Array(77.43991, 610.7622, 77.43991, 600.7622)
+width = 1.0
+default_color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="Banner" type="Node2D" parent="Depth/Towers" unique_id=464311149]
+position = Vector2(77.43991, 600.7622)
+script = ExtResource("5_duh41")
+mode = 1
+amount = 0.18
+period = 1.555011
+phase = 0.70807576
+
+[node name="@Polygon2D@24" type="Polygon2D" parent="Depth/Towers/Banner" unique_id=1609469065]
+color = Color(0.55, 0.26, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 7, 1.5, 5, 3, 7, 4.5, 0, 5)
+
+[node name="@ColorRect@25" type="ColorRect" parent="Depth/Towers" unique_id=608952127]
+offset_left = 83.53925
+offset_top = 641.8445
+offset_right = 197.81824
+offset_bottom = 661.8445
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@26" type="ColorRect" parent="Depth/Towers" unique_id=2040944526]
+offset_left = 198.98859
+offset_top = 618.7353
+offset_right = 208.8466
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@Polygon2D@27" type="Polygon2D" parent="Depth/Towers" unique_id=945766413]
+color = Color(0.33, 0.22, 0.3, 1)
+polygon = PackedVector2Array(197.80562, 618.7353, 210.02956, 618.7353, 203.91759, 607.8915)
+
+[node name="@ColorRect@28" type="ColorRect" parent="Depth/Towers" unique_id=1258329987]
+material = SubResource("CanvasItemMaterial_455l2")
+offset_left = 203.61914
+offset_top = 624.7353
+offset_right = 205.61914
+offset_bottom = 627.7353
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@ColorRect@29" type="ColorRect" parent="Depth/Towers" unique_id=1624938956]
+material = SubResource("CanvasItemMaterial_irl47")
+offset_left = 204.00624
+offset_top = 634.7353
+offset_right = 206.00624
+offset_bottom = 637.7353
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@ColorRect@30" type="ColorRect" parent="Depth/Towers" unique_id=1641153516]
+offset_left = 208.84659
+offset_top = 643.8864
+offset_right = 355.42877
+offset_bottom = 663.8864
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@31" type="ColorRect" parent="Depth/Towers" unique_id=1951794599]
+offset_left = 353.91785
+offset_top = 623.4963
+offset_right = 366.79776
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@32" type="ColorRect" parent="Depth/Towers" unique_id=2057741244]
+offset_left = 353.91785
+offset_top = 618.4963
+offset_right = 357.91785
+offset_bottom = 623.4963
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@33" type="ColorRect" parent="Depth/Towers" unique_id=1329303995]
+offset_left = 365.91785
+offset_top = 618.4963
+offset_right = 369.91785
+offset_bottom = 623.4963
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@34" type="ColorRect" parent="Depth/Towers" unique_id=74633061]
+material = SubResource("CanvasItemMaterial_gl3lt")
+offset_left = 355.76926
+offset_top = 629.4963
+offset_right = 357.76926
+offset_bottom = 632.4963
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@ColorRect@35" type="ColorRect" parent="Depth/Towers" unique_id=1482753457]
+offset_left = 366.79776
+offset_top = 641.5218
+offset_right = 453.2316
+offset_bottom = 661.5218
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@36" type="ColorRect" parent="Depth/Towers" unique_id=808560004]
+offset_left = 454.0685
+offset_top = 619.07916
+offset_right = 465.27457
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@37" type="ColorRect" parent="Depth/Towers" unique_id=303278298]
+offset_left = 454.0685
+offset_top = 614.07916
+offset_right = 458.0685
+offset_bottom = 619.07916
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@38" type="ColorRect" parent="Depth/Towers" unique_id=822157082]
+material = SubResource("CanvasItemMaterial_7101p")
+offset_left = 456.02896
+offset_top = 625.07916
+offset_right = 458.02896
+offset_bottom = 628.07916
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@ColorRect@39" type="ColorRect" parent="Depth/Towers" unique_id=1496543701]
+material = SubResource("CanvasItemMaterial_h041s")
+offset_left = 458.49475
+offset_top = 635.07916
+offset_right = 460.49475
+offset_bottom = 638.07916
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@Line2D@40" type="Line2D" parent="Depth/Towers" unique_id=1290281485]
+points = PackedVector2Array(459.67154, 614.07916, 459.67154, 604.07916)
+width = 1.0
+default_color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@Node2D@41" type="Node2D" parent="Depth/Towers" unique_id=1954465547]
+position = Vector2(459.67154, 604.07916)
+script = ExtResource("5_duh41")
+mode = 1
+amount = 0.18
+period = 2.179876
+phase = 0.40767282
+
+[node name="@Polygon2D@42" type="Polygon2D" parent="Depth/Towers/@Node2D@41" unique_id=943114708]
+color = Color(0.55, 0.26, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 7, 1.5, 5, 3, 7, 4.5, 0, 5)
+
+[node name="@ColorRect@43" type="ColorRect" parent="Depth/Towers" unique_id=1828319155]
+offset_left = 465.27457
+offset_top = 642.9843
+offset_right = 534.2866
+offset_bottom = 662.9843
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@44" type="ColorRect" parent="Depth/Towers" unique_id=862727112]
+offset_left = 534.34564
+offset_top = 615.0938
+offset_right = 545.4337
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@Polygon2D@45" type="Polygon2D" parent="Depth/Towers" unique_id=36570294]
+color = Color(0.33, 0.22, 0.3, 1)
+polygon = PackedVector2Array(533.0151, 615.0938, 546.7642, 615.0938, 539.88965, 602.897)
+
+[node name="@ColorRect@46" type="ColorRect" parent="Depth/Towers" unique_id=1521301979]
+material = SubResource("CanvasItemMaterial_d7fsx")
+offset_left = 538.4149
+offset_top = 621.0938
+offset_right = 540.4149
+offset_bottom = 624.0938
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@Line2D@47" type="Line2D" parent="Depth/Towers" unique_id=1909862002]
+points = PackedVector2Array(539.88965, 610.0938, 539.88965, 600.0938)
+width = 1.0
+default_color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@Node2D@48" type="Node2D" parent="Depth/Towers" unique_id=1551196977]
+position = Vector2(539.88965, 600.0938)
+script = ExtResource("5_duh41")
+mode = 1
+amount = 0.18
+period = 2.310212
+phase = 0.8538937
+
+[node name="@Polygon2D@49" type="Polygon2D" parent="Depth/Towers/@Node2D@48" unique_id=1788491776]
+color = Color(0.55, 0.26, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 7, 1.5, 5, 3, 7, 4.5, 0, 5)
+
+[node name="@ColorRect@50" type="ColorRect" parent="Depth/Towers" unique_id=1200807310]
+offset_left = 626.7052
+offset_top = 619.72266
+offset_right = 638.5259
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@51" type="ColorRect" parent="Depth/Towers" unique_id=1740132976]
+offset_left = 626.7052
+offset_top = 614.72266
+offset_right = 630.7052
+offset_bottom = 619.72266
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@52" type="ColorRect" parent="Depth/Towers" unique_id=1216987760]
+offset_left = 638.5259
+offset_top = 643.3625
+offset_right = 729.56934
+offset_bottom = 663.3625
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@53" type="ColorRect" parent="Depth/Towers" unique_id=1706722916]
+offset_left = 730.8422
+offset_top = 610.5371
+offset_right = 740.1172
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@54" type="ColorRect" parent="Depth/Towers" unique_id=1051333518]
+offset_left = 730.8422
+offset_top = 605.5371
+offset_right = 734.8422
+offset_bottom = 610.5371
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@ColorRect@55" type="ColorRect" parent="Depth/Towers" unique_id=1742594513]
+material = SubResource("CanvasItemMaterial_3o7jb")
+offset_left = 733.2233
+offset_top = 616.5371
+offset_right = 735.2233
+offset_bottom = 619.5371
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@ColorRect@56" type="ColorRect" parent="Depth/Towers" unique_id=989216036]
+material = SubResource("CanvasItemMaterial_xwpxl")
+offset_left = 732.8505
+offset_top = 626.5371
+offset_right = 734.8505
+offset_bottom = 629.5371
+mouse_filter = 2
+color = Color(1, 0.82, 0.5, 1)
+
+[node name="@Line2D@57" type="Line2D" parent="Depth/Towers" unique_id=1002696853]
+points = PackedVector2Array(735.47974, 605.5371, 735.47974, 595.5371)
+width = 1.0
+default_color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@Node2D@58" type="Node2D" parent="Depth/Towers" unique_id=1008673903]
+position = Vector2(735.47974, 595.5371)
+script = ExtResource("5_duh41")
+mode = 1
+amount = 0.18
+period = 1.700423
+phase = 0.31205058
+
+[node name="@Polygon2D@59" type="Polygon2D" parent="Depth/Towers/@Node2D@58" unique_id=1969896874]
+color = Color(0.55, 0.26, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 7, 1.5, 5, 3, 7, 4.5, 0, 5)
+
+[node name="@ColorRect@60" type="ColorRect" parent="Depth/Towers" unique_id=411777747]
+offset_left = 833.9756
+offset_top = 609.78937
+offset_right = 846.9356
+offset_bottom = 664.0
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@Polygon2D@61" type="Polygon2D" parent="Depth/Towers" unique_id=1509387494]
+color = Color(0.33, 0.22, 0.3, 1)
+polygon = PackedVector2Array(832.4204, 609.78937, 848.49084, 609.78937, 840.4556, 595.5333)
+
+[node name="@Line2D@62" type="Line2D" parent="Depth/Towers" unique_id=1403141826]
+points = PackedVector2Array(840.4556, 604.78937, 840.4556, 594.78937)
+width = 1.0
+default_color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="@Node2D@63" type="Node2D" parent="Depth/Towers" unique_id=1177952525]
+position = Vector2(840.4556, 594.78937)
+script = ExtResource("5_duh41")
+mode = 1
+amount = 0.18
+period = 1.8150047
+phase = 0.5415475
+
+[node name="@Polygon2D@64" type="Polygon2D" parent="Depth/Towers/@Node2D@63" unique_id=532738066]
+color = Color(0.55, 0.26, 0.3, 1)
+polygon = PackedVector2Array(0, 0, 7, 1.5, 5, 3, 7, 4.5, 0, 5)
+
+[node name="@ColorRect@65" type="ColorRect" parent="Depth/Towers" unique_id=1338565592]
+offset_left = 846.93567
+offset_top = 638.31067
+offset_right = 931.23914
+offset_bottom = 658.31067
+mouse_filter = 2
+color = Color(0.33, 0.22, 0.3, 1)
+
+[node name="Mist" type="Parallax2D" parent="Depth" unique_id=831595182]
+z_index = -133
+scroll_scale = Vector2(0.16, 0.16)
+autoscroll = Vector2(6, 0)
+script = ExtResource("2_1tpro")
+design_camera = Vector2(448, 512)
+
+[node name="Band" type="Sprite2D" parent="Depth/Mist" unique_id=1776631113]
+modulate = Color(1, 0.88, 0.86, 0.28)
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_jcltd")
+position = Vector2(-5552, 628)
+texture = SubResource("NoiseTexture2D_tmlar")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 48)
+
+[node name="@Sprite2D@66" type="Sprite2D" parent="Depth/Mist" unique_id=920543307]
+modulate = Color(1, 0.88, 0.86, 0.28)
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_vtaoo")
+position = Vector2(-5552, 650)
+texture = SubResource("NoiseTexture2D_1xd1w")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 48)
+
+[node name="@Sprite2D@67" type="Sprite2D" parent="Depth/Mist" unique_id=1765905107]
+modulate = Color(1, 0.88, 0.86, 0.28)
+texture_filter = 1
+texture_repeat = 2
+material = SubResource("ShaderMaterial_h74v8")
+position = Vector2(-5552, 672)
+texture = SubResource("NoiseTexture2D_obhh5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 48)
+
+[node name="HillsNear" type="Parallax2D" parent="Depth" unique_id=1063352250]
+z_index = -132
+scroll_scale = Vector2(0.2, 0.2)
+script = ExtResource("2_1tpro")
+design_camera = Vector2(448, 512)
+
+[node name="Band" type="Sprite2D" parent="Depth/HillsNear" unique_id=1862492134]
+modulate = Color(0.72, 0.56, 0.58, 1)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-8992, 672)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("8_0pr1f")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 160)
+
+[node name="Fill" type="ColorRect" parent="Depth/HillsNear" unique_id=633625762]
+offset_left = -423.2
+offset_top = 926.0
+offset_right = 1319.2
+offset_bottom = 1326.0
+mouse_filter = 2
+color = Color(0.20611766, 0.1844706, 0.2979608, 1)
+
+[node name="CloudsNear" type="Parallax2D" parent="Depth" unique_id=447446318]
+z_index = -131
+scroll_scale = Vector2(0.24, 0.24)
+autoscroll = Vector2(-12, 0)
+script = ExtResource("2_1tpro")
+design_camera = Vector2(448, 512)
+
+[node name="Band" type="Sprite2D" parent="Depth/CloudsNear" unique_id=1339494056]
+modulate = Color(1, 0.8, 0.78, 0.5)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-7352, 212)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_n0smk")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 160)
+
+[node name="@Sprite2D@68" type="Sprite2D" parent="Depth/CloudsNear" unique_id=472348999]
+modulate = Color(1, 0.8, 0.78, 0.5)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-7052, 382)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_n0smk")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 160)
+
+[node name="@Sprite2D@69" type="Sprite2D" parent="Depth/CloudsNear" unique_id=2081738711]
+modulate = Color(1, 0.8, 0.78, 0.5)
+texture_filter = 1
+texture_repeat = 3
+position = Vector2(-6752, 552)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_n0smk")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 12000, 160)
+
+[node name="Birds" type="Parallax2D" parent="Depth" unique_id=408920112]
+z_index = -130
+scroll_scale = Vector2(0.06, 0.06)
+autoscroll = Vector2(-14, 0)
+script = ExtResource("2_1tpro")
+design_camera = Vector2(448, 188)
+
+[node name="Flock" type="Node2D" parent="Depth/Birds" unique_id=1974662098]
+position = Vector2(-3552, 125.61066)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 3.6407757
+period = 2.38305
+phase = 0.9955782
+
+[node name="@Polygon2D@70" type="Polygon2D" parent="Depth/Birds/Flock" unique_id=580376422]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.698149, -3.6198707, 0, -1.7707963, 3.698149, -3.6198707, 0, -0.2915367)
+
+[node name="@Polygon2D@71" type="Polygon2D" parent="Depth/Birds/Flock" unique_id=1839311901]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(8.077925, 2.3473008, 11.56543, 4.091053, 15.052935, 2.3473008, 11.56543, 5.486055)
+
+[node name="@Polygon2D@72" type="Polygon2D" parent="Depth/Birds/Flock" unique_id=1862966448]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(19.191294, 5.6482754, 22.401583, 7.25342, 25.611872, 5.6482754, 22.401583, 8.537536)
+
+[node name="@Node2D@73" type="Node2D" parent="Depth/Birds" unique_id=2062816271]
+position = Vector2(-3248.6746, 164.81844)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 2.777173
+period = 2.4537096
+phase = 0.22200851
+
+[node name="@Polygon2D@74" type="Polygon2D" parent="Depth/Birds/@Node2D@73" unique_id=1085024835]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.6895487, -0.9665133, 0, 0.8782611, 3.6895487, -0.9665133, 0, 2.3540807)
+
+[node name="@Polygon2D@75" type="Polygon2D" parent="Depth/Birds/@Node2D@73" unique_id=1607384709]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(9.322768, 1.3083965, 12.839881, 3.0669527, 16.356993, 1.3083965, 12.839881, 4.473798)
+
+[node name="@Polygon2D@76" type="Polygon2D" parent="Depth/Birds/@Node2D@73" unique_id=899562997]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(18.458588, 6.007998, 22.432882, 7.995146, 26.407177, 6.007998, 22.432882, 9.584864)
+
+[node name="@Polygon2D@77" type="Polygon2D" parent="Depth/Birds/@Node2D@73" unique_id=2083062709]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(26.108587, 4.6827683, 28.976719, 6.116834, 31.84485, 4.6827683, 28.976719, 7.2640867)
+
+[node name="@Polygon2D@78" type="Polygon2D" parent="Depth/Birds/@Node2D@73" unique_id=519699190]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(36.19693, 8.053597, 38.896233, 9.403248, 41.595535, 8.053597, 38.896233, 10.482968)
+
+[node name="@Node2D@79" type="Node2D" parent="Depth/Birds" unique_id=230885033]
+position = Vector2(-2863.9797, 87.56119)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 2.7795753
+period = 2.0380776
+phase = 0.059945606
+
+[node name="@Polygon2D@80" type="Polygon2D" parent="Depth/Birds/@Node2D@79" unique_id=1695701057]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.6089137, -0.25834668, 0, 1.5461102, 3.6089137, -0.25834668, 0, 2.9896755)
+
+[node name="@Polygon2D@81" type="Polygon2D" parent="Depth/Birds/@Node2D@79" unique_id=690345156]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(6.21225, -3.0667539, 9.583479, -1.3811395, 12.954708, -3.0667539, 9.583479, -0.032648087)
+
+[node name="@Polygon2D@82" type="Polygon2D" parent="Depth/Birds/@Node2D@79" unique_id=1944044960]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(16.227825, 5.7206535, 19.076576, 7.145029, 21.925327, 5.7206535, 19.076576, 8.28453)
+
+[node name="@Polygon2D@83" type="Polygon2D" parent="Depth/Birds/@Node2D@79" unique_id=64187340]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(30.107174, 3.4235678, 32.6764, 4.7081804, 35.245625, 3.4235678, 32.6764, 5.7358704)
+
+[node name="@Node2D@84" type="Node2D" parent="Depth/Birds" unique_id=1906043851]
+position = Vector2(-2447.3618, 116.94946)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 3.7746525
+period = 1.8903917
+phase = 0.9475583
+
+[node name="@Polygon2D@85" type="Polygon2D" parent="Depth/Birds/@Node2D@84" unique_id=91775238]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.1427832, -4.604208, 0, -3.0328164, 3.1427832, -4.604208, 0, -1.7757032)
+
+[node name="@Polygon2D@86" type="Polygon2D" parent="Depth/Birds/@Node2D@84" unique_id=1790734665]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(6.637415, 6.111757, 9.823939, 7.705019, 13.010464, 6.111757, 9.823939, 8.979629)
+
+[node name="@Node2D@87" type="Node2D" parent="Depth/Birds" unique_id=1893772964]
+position = Vector2(-2072.229, 88.891174)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 2.5868077
+period = 2.4140213
+phase = 0.6469255
+
+[node name="@Polygon2D@88" type="Polygon2D" parent="Depth/Birds/@Node2D@87" unique_id=1878141581]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-2.7337804, -0.65870833, 0, 0.70818186, 2.7337804, -0.65870833, 0, 1.801694)
+
+[node name="@Polygon2D@89" type="Polygon2D" parent="Depth/Birds/@Node2D@87" unique_id=1195738185]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(10.156737, -5.1150255, 13.927645, -3.2295718, 17.698553, -5.1150255, 13.927645, -1.7212088)
+
+[node name="@Polygon2D@90" type="Polygon2D" parent="Depth/Birds/@Node2D@87" unique_id=841073636]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(20.811365, 4.531973, 23.672403, 5.962492, 26.533442, 4.531973, 23.672403, 7.1069074)
+
+[node name="@Node2D@91" type="Node2D" parent="Depth/Birds" unique_id=1181848383]
+position = Vector2(-1656.3337, 149.09406)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 3.167869
+period = 2.3539734
+phase = 0.46151328
+
+[node name="@Polygon2D@92" type="Polygon2D" parent="Depth/Birds/@Node2D@91" unique_id=1263368823]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-2.829512, -3.978817, 0, -2.5640612, 2.829512, -3.978817, 0, -1.4322565)
+
+[node name="@Polygon2D@93" type="Polygon2D" parent="Depth/Birds/@Node2D@91" unique_id=760226531]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(8.174033, 5.9743743, 10.999685, 7.3872004, 13.825337, 5.9743743, 10.999685, 8.517462)
+
+[node name="@Node2D@94" type="Node2D" parent="Depth/Birds" unique_id=194649052]
+position = Vector2(-1213.5212, 102.93721)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 4.7445645
+period = 1.6745528
+phase = 0.031292606
+
+[node name="@Polygon2D@95" type="Polygon2D" parent="Depth/Birds/@Node2D@94" unique_id=81447573]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-2.9599187, -6.467645, 0, -4.9876857, 2.9599187, -6.467645, 0, -3.803718)
+
+[node name="@Polygon2D@96" type="Polygon2D" parent="Depth/Birds/@Node2D@94" unique_id=183563161]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(10.471087, -3.8501186, 13.061222, -2.5550513, 15.651357, -3.8501186, 13.061222, -1.5189974)
+
+[node name="@Node2D@97" type="Node2D" parent="Depth/Birds" unique_id=741271090]
+position = Vector2(-813.4916, 165.65518)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 2.5215054
+period = 1.6803885
+phase = 0.009347702
+
+[node name="@Polygon2D@98" type="Polygon2D" parent="Depth/Birds/@Node2D@97" unique_id=580500408]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-2.9622715, 2.4921288, 0, 3.9732647, 2.9622715, 2.4921288, 0, 5.1581736)
+
+[node name="@Polygon2D@99" type="Polygon2D" parent="Depth/Birds/@Node2D@97" unique_id=747869910]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(7.1437984, 0.34460855, 10.677762, 2.1115904, 14.211725, 0.34460855, 10.677762, 3.5251758)
+
+[node name="@Node2D@100" type="Node2D" parent="Depth/Birds" unique_id=776800727]
+position = Vector2(-513.50226, 89.168175)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 2.0178494
+period = 2.250269
+phase = 0.15894452
+
+[node name="@Polygon2D@101" type="Polygon2D" parent="Depth/Birds/@Node2D@100" unique_id=133935886]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-2.8518367, -6.198967, 0, -4.773049, 2.8518367, -6.198967, 0, -3.6323142)
+
+[node name="@Polygon2D@102" type="Polygon2D" parent="Depth/Birds/@Node2D@100" unique_id=1139081184]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(7.7714844, -0.72964096, 10.282462, 0.5258479, 12.79344, -0.72964096, 10.282462, 1.530239)
+
+[node name="@Polygon2D@103" type="Polygon2D" parent="Depth/Birds/@Node2D@100" unique_id=523728069]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(21.636486, -3.4188151, 25.36287, -1.555624, 29.089252, -3.4188151, 25.36287, -0.065071106)
+
+[node name="@Node2D@104" type="Node2D" parent="Depth/Birds" unique_id=149684625]
+position = Vector2(-111.85431, 99.48314)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 3.7510118
+period = 1.8259003
+phase = 0.943006
+
+[node name="@Polygon2D@105" type="Polygon2D" parent="Depth/Birds/@Node2D@104" unique_id=630236341]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.7772508, -7.6420813, 0, -5.7534556, 3.7772508, -7.6420813, 0, -4.2425556)
+
+[node name="@Polygon2D@106" type="Polygon2D" parent="Depth/Birds/@Node2D@104" unique_id=1925873299]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(9.261015, -2.2762773, 11.974396, -0.91958666, 14.687777, -2.2762773, 11.974396, 0.16576588)
+
+[node name="@Polygon2D@107" type="Polygon2D" parent="Depth/Birds/@Node2D@104" unique_id=1479915993]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(17.443552, -1.5909839, 20.265966, -0.17977667, 23.08838, -1.5909839, 20.265966, 0.94918907)
+
+[node name="@Polygon2D@108" type="Polygon2D" parent="Depth/Birds/@Node2D@104" unique_id=1730496580]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(34.79295, 6.480506, 38.140335, 8.1542, 41.48772, 6.480506, 38.140335, 9.493155)
+
+[node name="@Polygon2D@109" type="Polygon2D" parent="Depth/Birds/@Node2D@104" unique_id=1821261331]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(43.298233, 11.616922, 46.911594, 13.423603, 50.524956, 11.616922, 46.911594, 14.868947)
+
+[node name="@Node2D@110" type="Node2D" parent="Depth/Birds" unique_id=39099549]
+position = Vector2(209.84576, 111.02675)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 3.7664816
+period = 1.8555158
+phase = 0.4578612
+
+[node name="@Polygon2D@111" type="Polygon2D" parent="Depth/Birds/@Node2D@110" unique_id=1844552832]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.2633967, -4.8530664, 0, -3.2213683, 3.2633967, -4.8530664, 0, -1.9160097)
+
+[node name="@Polygon2D@112" type="Polygon2D" parent="Depth/Birds/@Node2D@110" unique_id=952843170]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(7.382621, 5.1783066, 10.7403555, 6.857174, 14.09809, 5.1783066, 10.7403555, 8.200268)
+
+[node name="@Polygon2D@113" type="Polygon2D" parent="Depth/Birds/@Node2D@110" unique_id=1747977113]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(17.354685, 3.0436847, 20.090282, 4.411484, 22.82588, 3.0436847, 20.090282, 5.505723)
+
+[node name="@Node2D@114" type="Node2D" parent="Depth/Birds" unique_id=1247775449]
+position = Vector2(657.89844, 109.17987)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 4.6744184
+period = 1.8435273
+phase = 0.96625715
+
+[node name="@Polygon2D@115" type="Polygon2D" parent="Depth/Birds/@Node2D@114" unique_id=826704438]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.176343, 3.1093402, 0, 4.6975117, 3.176343, 3.1093402, 0, 5.968049)
+
+[node name="@Polygon2D@116" type="Polygon2D" parent="Depth/Birds/@Node2D@114" unique_id=124232911]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(8.345402, 1.0531197, 10.917418, 2.3391275, 13.489433, 1.0531197, 10.917418, 3.3679338)
+
+[node name="@Node2D@117" type="Node2D" parent="Depth/Birds" unique_id=1805679849]
+position = Vector2(1110.1088, 133.06815)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 4.420099
+period = 1.9669722
+phase = 0.29776677
+
+[node name="@Polygon2D@118" type="Polygon2D" parent="Depth/Birds/@Node2D@117" unique_id=170035607]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.956085, -2.1112041, 0, -0.13316154, 3.956085, -2.1112041, 0, 1.4492724)
+
+[node name="@Polygon2D@119" type="Polygon2D" parent="Depth/Birds/@Node2D@117" unique_id=286402719]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(9.392846, -1.0668788, 12.701908, 0.5876522, 16.010971, -1.0668788, 12.701908, 1.911277)
+
+[node name="@Polygon2D@120" type="Polygon2D" parent="Depth/Birds/@Node2D@117" unique_id=859604929]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(20.546707, 3.8865743, 24.429932, 5.828186, 28.313156, 3.8865743, 24.429932, 7.3814754)
+
+[node name="@Polygon2D@121" type="Polygon2D" parent="Depth/Birds/@Node2D@117" unique_id=288984966]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(38.164387, 2.8320131, 41.139275, 4.3194566, 44.114162, 2.8320131, 41.139275, 5.5094113)
+
+[node name="@Polygon2D@122" type="Polygon2D" parent="Depth/Birds/@Node2D@117" unique_id=1267641149]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(43.796616, 7.245269, 47.426594, 9.060259, 51.056572, 7.245269, 47.426594, 10.512251)
+
+[node name="@Node2D@123" type="Node2D" parent="Depth/Birds" unique_id=774451167]
+position = Vector2(1572.8553, 100.982285)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 4.909771
+period = 2.152364
+phase = 0.013070353
+
+[node name="@Polygon2D@124" type="Polygon2D" parent="Depth/Birds/@Node2D@123" unique_id=1489447736]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.017985, 3.220943, 0, 4.7299356, 3.017985, 3.220943, 0, 5.93713)
+
+[node name="@Polygon2D@125" type="Polygon2D" parent="Depth/Birds/@Node2D@123" unique_id=724301488]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(10.040316, 1.7899115, 13.467069, 3.5032883, 16.893822, 1.7899115, 13.467069, 4.8739896)
+
+[node name="@Polygon2D@126" type="Polygon2D" parent="Depth/Birds/@Node2D@123" unique_id=204630624]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(19.094217, -2.730822, 21.628601, -1.4636307, 24.162985, -2.730822, 21.628601, -0.4498775)
+
+[node name="@Node2D@127" type="Node2D" parent="Depth/Birds" unique_id=938084809]
+position = Vector2(1838.2727, 153.53278)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 4.718385
+period = 2.4842196
+phase = 0.9317159
+
+[node name="@Polygon2D@128" type="Polygon2D" parent="Depth/Birds/@Node2D@127" unique_id=977688097]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-2.958357, 1.604226, 0, 3.0834045, 2.958357, 1.604226, 0, 4.2667475)
+
+[node name="@Polygon2D@129" type="Polygon2D" parent="Depth/Birds/@Node2D@127" unique_id=1780778612]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(6.6125784, 3.7623982, 10.353817, 5.6330175, 14.095056, 3.7623982, 10.353817, 7.129513)
+
+[node name="@Polygon2D@130" type="Polygon2D" parent="Depth/Birds/@Node2D@127" unique_id=1885869828]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(15.335824, -1.0697254, 18.751617, 0.6381712, 22.16741, -1.0697254, 18.751617, 2.0044885)
+
+[node name="@Polygon2D@131" type="Polygon2D" parent="Depth/Birds/@Node2D@127" unique_id=868232008]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(30.233, 6.192438, 33.004128, 7.578002, 35.775257, 6.192438, 33.004128, 8.686453)
+
+[node name="@Polygon2D@132" type="Polygon2D" parent="Depth/Birds/@Node2D@127" unique_id=15471387]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(40.862366, 2.943672, 44.60966, 4.81732, 48.356956, 2.943672, 44.60966, 6.3162384)
+
+[node name="@Node2D@133" type="Node2D" parent="Depth/Birds" unique_id=784011943]
+position = Vector2(2325.4363, 97.63232)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 3.8250768
+period = 2.3440373
+phase = 0.98759985
+
+[node name="@Polygon2D@134" type="Polygon2D" parent="Depth/Birds/@Node2D@133" unique_id=873910761]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-2.8297362, -1.09389, 0, 0.32097816, 2.8297362, -1.09389, 0, 1.4528726)
+
+[node name="@Polygon2D@135" type="Polygon2D" parent="Depth/Birds/@Node2D@133" unique_id=1325707504]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(6.644695, -0.66584945, 9.193261, 0.6084337, 11.741827, -0.66584945, 9.193261, 1.6278603)
+
+[node name="@Polygon2D@136" type="Polygon2D" parent="Depth/Birds/@Node2D@133" unique_id=774518883]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(23.379189, 6.673795, 25.94577, 7.9570856, 28.512352, 6.673795, 25.94577, 8.983718)
+
+[node name="@Polygon2D@137" type="Polygon2D" parent="Depth/Birds/@Node2D@133" unique_id=2097916217]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(36.58553, 9.747718, 39.22519, 11.067547, 41.86485, 9.747718, 39.22519, 12.12341)
+
+[node name="@Node2D@138" type="Node2D" parent="Depth/Birds" unique_id=1937985416]
+position = Vector2(2731.918, 124.09592)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 4.5872183
+period = 1.9047598
+phase = 0.21392544
+
+[node name="@Polygon2D@139" type="Polygon2D" parent="Depth/Birds/@Node2D@138" unique_id=1112974100]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.1052182, -2.8770933, 0, -1.3244843, 3.1052182, -2.8770933, 0, -0.0823971)
+
+[node name="@Polygon2D@140" type="Polygon2D" parent="Depth/Birds/@Node2D@138" unique_id=161037052]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(10.072906, -5.629157, 13.968153, -3.6815333, 17.863401, -5.629157, 13.968153, -2.1234343)
+
+[node name="@Node2D@141" type="Node2D" parent="Depth/Birds" unique_id=368941568]
+position = Vector2(3073.9355, 101.08159)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 4.499984
+period = 1.910498
+phase = 0.7702898
+
+[node name="@Polygon2D@142" type="Polygon2D" parent="Depth/Birds/@Node2D@141" unique_id=1743987162]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-2.9253864, 2.409173, 0, 3.8718662, 2.9253864, 2.409173, 0, 5.042021)
+
+[node name="@Polygon2D@143" type="Polygon2D" parent="Depth/Birds/@Node2D@141" unique_id=1964944793]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(5.9024763, 6.206156, 9.051637, 7.780736, 12.200797, 6.206156, 9.051637, 9.0404005)
+
+[node name="@Polygon2D@144" type="Polygon2D" parent="Depth/Birds/@Node2D@141" unique_id=822347658]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(21.981146, 1.0069609, 24.798021, 2.4153986, 27.614897, 1.0069609, 24.798021, 3.5421488)
+
+[node name="@Polygon2D@145" type="Polygon2D" parent="Depth/Birds/@Node2D@141" unique_id=1285570586]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(37.589466, 1.0048681, 40.515274, 2.467773, 43.441082, 1.0048681, 40.515274, 3.6380968)
+
+[node name="@Polygon2D@146" type="Polygon2D" parent="Depth/Birds/@Node2D@141" unique_id=6903001]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(37.223717, 5.308481, 40.674408, 7.033826, 44.1251, 5.308481, 40.674408, 8.414102)
+
+[node name="@Node2D@147" type="Node2D" parent="Depth/Birds" unique_id=1681715023]
+position = Vector2(3378.1042, 127.15958)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 4.9984837
+period = 2.1223593
+phase = 0.52331465
+
+[node name="@Polygon2D@148" type="Polygon2D" parent="Depth/Birds/@Node2D@147" unique_id=1271674087]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.1864302, 3.528884, 0, 5.122099, 3.1864302, 3.528884, 0, 6.3966713)
+
+[node name="@Polygon2D@149" type="Polygon2D" parent="Depth/Birds/@Node2D@147" unique_id=2004484829]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(6.0769033, -4.637849, 9.171585, -3.090508, 12.266267, -4.637849, 9.171585, -1.8526353)
+
+[node name="@Polygon2D@150" type="Polygon2D" parent="Depth/Birds/@Node2D@147" unique_id=1679223259]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(17.233395, -0.3821609, 19.992718, 0.9975004, 22.75204, -0.3821609, 19.992718, 2.1012294)
+
+[node name="@Polygon2D@151" type="Polygon2D" parent="Depth/Birds/@Node2D@147" unique_id=2032601979]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(38.550213, 8.292293, 41.573803, 9.804088, 44.597393, 8.292293, 41.573803, 11.013524)
+
+[node name="@Node2D@152" type="Node2D" parent="Depth/Birds" unique_id=1155496045]
+position = Vector2(3667.195, 113.31265)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 3.6805968
+period = 2.3638945
+phase = 0.8500179
+
+[node name="@Polygon2D@153" type="Polygon2D" parent="Depth/Birds/@Node2D@152" unique_id=850033252]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-3.127145, -1.4129783, 0, 0.15059423, 3.127145, -1.4129783, 0, 1.4014523)
+
+[node name="@Polygon2D@154" type="Polygon2D" parent="Depth/Birds/@Node2D@152" unique_id=1124405598]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(7.0418215, 1.4194221, 10.493949, 3.1454859, 13.946076, 1.4194221, 10.493949, 4.5263367)
+
+[node name="@Node2D@155" type="Node2D" parent="Depth/Birds" unique_id=712718800]
+position = Vector2(4130.7217, 99.84829)
+script = ExtResource("5_duh41")
+mode = 2
+amount = 2.2074711
+period = 2.1329348
+phase = 0.8768693
+
+[node name="@Polygon2D@156" type="Polygon2D" parent="Depth/Birds/@Node2D@155" unique_id=1256187025]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-2.7536163, -1.6502099, 0, -0.27340174, 2.7536163, -1.6502099, 0, 0.8280448)
+
+[node name="@Polygon2D@157" type="Polygon2D" parent="Depth/Birds/@Node2D@155" unique_id=642695106]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(7.4872384, 4.1438093, 10.6844635, 5.742422, 13.881689, 4.1438093, 10.6844635, 7.021312)
+
+[node name="@Polygon2D@158" type="Polygon2D" parent="Depth/Birds/@Node2D@155" unique_id=1590615367]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(22.46741, -2.4667947, 25.634092, -0.88345337, 28.800776, -2.4667947, 25.634092, 0.38321972)
+
+[node name="@Polygon2D@159" type="Polygon2D" parent="Depth/Birds/@Node2D@155" unique_id=1506845167]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(35.587334, -0.26367664, 39.15001, 1.517662, 42.712685, -0.26367664, 39.15001, 2.942733)
+
+[node name="@Polygon2D@160" type="Polygon2D" parent="Depth/Birds/@Node2D@155" unique_id=2010866339]
+color = Color(0.36, 0.25, 0.3, 1)
+polygon = PackedVector2Array(32.90211, 8.589606, 36.8548, 10.56595, 40.80749, 8.589606, 36.8548, 12.147026)
+
+[node name="Outside" type="Node2D" parent="Depth" unique_id=486374316]
+z_index = -110
+
+[node name="Fill" type="ColorRect" parent="Depth/Outside" unique_id=230192101]
+offset_left = -600.0
+offset_top = -600.0
+offset_right = 1496.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="@ColorRect@161" type="ColorRect" parent="Depth/Outside" unique_id=442048138]
+offset_left = -600.0
+offset_top = 1024.0
+offset_right = 1496.0
+offset_bottom = 1624.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="@ColorRect@162" type="ColorRect" parent="Depth/Outside" unique_id=569837472]
+offset_left = -600.0
+offset_bottom = 1024.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="@ColorRect@163" type="ColorRect" parent="Depth/Outside" unique_id=2014488465]
+offset_left = 896.0
+offset_right = 1496.0
+offset_bottom = 1024.0
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)

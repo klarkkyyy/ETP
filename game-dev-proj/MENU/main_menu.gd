@@ -91,7 +91,7 @@ func _add_trophy_button() -> void:
 	_trophy.pressed.connect(_open_achievements)
 	var w := get_viewport().get_visible_rect().size.x
 	_trophy.position = Vector2(w - 64 - 16, 16)
-	var caption := MenuStyle.label("%d/%d" % [Achievements.unlocked_count(), Achievements.LIST.size()], 14, MenuStyle.DIM)
+	var caption := MenuStyle.label("%d/%d" % [Achievements.unlocked_count(), Achievements.total()], 14, MenuStyle.DIM)
 	caption.position = Vector2(w - 64 - 16, 16 + 66)
 	caption.custom_minimum_size.x = 64
 	var layer := CanvasLayer.new()
