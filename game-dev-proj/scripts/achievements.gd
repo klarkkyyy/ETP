@@ -19,17 +19,18 @@ extends Node
 
 const PATH := "user://achievements.json"
 
-enum Rarity { COMMON, RARE, EPIC, LEGENDARY, IMPOSSIBLE }
-const RARITY_NAMES := ["COMMON", "RARE", "EPIC", "LEGENDARY", "IMPOSSIBLE"]
+enum Rarity { COMMON, RARE, EPIC, LEGENDARY, IMPOSSIBLE, VOID }
+const RARITY_NAMES := ["COMMON", "RARE", "EPIC", "LEGENDARY", "IMPOSSIBLE", "VOID"]
 const RARITY_COLORS := [
 	Color(0.78, 0.8, 0.86),   # common: silver
 	Color(0.4, 0.75, 1.0),    # rare: blue
 	Color(0.78, 0.5, 1.0),    # epic: purple
 	Color(1.0, 0.8, 0.3),     # legendary: gold
 	Color(1.0, 0.28, 0.25),   # impossible: red
+	Color(0.45, 0.22, 0.6),   # void: purple-black (the secret ending; stays ??? even once it's yours)
 ]
 ## Unlocked once every other achievement in LIST is: new ones added to LIST
-## count automatically.
+## count automatically (all but the VOID ones: those aren't part of "every").
 const ALL_OF_THEM := "all_of_them"
 
 ## In display order. `hidden`: the name and text stay "???" until unlocked
@@ -49,6 +50,7 @@ const LIST := [
 	{"id": "chimes", "title": "Ring Out", "text": "Clear Level 12, the Chimes.", "rarity": Rarity.RARE},
 	{"id": "false_dawn", "title": "False Dawn", "text": "Clear Level 13 and see the sky for what it is.", "rarity": Rarity.RARE},
 	{"id": "the_keep", "title": "The Keep", "text": "Clear Level 15 and climb out into the dawn.", "rarity": Rarity.RARE},
+	{"id": "first_light", "title": "First Light", "text": "Beat the Warden to the light.", "rarity": Rarity.EPIC},
 	# Echoes
 	{"id": "second_self", "title": "A Second Pair of Hands", "text": "Unlock your second echo.", "rarity": Rarity.COMMON},
 	{"id": "three_of_me", "title": "Three of Me", "text": "Have three echoes out at once.", "rarity": Rarity.COMMON},
@@ -73,6 +75,10 @@ const LIST := [
 	{"id": "the_keep_flawless", "title": "Better Than His Tries", "text": "Clear Level 15 in one run without dying, within its echo goal.", "rarity": Rarity.EPIC},
 	{"id": "bare_hands", "title": "Bare Hands", "text": "Climb Level 15's Arrow Stair and Crossfire without an echo out.", "rarity": Rarity.EPIC},
 	{"id": "where_he_fell", "title": "Where He Fell", "text": "Cross Level 15's Hall of Lies without falling.", "rarity": Rarity.RARE},
+	{"id": "photo_finish", "title": "Photo Finish", "text": "Beat the Warden by less than a second.", "rarity": Rarity.EPIC},
+	{"id": "saboteur", "title": "Saboteur", "text": "Hold the Warden up with all three of the spire's traps in one race.", "rarity": Rarity.RARE},
+	{"id": "fair_race", "title": "Fair Race", "text": "Beat the Warden without holding him up once.", "rarity": Rarity.LEGENDARY},
+	{"id": "clean_race", "title": "Clean Race", "text": "Beat the Warden without falling once.", "rarity": Rarity.EPIC},
 	{"id": "never_looked_down", "title": "Never Looked Down", "text": "Climb out of Level 15's collapsing tower without falling.", "rarity": Rarity.RARE},
 	{"id": "perfect_pitch", "title": "Perfect Pitch", "text": "Open Level 12's bell tower gate with all three bells struck within half a second of each other.", "rarity": Rarity.RARE},
 	{"id": "again", "title": "Again. And Again.", "text": "Fall 100 times.", "rarity": Rarity.COMMON},
@@ -95,6 +101,8 @@ const LIST := [
 		"hidden": true, "hint": "Something is hidden in Level 14."},
 	{"id": "all_secrets", "title": "Nothing Stays Hidden", "text": "Find every secret.", "rarity": Rarity.LEGENDARY},
 	# Everything
+	{"id": "left_behind", "title": "Left Behind", "text": "Stay.", "rarity": Rarity.VOID, "hidden": true, "void": true,
+		"hint": "???"},
 	{"id": "all_of_them", "title": "Nothing Left Undone", "text": "Unlock every other achievement.", "rarity": Rarity.IMPOSSIBLE},
 ]
 
@@ -146,8 +154,12 @@ static func entry(id: String) -> Dictionary:
 func is_unlocked(id: String) -> bool:
 	return unlocked.has(id)
 
+## Counts leave out the VOID ones: they're not part of the set, only found.
 func unlocked_count() -> int:
-	return LIST.filter(func(a): return unlocked.has(a["id"])).size()
+	return LIST.filter(func(a): return unlocked.has(a["id"]) and not a.get("void", false)).size()
+
+func total() -> int:
+	return LIST.filter(func(a): return not a.get("void", false)).size()
 
 ## Unlocks `id` (once) and pops it up (`quiet`: no pop-up). This is also
 ## where Google Play gets told, once it's hooked up.
@@ -169,7 +181,7 @@ func _check_all(quiet := false) -> void:
 	if unlocked.has(ALL_OF_THEM):
 		return
 	for a in LIST:
-		if a["id"] != ALL_OF_THEM and not unlocked.has(a["id"]):
+		if a["id"] != ALL_OF_THEM and not a.get("void", false) and not unlocked.has(a["id"]):
 			return
 	unlock(ALL_OF_THEM, quiet)
 
@@ -342,7 +354,8 @@ func _toast(a: Dictionary) -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 0)
 	row.add_child(col)
-	for part in [["ACHIEVEMENT UNLOCKED", 13, MenuStyle.DIM], [a["title"], 20, MenuStyle.TEXT], [RARITY_NAMES[a["rarity"]], 13, c]]:
+	var name: String = "???" if a.get("void", false) else a["title"]
+	for part in [["ACHIEVEMENT UNLOCKED", 13, MenuStyle.DIM], [name, 20, MenuStyle.TEXT], [RARITY_NAMES[a["rarity"]], 13, c]]:
 		var l := MenuStyle.label(part[0], part[1], part[2])
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		col.add_child(l)

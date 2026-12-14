@@ -494,3 +494,25 @@
 <img width="1152" height="648" alt="Level 15 - The Bell Stair" src="docs/level_15/bell_stair.png" />
 <img width="1152" height="648" alt="Level 15 - The Cloister" src="docs/level_15/the_cloister.png" />
 <img width="1152" height="648" alt="Level 15 - The Gate" src="docs/level_15/the_gate.png" />
+
+<h2 align = "center"> 12/14/2026 </h2>
+===========================================================================================
+<h3 align = "center">Final Level: First Light (v0.95)</h3>
+
+- "update: added the final level, the race against the Warden"
+- **Final Level: First Light.** Through the Warden's gate at the top of the Keep, Ren comes out onto the spire. The level is called "Freedom" when you arrive; while the Warden declares the race and the gate opens, the name glitches between Freedom and ????? and becomes "First Light" on GO
+- New: **the race**. The Warden climbs the same spire beside you, on the same screen, with the same moves you have: eight screens of rooftops, a wall-jump chimney, the bell cage, the crumbling stair, where he fell, the last stair and the summit. A bar at the top shows who's ahead and by how much, and an arrow points to him when he's off screen. Fall more than 8 seconds behind, or let him reach the light first, and you fall and he goes back to your last lantern
+- New: **sabotage**. A pad on the rooftops drops a portcullis in his path, a pad in the bell cage drops the bell, and a lever drops the middle of his bridge; each holds him up for a few seconds, once per race
+- Ren doesn't understand what's going on, and the Warden never quite answers him. Somewhere on the way up, the Warden stumbles where he fell long ago
+- Lit stone edges on every level (like Level 1's), each in its own level's colours
+- Its own background: the sun climbs and the sky warms the higher you go, over hills, towers, mist, clouds and birds
+- The ending cutscene is still to come; for now the race ends with "THE END"
+- New achievements: **First Light** (beat the Warden to the light), **Photo Finish** (by less than a second), **Saboteur** (hold him up with all three traps in one race), **Fair Race** (beat him without holding him up once), **Clean Race** (beat him without falling once), and one more you'll have to find. Its rarity is new too
+
+<h4 align = "center">Image Sample</h4>
+
+<img width="1152" height="648" alt="First Light - The Gate" src="docs/level_16/the_gate.png" />
+<img width="1152" height="648" alt="First Light - The Bell Cage" src="docs/level_16/bell_cage.png" />
+<img width="1152" height="648" alt="First Light - The Crumbling Stair" src="docs/level_16/crumbling_stair.png" />
+<img width="1152" height="648" alt="First Light - Where He Fell" src="docs/level_16/where_he_fell.png" />
+<img width="1152" height="648" alt="First Light - The Light" src="docs/level_16/first_light.png" />

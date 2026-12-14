@@ -29,7 +29,7 @@ func _ready() -> void:
 	head.add_child(MenuStyle.label("ACHIEVEMENTS", 32))
 	col.add_child(head)
 	var count := Achievements.unlocked_count()
-	col.add_child(MenuStyle.label("%d / %d unlocked" % [count, Achievements.LIST.size()], 18, MenuStyle.DIM))
+	col.add_child(MenuStyle.label("%d / %d unlocked" % [count, Achievements.total()], 18, MenuStyle.DIM))
 
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(ROW_WIDTH + 24, 380)
@@ -63,7 +63,8 @@ func _ready() -> void:
 ## One achievement: trophy, name and description, rarity tag.
 func _row(a: Dictionary) -> PanelContainer:
 	var got := Achievements.is_unlocked(a["id"])
-	var secret: bool = a.get("hidden", false) and not got
+	# VOID ones stay ??? even once they're yours
+	var secret: bool = a.get("hidden", false) and (not got or a.get("void", false))
 	var c: Color = Achievements.RARITY_COLORS[a["rarity"]]
 	var row := PanelContainer.new()
 	row.custom_minimum_size.x = ROW_WIDTH
