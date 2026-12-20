@@ -17,6 +17,14 @@ const RUN_DUST_INTERVAL = 0.15
 const JUMP_BUFFER_TIME = 0.1
 const COYOTE_TIME = 0.1  # after walking or sliding off a ledge, a jump still counts as a ground jump
 
+# ── Feel (looks only: none of this touches movement) ─────────────────────────
+const SPRITE_HALF_HEIGHT = 8.0     # the 16 px frame, centred: squash keeps his feet on the floor
+const SQUASH_TIME = 0.14
+const STRETCH_JUMP = Vector2(0.8, 1.22)
+const STRETCH_DOUBLE = Vector2(0.86, 1.15)
+const LAND_SOFT_SPEED = 140.0      # px/s falling: below this a landing is a quiet step down
+const LAND_HARD_SPEED = 470.0      # above this (a long drop) the landing squashes fully and shakes the view
+
 const AfterJumpDust = preload("res://effects/after_jump_dust.tscn")
 const BeforeJumpDust = preload("res://effects/before_jump_dust.tscn")
 const RunDust = preload("res://effects/run.tscn")
@@ -54,8 +62,12 @@ var _surface_stack: Array = []
 ## applies), e.g. while the game title is on screen.
 var controls_locked: bool = false
 var _launch: float = 0.0  # a bloom's throw (traps/bloom.gd), applied as he next moves
+var _fall_speed: float = 0.0  # how fast he was falling just before he touched down
+var _sprite_base: Vector2
+var _squash_tween: Tween
 
 func _ready() -> void:
+	_sprite_base = anim.position
 	is_dead = true
 	set_physics_process(false)
 	anim.play("spawn")
@@ -140,9 +152,10 @@ func _physics_process(delta: float) -> void:
 			can_double_jump = true
 			_jump_buffer_timer = 0.0
 			_coyote_timer = 0.0
-			SoundManager.play(SFX_JUMP)
+			SoundManager.play_varied(SFX_JUMP)
 			spawn_effect(AfterJumpDust)
 			anim.play("before_or_after_jump")
+			_squash(STRETCH_JUMP)
 		elif is_wall_sliding:
 			velocity.y = WALL_JUMP_VELOCITY_Y
 			velocity.x = get_wall_normal().x * WALL_JUMP_VELOCITY_X
@@ -152,13 +165,15 @@ func _physics_process(delta: float) -> void:
 			_jump_buffer_timer = 0.0
 			spawn_effect(WallJumpDust)
 			anim.play("before_or_after_jump")
+			_squash(STRETCH_DOUBLE)
 		elif can_double_jump:
 			velocity.y = DOUBLE_JUMP_VELOCITY
 			can_double_jump = false
 			_jump_buffer_timer = 0.0
-			SoundManager.play(SFX_JUMP)
+			SoundManager.play_varied(SFX_JUMP, 0.0, 1.08)
 			spawn_effect(DoubleJumpDust)
 			anim.play("double_jump")
+			_squash(STRETCH_DOUBLE)
 
 	var direction := _move_axis()
 	if wall_jump_timer <= 0.0:
@@ -185,6 +200,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = _launch
 		floor_snap_length = 0.0
 		_launch = 0.0
+	if not on_floor_now:
+		_fall_speed = maxf(velocity.y, 0.0)
 	move_and_slide()
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
@@ -232,13 +249,13 @@ func _move_axis() -> float:
 func _play_step() -> void:
 	match _current_surface:
 		"grass":
-			SoundManager.play(SFX_STEP_GRASS)
+			SoundManager.play_varied(SFX_STEP_GRASS)
 		"rock":
-			SoundManager.play(SFX_STEP_ROCK)
+			SoundManager.play_varied(SFX_STEP_ROCK)
 		"wood":
-			SoundManager.play(SFX_STEP_WOOD)
+			SoundManager.play_varied(SFX_STEP_WOOD)
 		_:
-			SoundManager.play(SFX_STEP_ROCK)  # fallback
+			SoundManager.play_varied(SFX_STEP_ROCK)  # fallback
 
 func update_animation() -> void:
 	if is_on_floor():
@@ -271,7 +288,13 @@ func update_animation() -> void:
 				anim.play("jump_down")
 
 func _on_landed() -> void:
-	SoundManager.play(SFX_LAND)
+	var impact := clampf((_fall_speed - LAND_SOFT_SPEED) / (LAND_HARD_SPEED - LAND_SOFT_SPEED), 0.0, 1.0)
+	_fall_speed = 0.0
+	SoundManager.play_varied(SFX_LAND, lerpf(-6.0, 1.5, impact))
+	if impact > 0.0:
+		_squash(Vector2(1.0 + 0.28 * impact, 1.0 - 0.24 * impact))
+	if impact >= 1.0:
+		_shake_view(1.6, 0.16)
 	spawn_effect(BeforeJumpDust)
 	anim.play("before_or_after_jump_pt2")
 	await anim.animation_finished
@@ -289,7 +312,12 @@ func die() -> void:
 	velocity = Vector2.ZERO
 	set_physics_process(false)
 	Echoes.stop_recording()
+	_reset_squash()
 	anim.play("death")
+	_shake_view(2.5, 0.25)
+	# a white flash as he's hit (self_modulate: cutscenes tint the body's modulate)
+	anim.self_modulate = Color(2.4, 2.4, 2.4)
+	create_tween().tween_property(anim, "self_modulate", Color.WHITE, 0.18)
 	SoundManager.play(SFX_DEATH, -7)
 	await anim.animation_finished
 	await get_tree().create_timer(0.2).timeout
@@ -305,6 +333,30 @@ func _respawn() -> void:
 	await anim.animation_finished
 	is_dead = false
 	set_physics_process(true)
+
+## Squash or stretch the sprite to `to`, easing back to normal. His feet stay
+## where they are; the collision shape never changes.
+func _squash(to: Vector2) -> void:
+	if _squash_tween:
+		_squash_tween.kill()
+	_apply_squash(to)
+	_squash_tween = create_tween()
+	_squash_tween.tween_method(_apply_squash, to, Vector2.ONE, SQUASH_TIME) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func _apply_squash(s: Vector2) -> void:
+	anim.scale = s
+	anim.position = _sprite_base + Vector2(0.0, SPRITE_HALF_HEIGHT * (1.0 - s.y))
+
+func _reset_squash() -> void:
+	if _squash_tween:
+		_squash_tween.kill()
+	_apply_squash(Vector2.ONE)
+
+func _shake_view(strength: float, duration: float) -> void:
+	var cam := get_tree().get_first_node_in_group("camera")
+	if cam and cam.has_method("shake"):
+		cam.shake(strength, duration)
 
 func _clear_all_echoes() -> void:
 	pass

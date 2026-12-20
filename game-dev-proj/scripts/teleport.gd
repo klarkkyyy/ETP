@@ -16,15 +16,16 @@ signal teleport_used(destination_id: String, player: Node)
 ## waits for its level-clear screen).
 var hold_until: Callable
 
-const SFX_TELEPORT = "res://audio/sfx/teleport.mp3"
+const SFX_TELEPORT = "res://audio/sfx/teleport.wav"
 
 var _player_nearby: bool = false
 
 func _ready() -> void:
 	add_to_group("teleport")
-	body_entered.connect(_on_body_entered)
-	body_exited.connect(_on_body_exited)
-	print("Teleport ready: ", this_id, " → ", destination_id)
+	if not body_entered.is_connected(_on_body_entered):  # some scenes connect it already
+		body_entered.connect(_on_body_entered)
+	if not body_exited.is_connected(_on_body_exited):  # some scenes connect it already
+		body_exited.connect(_on_body_exited)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _player_nearby and event.is_action_pressed("interact"):

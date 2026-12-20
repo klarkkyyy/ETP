@@ -11,6 +11,8 @@
 # When the view changes (a new section, room or limits) the camera pans there
 # with an ease-in-out instead of the smoothing's fast start, with the limits
 # off until it arrives, so they can't clamp it into a jump.
+# shake() adds a short screen shake on top (deaths, hard landings, gates)
+# through `offset` alone, added to whatever a cutscene tweens there.
 # The camera zones (camera_section_zone / camera_room_zone / camera_follow_zone)
 # are updated from here each tick, before the camera moves.
 extends Camera2D
@@ -44,6 +46,35 @@ var _view_changed := false
 var _pan_from: Vector2
 var _pan_time := 0.0
 var _pan_length := 0.0
+var _shake_strength := 0.0
+var _shake_time := 0.0
+var _shake_length := 0.0
+var _shake_offset := Vector2.ZERO  # the part of `offset` that is shake (cutscenes tween the rest)
+
+## A short screen shake, `strength` px at the start, easing out over `duration` s.
+## A stronger shake overrides a weaker one already running. It moves the view
+## through `offset` only, so the follow, rooms and limits are untouched.
+func shake(strength: float, duration: float = 0.25) -> void:
+	var left := _shake_strength * (1.0 - _shake_time / _shake_length) if _shake_length > 0.0 else 0.0
+	if strength < left:
+		return
+	_shake_strength = strength
+	_shake_length = maxf(duration, 0.01)
+	_shake_time = 0.0
+
+func _process(delta: float) -> void:
+	if _shake_length <= 0.0:
+		return
+	_shake_time += delta
+	var t := _shake_time / _shake_length
+	offset -= _shake_offset
+	if t >= 1.0:
+		_shake_length = 0.0
+		_shake_offset = Vector2.ZERO
+		return
+	var amount := _shake_strength * (1.0 - t) * (1.0 - t)
+	_shake_offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * amount
+	offset += _shake_offset
 
 func _ready() -> void:
 	add_to_group("camera")

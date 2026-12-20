@@ -1,7 +1,8 @@
 #menu_style.gd
 # Shared look for the in-game panels (level clear, pause): a dark framed box,
 # BoldPixels text and flat buttons that light up when focused, so they work
-# with the keyboard as well as the mouse.
+# with the keyboard as well as the mouse. Buttons tick softly when focused or
+# hovered and click when pressed; a centred panel fades and slides in.
 class_name MenuStyle
 
 const FONT = preload("res://assets/fonts/BoldPixels.ttf")
@@ -49,6 +50,9 @@ static func button(text: String) -> Button:
 		style.set_border_width_all(0 if state == "normal" else 2)
 		style.border_color = ACCENT
 		b.add_theme_stylebox_override(state, style)
+	b.focus_entered.connect(func(): SoundManager.play_ui(SoundManager.SFX_UI_MOVE, -16.0, 1.35))
+	b.mouse_entered.connect(func(): if not b.has_focus(): SoundManager.play_ui(SoundManager.SFX_UI_MOVE, -16.0, 1.35))
+	b.pressed.connect(func(): SoundManager.play_ui(SoundManager.SFX_UI_MOVE, -9.0, 1.0))
 	return b
 
 ## A full-screen layer that keeps running while the game is paused.
@@ -68,6 +72,19 @@ static func centre(layer: CanvasLayer, node: Control) -> void:
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	box.add_child(node)
 	layer.add_child(box)
+	if not layer.is_inside_tree():
+		return
+	# fade the dim and slide the panel in (the layer runs while paused)
+	box.modulate.a = 0.0
+	box.position.y = 10.0
+	var t := layer.create_tween().set_parallel()
+	t.tween_property(box, "modulate:a", 1.0, 0.14)
+	t.tween_property(box, "position:y", 0.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var dim := layer.get_child(0) as ColorRect
+	if dim:
+		var a := dim.color.a
+		dim.color.a = 0.0
+		t.tween_property(dim, "color:a", a, 0.14)
 
 static func format_time(seconds: float) -> String:
 	var s := int(seconds)

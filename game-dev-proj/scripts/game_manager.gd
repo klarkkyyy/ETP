@@ -39,7 +39,6 @@ var echo_unlocks: Dictionary = {
 func unlock_echo(slot: int) -> void:
 	if echo_unlocks.has(slot):
 		echo_unlocks[slot] = true
-		print("Echo slot unlocked: ", slot)
 		emit_signal("echo_unlocked", slot)
 
 func is_echo_unlocked(slot: int) -> bool:
