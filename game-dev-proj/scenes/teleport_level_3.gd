@@ -5,7 +5,7 @@ extends Area2D
 @export var destination_id: String = "teleport_level3_entry"
 @export var is_locked: bool = false
 
-const SFX_TELEPORT = "res://audio/sfx/teleport.mp3"
+const SFX_TELEPORT = "res://audio/sfx/teleport.wav"
 
 var _player_nearby: bool = false
 

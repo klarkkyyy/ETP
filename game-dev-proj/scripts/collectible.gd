@@ -3,7 +3,7 @@ extends Area2D
 @export var collectible_type: String = "echo1"
 @export var value: int = 1  
 @export var unlocks_echo_slot: int = 1
-@export var sfx_path: String = "res://audio/sfx/collect.wav" 
+@export var sfx_path: String = "res://audio/sfx/pickup.mp3" 
 @export var float_amplitude: float = 3.0
 @export var float_speed: float = 2.0
 
@@ -16,7 +16,8 @@ var _collected: bool = false
 
 func _ready() -> void:
 	add_to_group("collectible")
-	body_entered.connect(_on_body_entered)
+	if not body_entered.is_connected(_on_body_entered):  # some scenes connect it already
+		body_entered.connect(_on_body_entered)
 	anim.play("idle")
 	_base_y = position.y
 

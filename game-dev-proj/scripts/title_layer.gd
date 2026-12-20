@@ -5,7 +5,7 @@
 # moving; guide echoes wait until it's gone so nothing talks over it.
 extends CanvasLayer
 
-@onready var title_container = $Node2D
+@onready var title_container: Node2D = get_node_or_null("Node2D")  # Level 3 reuses this script without a title
 var tween: Tween
 
 const FADE_IN = 2.2
@@ -14,6 +14,8 @@ const FADE_OUT = 2.0
 const RISE = 10.0   # px it rises while fading in
 
 func play_intro():
+	if title_container == null:
+		return
 	if tween:
 		tween.kill()
 	var screen_width = get_viewport().get_visible_rect().size.x

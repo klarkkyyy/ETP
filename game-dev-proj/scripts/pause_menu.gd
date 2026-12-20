@@ -64,9 +64,10 @@ func _open() -> void:
 	var menu := MenuStyle.button("Main menu")
 	menu.pressed.connect(_to_menu)
 	col.add_child(menu)
-	var quit := MenuStyle.button("Quit game")
-	quit.pressed.connect(func(): get_tree().quit())
-	col.add_child(quit)
+	if not OS.has_feature("mobile"):  # phones leave an app with the home/back button
+		var quit := MenuStyle.button("Quit game")
+		quit.pressed.connect(func(): get_tree().quit())
+		col.add_child(quit)
 	col.add_child(MenuStyle.label("Progress is saved at each lantern", 14, MenuStyle.DIM))
 	MenuStyle.centre(_layer, panel)
 	resume.grab_focus()
