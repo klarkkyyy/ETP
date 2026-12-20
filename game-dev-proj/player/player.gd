@@ -38,7 +38,7 @@ const SFX_WALL_SLIDE = "res://audio/sfx/wall_slide.wav"
 const SFX_STEP_GRASS = "res://audio/sfx/step_grass.wav"
 const SFX_STEP_ROCK = "res://audio/sfx/step_rock.wav"
 const SFX_STEP_WOOD = "res://audio/sfx/step_wood.wav"
-const SFX_DEATH = "res://audio/sfx/death.mp3"
+const SFX_DEATH = "res://audio/sfx/death.wav"
 
 # ── Step config ──────────────────────────────────────────────────────────────
 @export var step_interval: float = 0.28  # tweak — lower = faster steps
@@ -318,7 +318,7 @@ func die() -> void:
 	# a white flash as he's hit (self_modulate: cutscenes tint the body's modulate)
 	anim.self_modulate = Color(2.4, 2.4, 2.4)
 	create_tween().tween_property(anim, "self_modulate", Color.WHITE, 0.18)
-	SoundManager.play(SFX_DEATH, -7)
+	SoundManager.play(SFX_DEATH, -9)
 	await anim.animation_finished
 	await get_tree().create_timer(0.2).timeout
 	_respawn()

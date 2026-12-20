@@ -532,3 +532,27 @@
   - Portals were silent; they make their sound again
   - The flood in the second boss now rumbles the screen as it was meant to
   - A few errors behind the scenes on collectibles, portals and the title
+
+<h3 align = "center">The race, rebuilt, and the endings (v0.95.2)</h3>
+
+- "update: rebuilt the final race, added both endings, credits and settings"
+- **The final race is far longer and harder.** Twenty screens instead of eight, in three legs: the rooftops, the bell tower and the last climb, with the tower coming down under you. Each leg is its own race to the next lantern; lose it and you run the whole leg again. Spears, hammers, pendulums, floor spikes and false floors, on the same timing every try, so you can learn them
+- **The Warden is faster than you now**, and the traps go straight through him. He never leaves you alone: get ahead and he's at your heels, fall behind and he stops to look back at you. A thin bar under the lead bar shows his patience; when it's gone, so is he. Some stones break a moment after he has crossed them, and then it's the long way round
+- The three sabotages are still there, one use each per race
+- New: **the ending.** Go into the light and find out what was on the other side. There is more than one way for it to end
+- New: **credits**, at the end of the game and on the main menu
+- New: **settings** (main menu and pause menu): music volume, sound volume, and screen shake on or off
+- The game pauses itself when you switch to another app or take a call
+- New death sound, and a new font on the menu's buttons
+- New achievements: **The Way Home** (go into the light) and **No Second Chances** (win the race's second leg on your first try). **Photo Finish** is now for winning with less than a second of his patience to spare
+- Fixes:
+  - After a fall, the Warden could start again in mid-air; he always starts on the ground now
+  - The talk after winning starts at once instead of waiting for him to finish his run
+  - Continuing from a lantern partway up the race put him back near the start
+  - The race can be run again after it's been won
+
+<h4 align = "center">Image Sample</h4>
+
+<img width="1152" height="648" alt="First Light - The Hammers" src="docs/level_16/hammers.png" />
+<img width="1152" height="648" alt="First Light - The Pendulums" src="docs/level_16/pendulums.png" />
+<img width="1152" height="648" alt="The Ending - Home" src="docs/level_16/home.png" />

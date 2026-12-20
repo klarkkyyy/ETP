@@ -8,6 +8,8 @@
 # player who learns a pattern can rely on it after a respawn.
 extends Node2D
 
+const TrapClock := preload("res://scripts/trap_clock.gd")
+
 enum Mode { ORBIT, PENDULUM, LINE }
 
 @export var mode: Mode = Mode.ORBIT
@@ -57,7 +59,7 @@ func _physics_process(_delta: float) -> void:
 			_on_body_entered(body)
 
 func _update() -> void:
-	var t := Time.get_ticks_msec() / 1000.0
+	var t := TrapClock.now()
 	for i in _blades.size():
 		var p := _blade_pos(t, i)
 		_blades[i].position = p

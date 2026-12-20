@@ -56,16 +56,16 @@ func _ready() -> void:
 	col.add_child(styles)
 
 	# size and opacity
-	var size_row := _slider_row("Button size", TouchControls.SIZE_RANGE)
+	var size_row := MenuStyle.slider_row("Button size", TouchControls.SIZE_RANGE)
 	_size_slider = size_row[0]
 	_size_label = size_row[1]
 	col.add_child(size_row[2])
-	var opacity_row := _slider_row("Opacity", TouchControls.OPACITY_RANGE)
+	var opacity_row := MenuStyle.slider_row("Opacity", TouchControls.OPACITY_RANGE)
 	_opacity_slider = opacity_row[0]
 	_opacity_label = opacity_row[1]
 	col.add_child(opacity_row[2])
 	# the echo icons top left are the record buttons on touch
-	var echo_row := _slider_row("Echo icons", TouchControls.ECHO_SIZE_RANGE)
+	var echo_row := MenuStyle.slider_row("Echo icons", TouchControls.ECHO_SIZE_RANGE)
 	_echo_slider = echo_row[0]
 	_echo_label = echo_row[1]
 	col.add_child(echo_row[2])
@@ -109,51 +109,6 @@ func _toggle(text: String, group: ButtonGroup) -> Button:
 	b.add_theme_stylebox_override("pressed", b.get_theme_stylebox("focus").duplicate())
 	b.add_theme_color_override("font_pressed_color", MenuStyle.ACCENT)
 	return b
-
-
-## [slider, value label, row]
-func _slider_row(title: String, range_: Vector2) -> Array:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	var name_label := MenuStyle.label(title, 18)
-	name_label.custom_minimum_size = Vector2(130, 0)
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	row.add_child(name_label)
-	var slider := HSlider.new()
-	slider.min_value = range_.x * 100
-	slider.max_value = range_.y * 100
-	slider.step = 5
-	slider.custom_minimum_size = Vector2(260, 40)
-	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	# a thick track and a big grabber, for thumbs
-	var track := StyleBoxFlat.new()
-	track.bg_color = Color(1, 1, 1, 0.15)
-	track.set_corner_radius_all(4)
-	track.content_margin_top = 4
-	track.content_margin_bottom = 4
-	var fill := track.duplicate()
-	fill.bg_color = Color(MenuStyle.ACCENT, 0.7)
-	slider.add_theme_stylebox_override("slider", track)
-	slider.add_theme_stylebox_override("grabber_area", fill)
-	slider.add_theme_stylebox_override("grabber_area_highlight", fill)
-	var knob := _knob_texture()
-	slider.add_theme_icon_override("grabber", knob)
-	slider.add_theme_icon_override("grabber_highlight", knob)
-	row.add_child(slider)
-	var value_label := MenuStyle.label("", 18, MenuStyle.ACCENT)
-	value_label.custom_minimum_size = Vector2(60, 0)
-	row.add_child(value_label)
-	return [slider, value_label, row]
-
-
-func _knob_texture() -> Texture2D:
-	var img := Image.create(28, 28, false, Image.FORMAT_RGBA8)
-	for y in 28:
-		for x in 28:
-			var d := Vector2(x - 13.5, y - 13.5).length()
-			if d <= 13.0:
-				img.set_pixel(x, y, Color(0.92, 0.92, 0.96) if d <= 10.5 else MenuStyle.ACCENT)
-	return ImageTexture.create_from_image(img)
 
 
 func _refresh() -> void:
