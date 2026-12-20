@@ -516,3 +516,19 @@
 <img width="1152" height="648" alt="First Light - The Crumbling Stair" src="docs/level_16/crumbling_stair.png" />
 <img width="1152" height="648" alt="First Light - Where He Fell" src="docs/level_16/where_he_fell.png" />
 <img width="1152" height="648" alt="First Light - The Light" src="docs/level_16/first_light.png" />
+
+<h2 align = "center"> 12/20/2026 </h2>
+===========================================================================================
+<h3 align = "center">Polish pass (v0.95.1)</h3>
+
+- "update: game feel, sound and menu polish"
+- Nothing about how the game plays has changed: same jumps, same levels, same echoes. It just feels better
+- **Ren** stretches when he jumps and squashes when he lands; the higher the drop, the harder the landing (and the louder), and a long fall gives the screen a little shake
+- **Dying** flashes Ren white and shakes the screen
+- **Lanterns** flare and throw sparks when you light them
+- **Sound**: steps, jumps and landings vary a little each time instead of repeating the exact same sound; the music fades more smoothly and keeps playing, a little quieter, while the game is paused
+- **Menus**: the pause, level-clear, level-select and achievements panels fade in, and buttons tick when you move between them and click when pressed. No "Quit game" button on phones
+- Fixes:
+  - Portals were silent; they make their sound again
+  - The flood in the second boss now rumbles the screen as it was meant to
+  - A few errors behind the scenes on collectibles, portals and the title
