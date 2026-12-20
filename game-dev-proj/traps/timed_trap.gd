@@ -7,6 +7,8 @@
 # Subclasses set the frame data and react to frame changes in _on_frame().
 extends Node2D
 
+const TrapClock := preload("res://scripts/trap_clock.gd")
+
 @export var period: float = 2.0     # seconds per cycle
 @export var phase: float = 0.0      # 0..1 offset into the cycle
 
@@ -29,7 +31,7 @@ func _physics_process(_delta: float) -> void:
 				body.die()
 
 func _tick() -> void:
-	var t := Time.get_ticks_msec() / 1000.0
+	var t := TrapClock.now()
 	var f := int(fposmod(t / period + phase, 1.0) * cycle_frames) % cycle_frames
 	if f == frame:
 		return

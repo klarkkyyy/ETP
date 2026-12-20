@@ -19,7 +19,7 @@ func _ready() -> void:
 	super._ready()
 
 func _tick() -> void:
-	var t := Time.get_ticks_msec() / 1000.0
+	var t := TrapClock.now()
 	var f := int(fposmod(t / period + phase, 1.0) * cycle_frames) % cycle_frames
 	if f == frame:
 		return

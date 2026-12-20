@@ -21,6 +21,7 @@ config/icon="res://assets/icon/icon_512.png"
 
 [autoload]
 
+Settings="*res://scripts/settings.gd"
 GameManager="*uid://dalbl4vkhawad"
 MusicManager="*uid://jcii2w2pbx3m"
 SoundManager="*uid://bi4x7c06b6hg"

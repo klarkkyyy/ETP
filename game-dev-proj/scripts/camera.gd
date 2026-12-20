@@ -55,6 +55,8 @@ var _shake_offset := Vector2.ZERO  # the part of `offset` that is shake (cutscen
 ## A stronger shake overrides a weaker one already running. It moves the view
 ## through `offset` only, so the follow, rooms and limits are untouched.
 func shake(strength: float, duration: float = 0.25) -> void:
+	if not Settings.screen_shake:
+		return
 	var left := _shake_strength * (1.0 - _shake_time / _shake_length) if _shake_length > 0.0 else 0.0
 	if strength < left:
 		return

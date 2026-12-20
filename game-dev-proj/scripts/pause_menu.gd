@@ -1,10 +1,18 @@
 #pause_menu.gd (autoload "PauseMenu")
 # Esc in the game: Resume, Back to last lantern (as F does), Retry level (in
-# a level run, 1-9), Main menu, Quit. It only opens while playing: not over dialogue, a cutscene, the
+# a level run, 1-9), Settings, Main menu, Quit. It only opens while playing: not over dialogue, a cutscene, the
 # level-clear screen or the menus, which pause the game themselves.
+# It also opens by itself when the player leaves the game: a call, another
+# app, another window.
 extends Node
 
+const SettingsScreen = preload("res://MENU/settings_screen.gd")
+
+## Dev bots that play in a window nobody is looking at set this false.
+var auto_pause := true
+
 var _layer: CanvasLayer
+var _away := false   # left while it couldn't open (Ren dead): opens once it can
 
 
 func _ready() -> void:
@@ -20,6 +28,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif _can_open():
 		_open()
 		get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_away = auto_pause
+			_pause_if_away()
+		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
+			_away = false
+
+
+func _process(_delta: float) -> void:
+	_pause_if_away()
+
+
+func _pause_if_away() -> void:
+	if _away and is_inside_tree() and not is_instance_valid(_layer) and _can_open():
+		_open()
 
 
 func _can_open() -> bool:
@@ -54,6 +80,12 @@ func _open() -> void:
 		var retry := MenuStyle.button("Retry level")
 		retry.pressed.connect(_retry.bind(level))
 		col.add_child(retry)
+	var settings := MenuStyle.button("Settings")
+	settings.pressed.connect(func():
+		var screen := SettingsScreen.new()
+		screen.closed.connect(func(): if is_instance_valid(settings): settings.grab_focus())
+		_layer.add_child(screen))
+	col.add_child(settings)
 	if TouchControls.enabled:
 		var controls := MenuStyle.button("Controls")
 		controls.pressed.connect(func():

@@ -16,6 +16,7 @@ var _level_db := -80.0         # the volume without the duck
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	player.bus = Settings.MUSIC
 	add_child(player)
 	_set_level(-80.0)
 

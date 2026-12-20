@@ -75,10 +75,11 @@ const LIST := [
 	{"id": "the_keep_flawless", "title": "Better Than His Tries", "text": "Clear Level 15 in one run without dying, within its echo goal.", "rarity": Rarity.EPIC},
 	{"id": "bare_hands", "title": "Bare Hands", "text": "Climb Level 15's Arrow Stair and Crossfire without an echo out.", "rarity": Rarity.EPIC},
 	{"id": "where_he_fell", "title": "Where He Fell", "text": "Cross Level 15's Hall of Lies without falling.", "rarity": Rarity.RARE},
-	{"id": "photo_finish", "title": "Photo Finish", "text": "Beat the Warden by less than a second.", "rarity": Rarity.EPIC},
+	{"id": "photo_finish", "title": "Photo Finish", "text": "Beat the Warden with less than a second to spare.", "rarity": Rarity.EPIC},
 	{"id": "saboteur", "title": "Saboteur", "text": "Hold the Warden up with all three of the spire's traps in one race.", "rarity": Rarity.RARE},
 	{"id": "fair_race", "title": "Fair Race", "text": "Beat the Warden without holding him up once.", "rarity": Rarity.LEGENDARY},
-	{"id": "clean_race", "title": "Clean Race", "text": "Beat the Warden without falling once.", "rarity": Rarity.EPIC},
+	{"id": "clean_race", "title": "Clean Race", "text": "Beat the Warden without falling once.", "rarity": Rarity.LEGENDARY},
+	{"id": "no_second_chances", "title": "No Second Chances", "text": "Win the second leg of the final race on your first try.", "rarity": Rarity.RARE},
 	{"id": "never_looked_down", "title": "Never Looked Down", "text": "Climb out of Level 15's collapsing tower without falling.", "rarity": Rarity.RARE},
 	{"id": "perfect_pitch", "title": "Perfect Pitch", "text": "Open Level 12's bell tower gate with all three bells struck within half a second of each other.", "rarity": Rarity.RARE},
 	{"id": "again", "title": "Again. And Again.", "text": "Fall 100 times.", "rarity": Rarity.COMMON},
@@ -86,6 +87,7 @@ const LIST := [
 	# The story
 	{"id": "familiar_face", "title": "A Familiar Face", "text": "Catch the amber stranger's eye.", "rarity": Rarity.COMMON},
 	{"id": "fallen_voices", "title": "Voices of the Fallen", "text": "Hear from all eight of the fallen.", "rarity": Rarity.RARE},
+	{"id": "way_home", "title": "The Way Home", "text": "Go into the light.", "rarity": Rarity.EPIC},
 	# Secrets
 	{"id": "l1_under_the_floor", "title": "Under the Floor", "text": "Find the passage under Level 1's first room.", "rarity": Rarity.COMMON,
 		"hidden": true, "hint": "Something is hidden in Level 1."},

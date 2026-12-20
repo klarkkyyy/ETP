@@ -23,6 +23,7 @@ extends CanvasLayer
 
 const FONT = preload("res://assets/fonts/BoldPixels.ttf")
 const INTRO = "res://story/story_intro.tscn"
+const ENDING = "res://story/ending.tscn"
 const SETTINGS_PATH = "user://touch_controls.cfg"
 ## Groups whose nodes set `_player_nearby` and react to "interact".
 const INTERACT_GROUPS = ["lever", "teleport", "teleport_scene"]
@@ -387,9 +388,10 @@ func _input(event: InputEvent) -> void:
 		_tap_action("ui_accept")
 
 
+## The opening story or the ending: a tap advances, the back button skips.
 func _in_intro() -> bool:
 	var scene := get_tree().current_scene
-	return scene != null and scene.scene_file_path == INTRO
+	return scene != null and scene.scene_file_path in [INTRO, ENDING]
 
 
 ## Phone back button: ends layout editing; otherwise pause / unpause in the

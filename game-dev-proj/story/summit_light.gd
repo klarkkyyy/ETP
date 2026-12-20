@@ -36,6 +36,14 @@ func open() -> void:
 	tw.parallel().tween_property(_glow, "texture_scale", 1.4, 2.0)
 
 
+## The secret ending: nobody went through.
+func shut() -> void:
+	var tw := create_tween().set_trans(Tween.TRANS_SINE)
+	tw.tween_property(self, "_open", 0.0, 1.6)
+	tw.parallel().tween_property(self, "modulate:a", 0.0, 2.2)
+	tw.parallel().tween_property(_glow, "energy", 0.0, 2.0)
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	for i in _motes.size():

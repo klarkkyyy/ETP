@@ -55,6 +55,52 @@ static func button(text: String) -> Button:
 	b.pressed.connect(func(): SoundManager.play_ui(SoundManager.SFX_UI_MOVE, -9.0, 1.0))
 	return b
 
+## A titled slider in percent (`range_` is in 0-1 terms); its title lights up
+## while it has the focus. Returns [slider, value label, row].
+static func slider_row(title: String, range_: Vector2) -> Array:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	var name_label := label(title, 18)
+	name_label.custom_minimum_size = Vector2(130, 0)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	row.add_child(name_label)
+	var slider := HSlider.new()
+	slider.min_value = range_.x * 100
+	slider.max_value = range_.y * 100
+	slider.step = 5
+	slider.custom_minimum_size = Vector2(260, 40)
+	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# a thick track and a big grabber, for thumbs
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(1, 1, 1, 0.15)
+	track.set_corner_radius_all(4)
+	track.content_margin_top = 4
+	track.content_margin_bottom = 4
+	var fill := track.duplicate()
+	fill.bg_color = Color(ACCENT, 0.7)
+	slider.add_theme_stylebox_override("slider", track)
+	slider.add_theme_stylebox_override("grabber_area", fill)
+	slider.add_theme_stylebox_override("grabber_area_highlight", fill)
+	var knob := _knob_texture()
+	slider.add_theme_icon_override("grabber", knob)
+	slider.add_theme_icon_override("grabber_highlight", knob)
+	slider.focus_entered.connect(func(): name_label.add_theme_color_override("font_color", ACCENT))
+	slider.focus_exited.connect(func(): name_label.add_theme_color_override("font_color", TEXT))
+	row.add_child(slider)
+	var value_label := label("", 18, ACCENT)
+	value_label.custom_minimum_size = Vector2(60, 0)
+	row.add_child(value_label)
+	return [slider, value_label, row]
+
+static func _knob_texture() -> Texture2D:
+	var img := Image.create(28, 28, false, Image.FORMAT_RGBA8)
+	for y in 28:
+		for x in 28:
+			var d := Vector2(x - 13.5, y - 13.5).length()
+			if d <= 13.0:
+				img.set_pixel(x, y, Color(0.92, 0.92, 0.96) if d <= 10.5 else ACCENT)
+	return ImageTexture.create_from_image(img)
+
 ## A full-screen layer that keeps running while the game is paused.
 static func overlay(layer: int) -> CanvasLayer:
 	var c := CanvasLayer.new()

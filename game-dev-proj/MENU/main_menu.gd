@@ -7,12 +7,16 @@ extends Node2D
 
 const LevelSelect = preload("res://MENU/level_select.gd")
 const AchievementsScreen = preload("res://MENU/achievements_screen.gd")
+const CreditsScreen = preload("res://MENU/credits_screen.gd")
+const SettingsScreen = preload("res://MENU/settings_screen.gd")
 
 @onready var new_game_button: Button = $Button
 
 var _confirm: CanvasLayer
 var _continue: Button
 var _trophy: Button
+var _credits: Button
+var _settings: Button
 
 
 func _ready() -> void:
@@ -29,6 +33,8 @@ func _ready() -> void:
 	if OS.is_debug_build():
 		_add_unlock_all_toggle()
 	_add_trophy_button()
+	_add_credits_button()
+	_add_settings_button()
 	if TouchControls.enabled:
 		_add_controls_button()
 	_refresh_continue()
@@ -50,6 +56,14 @@ func _refresh_continue() -> void:
 	_continue.focus_neighbor_bottom = _continue.get_path_to(_trophy)
 	_trophy.focus_neighbor_top = _trophy.get_path_to(last)
 	_trophy.focus_neighbor_left = _trophy.get_path_to(last)
+	_credits.focus_neighbor_left = _credits.get_path_to(last)
+	_credits.focus_neighbor_top = _credits.get_path_to(_settings)
+	_settings.focus_neighbor_bottom = _settings.get_path_to(_credits)
+	_settings.focus_neighbor_left = _settings.get_path_to(last)
+	_settings.focus_neighbor_top = _settings.get_path_to(_trophy)
+	_trophy.focus_neighbor_bottom = _trophy.get_path_to(_settings)
+	new_game_button.focus_neighbor_right = new_game_button.get_path_to(_settings)
+	_continue.focus_neighbor_right = _continue.get_path_to(_credits)
 
 
 ## Testing only (debug builds, so never in an exported game): a switch in the
@@ -101,11 +115,45 @@ func _add_trophy_button() -> void:
 	add_child(layer)
 
 
+## Bottom right: who made what (credits_screen.gd).
+func _add_credits_button() -> void:
+	_credits = _corner_button("Credits", Vector2(130, 48))
+	_credits.position = get_viewport().get_visible_rect().size - Vector2(130 + 16, 48 + 16)
+	_credits.pressed.connect(func():
+		var screen := CreditsScreen.new()
+		screen.closed.connect(func(): _credits.grab_focus())
+		add_child(screen))
+	_trophy.get_parent().add_child(_credits)
+
+
+## Over Credits: volume and screen shake (settings_screen.gd).
+func _add_settings_button() -> void:
+	_settings = _corner_button("Settings", Vector2(130, 48))
+	_settings.position = _credits.position - Vector2(0, 48 + 10)
+	_settings.pressed.connect(func():
+		var screen := SettingsScreen.new()
+		screen.closed.connect(func(): _settings.grab_focus())
+		add_child(screen))
+	_trophy.get_parent().add_child(_settings)
+
+
 ## Phones only: the touch Controls screen (button size, stick, layout).
 func _add_controls_button() -> void:
+	var button := _corner_button("Controls", Vector2(130, 64))
+	var w := get_viewport().get_visible_rect().size.x
+	button.position = Vector2(w - 64 - 16 - 12 - 130, 16)
+	button.pressed.connect(func():
+		var screen := TouchSettingsScreen.new()
+		screen.closed.connect(func(): button.grab_focus())
+		add_child(screen))
+	_trophy.get_parent().add_child(button)
+
+
+## A small dark button for the menu's corners.
+func _corner_button(text: String, size: Vector2) -> Button:
 	var button := Button.new()
-	button.text = "Controls"
-	button.custom_minimum_size = Vector2(130, 64)
+	button.text = text
+	button.custom_minimum_size = size
 	button.add_theme_font_override("font", MenuStyle.FONT)
 	button.add_theme_font_size_override("font_size", 20)
 	button.add_theme_color_override("font_color", MenuStyle.TEXT)
@@ -116,13 +164,7 @@ func _add_controls_button() -> void:
 		style.set_border_width_all(2)
 		style.border_color = MenuStyle.ACCENT if state != "normal" else Color(1, 1, 1, 0.15)
 		button.add_theme_stylebox_override(state, style)
-	var w := get_viewport().get_visible_rect().size.x
-	button.position = Vector2(w - 64 - 16 - 12 - 130, 16)
-	button.pressed.connect(func():
-		var screen := TouchSettingsScreen.new()
-		screen.closed.connect(func(): button.grab_focus())
-		add_child(screen))
-	_trophy.get_parent().add_child(button)
+	return button
 
 
 func _open_achievements() -> void:

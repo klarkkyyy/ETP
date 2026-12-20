@@ -471,7 +471,7 @@ func _update_hud() -> void:
 	if unlimited:
 		_run_label.text = "Echoes are free here"
 	elif _run_level != "":
-		_run_label.text = "Echoes used: %d   Goal: %d" % [_run_used, _run_par]
+		_run_label.text = ("Echoes used: %d   Goal: %d" % [_run_used, _run_par]) if _run_par >= 0 else "Echoes used: %d" % _run_used
 	else:
 		_run_label.text = ""
 

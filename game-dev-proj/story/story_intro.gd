@@ -177,6 +177,8 @@ func _headlights() -> void:
 
 
 func _shake(duration: float, strength: float) -> void:
+	if not Settings.screen_shake:
+		return
 	var t := create_tween()
 	var steps := int(duration / 0.03)
 	for i in steps:
