@@ -7,24 +7,25 @@
 [ext_resource type="FontFile" uid="uid://cas05dooal7th" path="res://assets/fonts/BoldPixels.ttf" id="5_binf7"]
 [ext_resource type="PackedScene" uid="uid://c0evu2thl5ney" path="res://scenes/candle_light.tscn" id="6_fgij4"]
 [ext_resource type="PackedScene" uid="uid://bmx0casu34uy8" path="res://scenes/spike.tscn" id="7_nf5iv"]
-[ext_resource type="PackedScene" uid="uid://dkxwcm4viim86" path="res://traps/blade_trap.tscn" id="8_fwwbs"]
-[ext_resource type="PackedScene" uid="uid://b2u0laui5l8ft" path="res://traps/floor_spikes.tscn" id="9_bg1el"]
-[ext_resource type="PackedScene" uid="uid://baepsw3g61ewl" path="res://traps/spear_launcher.tscn" id="10_wes5d"]
+[ext_resource type="PackedScene" path="res://traps/blade_trap.tscn" id="8_fwwbs"]
+[ext_resource type="PackedScene" path="res://traps/floor_spikes.tscn" id="9_bg1el"]
+[ext_resource type="PackedScene" path="res://traps/spear_launcher.tscn" id="10_wes5d"]
 [ext_resource type="PackedScene" uid="uid://dm4kn7ow61sdl" path="res://pressure_pad/pressure_pad.tscn" id="12_tmua5"]
 [ext_resource type="PackedScene" uid="uid://bl54qyuafdhau" path="res://scenes/door.tscn" id="13_va8ov"]
-[ext_resource type="PackedScene" uid="uid://bq4pmstun8d1x" path="res://drop_enemy/bateye.tscn" id="14_c7jkg"]
-[ext_resource type="PackedScene" uid="uid://dahh1bapddt4c" path="res://traps/crusher.tscn" id="15_g1ryd"]
+[ext_resource type="PackedScene" path="res://drop_enemy/bateye.tscn" id="14_c7jkg"]
+[ext_resource type="PackedScene" path="res://traps/crusher.tscn" id="15_g1ryd"]
 [ext_resource type="Script" uid="uid://bmxa30lbw0ysj" path="res://spike_trap/all_pads_trigger.gd" id="17_egco7"]
-[ext_resource type="PackedScene" uid="uid://c5h7xiaq0uwnr" path="res://drop_enemy/spike_slug.tscn" id="19_jvg3e"]
-[ext_resource type="PackedScene" uid="uid://566s2ethxmlf" path="res://traps/trap_door.tscn" id="21_h6ykk"]
+[ext_resource type="PackedScene" path="res://drop_enemy/spike_slug.tscn" id="19_jvg3e"]
+[ext_resource type="PackedScene" path="res://traps/trap_door.tscn" id="21_h6ykk"]
 [ext_resource type="Script" uid="uid://8vmykixs6pyu" path="res://moving_platform.gd" id="22_8ybhb"]
 [ext_resource type="Texture2D" uid="uid://dke2x52e5hutx" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/boss room/tileset_boss_room.png" id="23_vk65v"]
+[ext_resource type="AudioStream" uid="uid://nqhqwhmsdonm" path="res://Audiov2/The_Clockwork_Labyrinth.mp3" id="27_oj6jl"]
 [ext_resource type="TileSet" uid="uid://dkk3ruej4wsmm" path="res://levels/level_14_tileset.tres" id="50_ts11"]
 [ext_resource type="Script" uid="uid://b75r585x45ua0" path="res://scripts/secret_room_timer.gd" id="60_timer"]
 [ext_resource type="Script" uid="uid://boe5a0cddelbn" path="res://scripts/secret_wall_reveal.gd" id="61_reveal"]
 [ext_resource type="Script" uid="uid://du0y0lquck2fe" path="res://scripts/crumble_platform.gd" id="62_crumble"]
-[ext_resource type="PackedScene" uid="uid://ccwvixakq233v" path="res://levels/level_14_depth.tscn" id="70_depth"]
-[ext_resource type="PackedScene" uid="uid://e1qy013gqij4" path="res://scenes/secret_chest.tscn" id="80_chest"]
+[ext_resource type="PackedScene" path="res://levels/level_14_depth.tscn" id="70_depth"]
+[ext_resource type="PackedScene" path="res://scenes/secret_chest.tscn" id="80_chest"]
 [ext_resource type="Script" uid="uid://de4o204d4acd1" path="res://scripts/edge_trim.gd" id="edge_trim"]
 
 [sub_resource type="RectangleShape2D" id="RS_1"]
@@ -195,6 +196,8 @@ size = Vector2(48, 48)
 [node name="Level_14" type="Node2D" unique_id=415607249]
 script = ExtResource("1_mcn6t")
 start = NodePath("Start/PortalIn")
+level_music = ExtResource("27_oj6jl")
+level_music_bus = "Master"
 
 [node name="Depth" parent="." unique_id=1414000110 instance=ExtResource("70_depth")]
 

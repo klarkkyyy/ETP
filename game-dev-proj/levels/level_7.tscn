@@ -1,23 +1,24 @@
 [gd_scene format=4 uid="uid://dfmnhj3wqfs8w"]
 
 [ext_resource type="Script" uid="uid://crby7l8sjefqr" path="res://scripts/level_standalone.gd" id="1_mcn6t"]
+[ext_resource type="AudioStream" uid="uid://sygesfuwu71d" path="res://Audiov2/2019-08-25_-_8bit-Smooth_Presentation_-_David_Fesliyan.mp3" id="2_77myf"]
 [ext_resource type="PackedScene" uid="uid://bbwmf64bqm4g4" path="res://Level_3/real_Level_3/Scenes/portal.tscn" id="3_mcn6t"]
 [ext_resource type="Script" uid="uid://da3gcnla1dcg4" path="res://scripts/camera_section_zone.gd" id="3_wyj1r"]
 [ext_resource type="PackedScene" uid="uid://b6av733605oy1" path="res://scenes/save_point .tscn" id="4_wyj1r"]
 [ext_resource type="FontFile" uid="uid://cas05dooal7th" path="res://assets/fonts/BoldPixels.ttf" id="5_binf7"]
 [ext_resource type="PackedScene" uid="uid://c0evu2thl5ney" path="res://scenes/candle_light.tscn" id="6_fgij4"]
 [ext_resource type="PackedScene" uid="uid://bmx0casu34uy8" path="res://scenes/spike.tscn" id="7_nf5iv"]
-[ext_resource type="PackedScene" uid="uid://dkxwcm4viim86" path="res://traps/blade_trap.tscn" id="8_fwwbs"]
-[ext_resource type="PackedScene" uid="uid://baepsw3g61ewl" path="res://traps/spear_launcher.tscn" id="10_wes5d"]
+[ext_resource type="PackedScene" path="res://traps/blade_trap.tscn" id="8_fwwbs"]
+[ext_resource type="PackedScene" path="res://traps/spear_launcher.tscn" id="10_wes5d"]
 [ext_resource type="PackedScene" uid="uid://dm4kn7ow61sdl" path="res://pressure_pad/pressure_pad.tscn" id="12_tmua5"]
 [ext_resource type="PackedScene" uid="uid://bl54qyuafdhau" path="res://scenes/door.tscn" id="13_va8ov"]
-[ext_resource type="PackedScene" uid="uid://bq4pmstun8d1x" path="res://drop_enemy/bateye.tscn" id="14_c7jkg"]
-[ext_resource type="PackedScene" uid="uid://dahh1bapddt4c" path="res://traps/crusher.tscn" id="15_g1ryd"]
+[ext_resource type="PackedScene" path="res://drop_enemy/bateye.tscn" id="14_c7jkg"]
+[ext_resource type="PackedScene" path="res://traps/crusher.tscn" id="15_g1ryd"]
 [ext_resource type="Script" uid="uid://bmxa30lbw0ysj" path="res://spike_trap/all_pads_trigger.gd" id="17_egco7"]
-[ext_resource type="PackedScene" uid="uid://bojxgbsqmg7r0" path="res://drop_enemy/ratto.tscn" id="18_evty8"]
-[ext_resource type="PackedScene" uid="uid://c5h7xiaq0uwnr" path="res://drop_enemy/spike_slug.tscn" id="19_jvg3e"]
+[ext_resource type="PackedScene" path="res://drop_enemy/ratto.tscn" id="18_evty8"]
+[ext_resource type="PackedScene" path="res://drop_enemy/spike_slug.tscn" id="19_jvg3e"]
 [ext_resource type="Script" uid="uid://u36gdo7v1evn" path="res://drop_enemy/enemy_clear_trigger.gd" id="20_gmu14"]
-[ext_resource type="PackedScene" uid="uid://566s2ethxmlf" path="res://traps/trap_door.tscn" id="21_h6ykk"]
+[ext_resource type="PackedScene" path="res://traps/trap_door.tscn" id="21_h6ykk"]
 [ext_resource type="Script" uid="uid://8vmykixs6pyu" path="res://moving_platform.gd" id="22_8ybhb"]
 [ext_resource type="Texture2D" uid="uid://dke2x52e5hutx" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/boss room/tileset_boss_room.png" id="23_vk65v"]
 [ext_resource type="Script" uid="uid://dwp1f42p2evon" path="res://scripts/parallax_region.gd" id="24_qyu3j"]
@@ -25,9 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://bwbmyesbouje1" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.1/alchemy_room_bg_00.png" id="26_77myf"]
 [ext_resource type="Script" uid="uid://doh7llx76jngw" path="res://scripts/ambient_motion.gd" id="27_knwsw"]
 [ext_resource type="TileSet" uid="uid://bo4kbwr0am3b1" path="res://levels/level_7_tileset.tres" id="50_ts7"]
-[ext_resource type="PackedScene" uid="uid://cne4k7klcenis" path="res://spike_trap/spike_trap.tscn" id="60_spiketrap"]
+[ext_resource type="PackedScene" path="res://spike_trap/spike_trap.tscn" id="60_spiketrap"]
 [ext_resource type="Texture2D" uid="uid://dhk56q0n8k0wk" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/static props/ceiling_chain_00_static.png" id="70_chain0"]
-[ext_resource type="PackedScene" uid="uid://jmitswb2j05w" path="res://levels/level_7_decor.tscn" id="70_decor"]
+[ext_resource type="PackedScene" path="res://levels/level_7_decor.tscn" id="70_decor"]
 [ext_resource type="Script" uid="uid://de4o204d4acd1" path="res://scripts/edge_trim.gd" id="edge_trim"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l7_1"]
@@ -255,6 +256,8 @@ colors = PackedColorArray(1, 0.6, 0.22, 0, 1, 0.6, 0.22, 0.95, 1, 0.42000002, 0.
 script = ExtResource("1_mcn6t")
 start = NodePath("Start/PortalIn")
 echo_par = 1
+level_music = ExtResource("2_77myf")
+level_music_bus = "Master"
 
 [node name="Backdrop" type="TileMapLayer" parent="." unique_id=453335037]
 modulate = Color(0.6, 0.5, 0.5, 1)
