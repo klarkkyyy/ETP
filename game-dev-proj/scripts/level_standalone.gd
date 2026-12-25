@@ -24,25 +24,13 @@ const GAME := "res://levels/game.tscn"
 ## Leaving through this teleport clears the level ("" = teleport_lN_out).
 @export var exit_teleport: String = ""
 
-@export_group("Music override")
-## Optional track for this level only. Leave empty to keep the global music.
+@export_group("Music")
+## This level's own track. Empty: the world's music carries on.
 @export var level_music: AudioStream
-## Name of the global music bus to mute while this level plays.
-@export var global_music_bus: String = "Music"
-## Name of the bus this level's track plays on (must be different from global_music_bus).
-@export var level_music_bus: String = "BG MUSIC"
-
-var _level_music_player: AudioStreamPlayer
 
 func _ready() -> void:
 	if get_tree().current_scene != self:
 		if level_music != null:
-			if "loop" in level_music:
-				level_music.loop = true
-			_level_music_player = AudioStreamPlayer.new()
-			_level_music_player.stream = level_music
-			_level_music_player.bus = level_music_bus
-			add_child(_level_music_player)
 			GameManager.player_teleported.connect(_on_music_teleport)
 		if echo_par >= 0:
 			GameManager.player_teleported.connect(_on_player_teleported)
@@ -75,30 +63,17 @@ func _on_player_teleported(from_id: String, to_id: String) -> void:
 		Echoes.abort_run(name)
 
 func _on_music_teleport(from_id: String, to_id: String) -> void:
-	if to_id == _entry_id():
-		_start_level_music()
-	elif from_id == _exit_id() or from_id == _entry_id():
-		_stop_level_music()
+	var own := [_entry_id(), _exit_id()]
+	if to_id in own:  # by the entrance, or back in through the exit
+		start_level_music()
+	elif from_id in own:
+		MusicManager.leave_level(level_music.resource_path)
 
-func _start_level_music() -> void:
-	if _level_music_player == null:
-		return
-	var bus_idx := AudioServer.get_bus_index(global_music_bus)
-	if bus_idx != -1:
-		AudioServer.set_bus_mute(bus_idx, true)
-	if not _level_music_player.playing:
-		_level_music_player.play()
-
-func _stop_level_music() -> void:
-	if _level_music_player != null:
-		_level_music_player.stop()
-	var bus_idx := AudioServer.get_bus_index(global_music_bus)
-	if bus_idx != -1:
-		AudioServer.set_bus_mute(bus_idx, false)
-
-func _exit_tree() -> void:
+## Ren is in this level: its own track takes over (also called by SaveManager,
+## which puts him here without a portal).
+func start_level_music() -> void:
 	if level_music != null:
-		_stop_level_music()
+		MusicManager.enter_level(level_music.resource_path)
 
 func _hook_exit() -> void:
 	for tp in get_tree().get_nodes_in_group("teleport"):
@@ -153,7 +128,7 @@ func _restart() -> void:
 
 ## Starts the scored run when the level is played on its own (F6).
 func begin_echo_run() -> void:
-	_start_level_music()
+	start_level_music()
 	if echo_par >= 0:
 		Echoes.begin_run(name, echo_par)
 	else:

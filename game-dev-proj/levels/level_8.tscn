@@ -545,7 +545,6 @@ script = ExtResource("1_standalone")
 start = NodePath("Start/PortalIn")
 echo_par = 3
 level_music = ExtResource("2_ywh5v")
-level_music_bus = "Master"
 
 [node name="Backdrop" type="TileMapLayer" parent="." unique_id=805453426]
 modulate = Color(0.5, 0.58, 0.6, 1)

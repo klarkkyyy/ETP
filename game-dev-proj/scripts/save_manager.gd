@@ -206,6 +206,7 @@ func quit_to_menu() -> void:
 
 
 func _reset_session() -> void:
+	MusicManager.forget_level()
 	StoryDirector.cancel()
 	GameManager.reset_progress()
 	Echoes.reset_all()
@@ -279,6 +280,10 @@ func _restore(data: Dictionary) -> void:
 			if here == "":
 				here = LevelList.id_for(lantern)
 	_skip_earlier_guides(here)
+	# Resume can land in the middle of a level with its own music
+	var here_root := game.get_node_or_null(NodePath(LevelList.entry(here).get("level", ""))) if here != "" else null
+	if here_root and here_root.has_method("start_level_music"):
+		here_root.start_level_music()
 	# before the checkpoint: setting it saves, and the save should keep the run
 	Echoes.restore_run(data.get("run", {}))
 	var root := game.get_node_or_null(NodePath(LevelList.entry(level).get("level", ""))) if level != "" else null

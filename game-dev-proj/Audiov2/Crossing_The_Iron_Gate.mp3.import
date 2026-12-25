@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Crossing_The_Iron_Gate.mp3-504f4a6571611e335e
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

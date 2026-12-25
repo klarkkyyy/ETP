@@ -19,7 +19,7 @@ const SECTIONS := [
 	]],
 	["MUSIC", [
 		["Danijel Zambo", "\"Chip Mode\""],
-		["Fesliyan Studios", "\"8 Bit Adventure\"\nMusic used from https://www.FesliyanStudios.com"],
+		["Fesliyan Studios", "\"8 Bit Adventure\", \"8bit Smooth Presentation\"\nMusic used from https://www.FesliyanStudios.com"],
 		["nathanielthomasbrack", "\"8 Bit Loop\""],
 	]],
 	["FONT", [

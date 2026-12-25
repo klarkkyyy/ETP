@@ -197,7 +197,6 @@ size = Vector2(48, 48)
 script = ExtResource("1_mcn6t")
 start = NodePath("Start/PortalIn")
 level_music = ExtResource("27_oj6jl")
-level_music_bus = "Master"
 
 [node name="Depth" parent="." unique_id=1414000110 instance=ExtResource("70_depth")]
 
