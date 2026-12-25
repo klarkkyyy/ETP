@@ -24,8 +24,14 @@ const GAME := "res://levels/game.tscn"
 ## Leaving through this teleport clears the level ("" = teleport_lN_out).
 @export var exit_teleport: String = ""
 
+@export_group("Music")
+## This level's own track. Empty: the world's music carries on.
+@export var level_music: AudioStream
+
 func _ready() -> void:
 	if get_tree().current_scene != self:
+		if level_music != null:
+			GameManager.player_teleported.connect(_on_music_teleport)
 		if echo_par >= 0:
 			GameManager.player_teleported.connect(_on_player_teleported)
 			_hook_exit.call_deferred()
@@ -55,6 +61,19 @@ func _on_player_teleported(from_id: String, to_id: String) -> void:
 		Echoes.begin_run(name, echo_par)
 	elif from_id == _entry_id():
 		Echoes.abort_run(name)
+
+func _on_music_teleport(from_id: String, to_id: String) -> void:
+	var own := [_entry_id(), _exit_id()]
+	if to_id in own:  # by the entrance, or back in through the exit
+		start_level_music()
+	elif from_id in own:
+		MusicManager.leave_level(level_music.resource_path)
+
+## Ren is in this level: its own track takes over (also called by SaveManager,
+## which puts him here without a portal).
+func start_level_music() -> void:
+	if level_music != null:
+		MusicManager.enter_level(level_music.resource_path)
 
 func _hook_exit() -> void:
 	for tp in get_tree().get_nodes_in_group("teleport"):
@@ -109,6 +128,7 @@ func _restart() -> void:
 
 ## Starts the scored run when the level is played on its own (F6).
 func begin_echo_run() -> void:
+	start_level_music()
 	if echo_par >= 0:
 		Echoes.begin_run(name, echo_par)
 	else:

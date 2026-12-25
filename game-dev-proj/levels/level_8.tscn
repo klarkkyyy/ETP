@@ -2,31 +2,32 @@
 
 [ext_resource type="Script" uid="uid://crby7l8sjefqr" path="res://scripts/level_standalone.gd" id="1_standalone"]
 [ext_resource type="TileSet" uid="uid://bss4cgb3l7mlu" path="res://levels/level_8_tileset.tres" id="2_tileset"]
+[ext_resource type="AudioStream" uid="uid://df5obk5qstnkl" path="res://Audiov2/Crossing_The_Iron_Gate.mp3" id="2_ywh5v"]
 [ext_resource type="PackedScene" uid="uid://bbwmf64bqm4g4" path="res://Level_3/real_Level_3/Scenes/portal.tscn" id="3_portal"]
 [ext_resource type="Script" uid="uid://da3gcnla1dcg4" path="res://scripts/camera_section_zone.gd" id="4_camzone"]
 [ext_resource type="PackedScene" uid="uid://b6av733605oy1" path="res://scenes/save_point .tscn" id="5_save"]
 [ext_resource type="FontFile" uid="uid://cas05dooal7th" path="res://assets/fonts/BoldPixels.ttf" id="6_font"]
 [ext_resource type="PackedScene" uid="uid://c0evu2thl5ney" path="res://scenes/candle_light.tscn" id="7_candle"]
 [ext_resource type="PackedScene" uid="uid://bmx0casu34uy8" path="res://scenes/spike.tscn" id="8_spike"]
-[ext_resource type="PackedScene" uid="uid://dkxwcm4viim86" path="res://traps/blade_trap.tscn" id="9_blade"]
-[ext_resource type="PackedScene" uid="uid://b2u0laui5l8ft" path="res://traps/floor_spikes.tscn" id="10_floor_spikes"]
-[ext_resource type="PackedScene" uid="uid://baepsw3g61ewl" path="res://traps/spear_launcher.tscn" id="11_launcher"]
+[ext_resource type="PackedScene" path="res://traps/blade_trap.tscn" id="9_blade"]
+[ext_resource type="PackedScene" path="res://traps/floor_spikes.tscn" id="10_floor_spikes"]
+[ext_resource type="PackedScene" path="res://traps/spear_launcher.tscn" id="11_launcher"]
 [ext_resource type="PackedScene" uid="uid://dm4kn7ow61sdl" path="res://pressure_pad/pressure_pad.tscn" id="13_pad"]
 [ext_resource type="PackedScene" uid="uid://bl54qyuafdhau" path="res://scenes/door.tscn" id="14_door"]
-[ext_resource type="PackedScene" uid="uid://dahh1bapddt4c" path="res://traps/crusher.tscn" id="15_crusher"]
-[ext_resource type="PackedScene" uid="uid://cne4k7klcenis" path="res://spike_trap/spike_trap.tscn" id="16_spike_trap"]
+[ext_resource type="PackedScene" path="res://traps/crusher.tscn" id="15_crusher"]
+[ext_resource type="PackedScene" path="res://spike_trap/spike_trap.tscn" id="16_spike_trap"]
 [ext_resource type="Script" uid="uid://bmxa30lbw0ysj" path="res://spike_trap/all_pads_trigger.gd" id="17_all_pads"]
-[ext_resource type="PackedScene" uid="uid://bojxgbsqmg7r0" path="res://drop_enemy/ratto.tscn" id="18_ratto"]
-[ext_resource type="PackedScene" uid="uid://c5h7xiaq0uwnr" path="res://drop_enemy/spike_slug.tscn" id="19_spike_slug"]
+[ext_resource type="PackedScene" path="res://drop_enemy/ratto.tscn" id="18_ratto"]
+[ext_resource type="PackedScene" path="res://drop_enemy/spike_slug.tscn" id="19_spike_slug"]
 [ext_resource type="Script" uid="uid://u36gdo7v1evn" path="res://drop_enemy/enemy_clear_trigger.gd" id="20_clear"]
-[ext_resource type="PackedScene" uid="uid://566s2ethxmlf" path="res://traps/trap_door.tscn" id="21_trap_door"]
+[ext_resource type="PackedScene" path="res://traps/trap_door.tscn" id="21_trap_door"]
 [ext_resource type="Script" uid="uid://8vmykixs6pyu" path="res://moving_platform.gd" id="22_mover"]
 [ext_resource type="PackedScene" uid="uid://db3fs2ytxo1n" path="res://scenes/falling_platform.tscn" id="23_grate"]
 [ext_resource type="Script" uid="uid://d3hbty500qum7" path="res://scripts/switch_platforms.gd" id="24_switch"]
 [ext_resource type="PackedScene" uid="uid://cb0015xv26hvr" path="res://lever/lever.tscn" id="25_lever"]
 [ext_resource type="Script" uid="uid://dpvirs6fdpywu" path="res://traps/rising_flood.gd" id="26_flood"]
 [ext_resource type="Texture2D" uid="uid://biyfoqk68jo3k" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.1/sewer_tileset.png" id="27_sewer"]
-[ext_resource type="PackedScene" uid="uid://bub5ebqq5see8" path="res://levels/level_8_decor.tscn" id="28_decor_scene"]
+[ext_resource type="PackedScene" path="res://levels/level_8_decor.tscn" id="28_decor_scene"]
 [ext_resource type="Script" uid="uid://dwp1f42p2evon" path="res://scripts/parallax_region.gd" id="30_nhvwd"]
 [ext_resource type="Script" uid="uid://hexijls78f2d" path="res://scripts/parallax_anchor.gd" id="31_rvv42"]
 [ext_resource type="Texture2D" uid="uid://bm3tbhcdwlvdw" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.1/sewer_bg_00.png" id="32_3my8b"]
@@ -36,7 +37,7 @@
 [ext_resource type="Script" uid="uid://doh7llx76jngw" path="res://scripts/ambient_motion.gd" id="35_ranr0"]
 [ext_resource type="Texture2D" uid="uid://dhk56q0n8k0wk" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/static props/ceiling_chain_00_static.png" id="36_4hy8u"]
 [ext_resource type="Script" uid="uid://de4o204d4acd1" path="res://scripts/edge_trim.gd" id="edge_trim"]
-[ext_resource type="PackedScene" uid="uid://e1qy013gqij4" path="res://scenes/secret_chest.tscn" id="secret_1"]
+[ext_resource type="PackedScene" path="res://scenes/secret_chest.tscn" id="secret_1"]
 [ext_resource type="Script" uid="uid://b5tr45npadrci" path="res://scripts/secret_cover.gd" id="secret_2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l8_1"]
@@ -543,6 +544,7 @@ colors = PackedColorArray(0.6, 0.85, 0.88, 0, 0.6, 0.85, 0.88, 0.8, 0.6, 0.85, 0
 script = ExtResource("1_standalone")
 start = NodePath("Start/PortalIn")
 echo_par = 3
+level_music = ExtResource("2_ywh5v")
 
 [node name="Backdrop" type="TileMapLayer" parent="." unique_id=805453426]
 modulate = Color(0.5, 0.58, 0.6, 1)
