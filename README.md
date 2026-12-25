@@ -556,3 +556,13 @@
 <img width="1152" height="648" alt="First Light - The Hammers" src="docs/level_16/hammers.png" />
 <img width="1152" height="648" alt="First Light - The Pendulums" src="docs/level_16/pendulums.png" />
 <img width="1152" height="648" alt="The Ending - Home" src="docs/level_16/home.png" />
+
+<h2 align = "center"> 12/26/2026 </h2>
+===========================================================================================
+<h3 align = "center">New music (v0.95.3)</h3>
+
+- "update: new music for levels 7, 8 and 14, and music fixes"
+- **Levels 7, 8 and 14 have their own music now**: "8bit Smooth Presentation", "Crossing The Iron Gate" and "The Clockwork Labyrinth". It fades in when Ren arrives, and the usual music comes back when he leaves
+- Fixes:
+  - The music and the menu's tune stopped for good after playing once; they loop now
+  - Quitting to the menu left the game's music playing over the menu's tune
