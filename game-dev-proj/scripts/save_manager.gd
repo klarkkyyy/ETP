@@ -202,6 +202,7 @@ func quit_to_menu() -> void:
 	get_tree().paused = false
 	active = false
 	_reset_session()
+	MusicManager.stop()  # the menu has its own tune
 	get_tree().change_scene_to_file(MENU)
 
 
