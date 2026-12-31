@@ -566,3 +566,24 @@
 - Fixes:
   - The music and the menu's tune stopped for good after playing once; they loop now
   - Quitting to the menu left the game's music playing over the menu's tune
+
+===========================================================================================
+<h2 align = "center"> 12/31/2026 </h2>
+===========================================================================================
+<h3 align = "center">New music, sounds and rain (v0.95.4)</h3>
+
+- "update: per-level music, new trap and boss sounds, rain, standable spike weights, scrolling credits"
+- **New music through most of the game.** The opening track now plays from the story to the end of Level 3. Levels 4-5, 6-7, 8-9, 11-12, 13, 14 and 15, the second boss and the final race have their own tracks, and levels that share one keep it playing from one to the next. The main menu and the credits share a new track too. Quiet tracks were turned up to match the rest
+- **New sounds**, most in several versions so they don't repeat:
+  - Spikes coming out and going back in, arrows leaving their launchers, and chests opening
+  - The first boss: low, magical sounds for its single orbs, spreads and ring bursts
+  - The second boss: harsh, electric ones for its pellets and rings, and a beam you can hear charging before it fires
+  - A soft, springy bounce for the jump flowers and glowcaps
+- New: **rain** outside the castle at the start. It's heard from the opening story on and fades as Ren goes inside. The accident in the story has its crash sound now
+- New: **the hanging spike weights can be stood on** (Levels 5-8). Ride one down, but get off before it's back up: it crushes Ren against the ceiling
+- **Credits**: the new music's authors are listed, and the credits after the ending scroll on black with music. After 3 seconds, a tap, click or key ends them
+- Fixes:
+  - Switching to another window froze the game without showing the pause menu; the menu opens now
+  - Continuing a save or picking a level starts the right music
+  - Leaving a level while a guide was talking could stop every later guide from talking
+  - The middle spike weight in Level 8's rat warren could fall through the floor

@@ -79,7 +79,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p3c7i")
 }],
-"loop": false,
+"loop": 0,
 "name": &"collect",
 "speed": 6.0
 }, {
@@ -108,7 +108,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_t3mc6")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 4.3
 }]
@@ -118,7 +118,6 @@ scale = Vector2(0.9804259, 1.0057011)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_mqn1v")
-sfx_path = "res://audio/sfx/pickup.mp3"
 float_amplitude = 2.0
 float_speed = 3.0
 

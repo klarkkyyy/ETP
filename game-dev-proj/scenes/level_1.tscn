@@ -158,6 +158,7 @@
 [ext_resource type="Texture2D" uid="uid://j85d2eq5ivrb" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/User Interface/char hud/health bar/health_bar_icon_left.png" id="141_1noql"]
 [ext_resource type="Texture2D" uid="uid://bt3su3adj0xa0" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/User Interface/char hud/health bar/health_bar_icon_mid.png" id="142_vtfiu"]
 [ext_resource type="Texture2D" uid="uid://dqjagq6hac7ye" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/User Interface/char hud/health bar/health_bar_icon_right.png" id="143_74wjo"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_785by"]
 atlas = ExtResource("2_ml1t7")
 region = Rect2(0, 0, 16, 16)
@@ -212,7 +213,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dhdne")
 }],
-"loop": true,
+"loop": 1,
 "name": &"before_or_after_jump",
 "speed": 5.0
 }, {
@@ -229,7 +230,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kfuus")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 8.0
 }]
@@ -6186,7 +6187,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uk1qv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 6.0
 }]

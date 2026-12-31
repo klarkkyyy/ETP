@@ -169,7 +169,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gsn8u")
 }],
-"loop": false,
+"loop": 0,
 "name": &"before_or_after_jump",
 "speed": 30.0
 }, {
@@ -177,7 +177,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lgn6r")
 }],
-"loop": false,
+"loop": 0,
 "name": &"before_or_after_jump_pt2",
 "speed": 30.0
 }, {
@@ -206,7 +206,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wt63d")
 }],
-"loop": false,
+"loop": 0,
 "name": &"death",
 "speed": 7.0
 }, {
@@ -220,7 +220,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wxplf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"double_jump",
 "speed": 10.0
 }, {
@@ -234,7 +234,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ep0vl")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hit",
 "speed": 7.0
 }, {
@@ -251,7 +251,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kfuus")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 7.0
 }, {
@@ -265,7 +265,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y7qi0")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jump_down",
 "speed": 20.0
 }, {
@@ -279,7 +279,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2jxrb")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jump_up",
 "speed": 20.0
 }, {
@@ -302,7 +302,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cxo7r")
 }],
-"loop": true,
+"loop": 1,
 "name": &"push_forward",
 "speed": 7.0
 }, {
@@ -325,7 +325,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_50y58")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 10.0
 }, {
@@ -351,7 +351,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0d1sk")
 }],
-"loop": false,
+"loop": 0,
 "name": &"spawn",
 "speed": 12.0
 }, {
@@ -359,7 +359,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ep0vl")
 }],
-"loop": true,
+"loop": 1,
 "name": &"wall_slide",
 "speed": 5.0
 }]

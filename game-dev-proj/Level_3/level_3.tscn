@@ -8,28 +8,28 @@
 [ext_resource type="Texture2D" uid="uid://cr5bu4pxt2en5" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/boss room/bg_01_boss_room.png" id="6_dk1dx"]
 [ext_resource type="Texture2D" uid="uid://d0qknlct3w5lo" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/library/tileset_library.png" id="7_sr5jx"]
 [ext_resource type="Texture2D" uid="uid://e1n3uurafsfh" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/warp room/bg_00_warp_room.png" id="8_pvdnx"]
-[ext_resource type="Texture2D" uid="uid://mv43l7f63luv" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/decorative_cracks_coasts_animation.png" id="9_8w1tk"]
+[ext_resource type="Texture2D" uid="uid://mv43l7f63luv" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/decorative_cracks_coasts_animation.png" id="9_8w1tk"]
 [ext_resource type="Texture2D" uid="uid://blphhsmvxnfm5" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/warp room/tileset_warp_room.png" id="9_edc5r"]
 [ext_resource type="Texture2D" uid="uid://bk6mh8mi1i328" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/witch shop/bg_00_witch_shop.png" id="10_3iuyb"]
-[ext_resource type="Texture2D" uid="uid://dif7hlhtc04te" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/decorative_cracks_floor.png" id="10_h7jem"]
-[ext_resource type="Texture2D" uid="uid://dijvvanbinkbs" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/water_details_animation.png" id="11_ob53m"]
+[ext_resource type="Texture2D" uid="uid://dif7hlhtc04te" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/decorative_cracks_floor.png" id="10_h7jem"]
+[ext_resource type="Texture2D" uid="uid://dijvvanbinkbs" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/water_details_animation.png" id="11_ob53m"]
 [ext_resource type="Texture2D" uid="uid://bqeeungvqlbtw" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/witch shop/tileset_witch_shop.png" id="11_q62gb"]
-[ext_resource type="Texture2D" uid="uid://b4e0jn8one10i" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/decorative_cracks_walls.png" id="12_343bq"]
+[ext_resource type="Texture2D" uid="uid://b4e0jn8one10i" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/decorative_cracks_walls.png" id="12_343bq"]
 [ext_resource type="Texture2D" uid="uid://dqv15aplacbi8" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Keys/scenes_key_collected_anim.png" id="12_r1lbg"]
-[ext_resource type="Texture2D" uid="uid://dsflo76p34d74" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/doors_lever_chest_animation.png" id="13_3h8qi"]
+[ext_resource type="Texture2D" uid="uid://dsflo76p34d74" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/doors_lever_chest_animation.png" id="13_3h8qi"]
 [ext_resource type="Texture2D" uid="uid://67xfrk08wpf8" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Keys/scenes_key_idle.png" id="13_taapo"]
-[ext_resource type="Texture2D" uid="uid://5ktqidbrfxbs" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/fire_animation2.png" id="14_6fhel"]
+[ext_resource type="Texture2D" uid="uid://5ktqidbrfxbs" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/fire_animation2.png" id="14_6fhel"]
 [ext_resource type="Texture2D" uid="uid://ocdcl0duidd" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Ladder/ladder_bottom.png" id="14_t1ka2"]
-[ext_resource type="Texture2D" uid="uid://6vylsfygg02p" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/fire_animation.png" id="15_870d5"]
+[ext_resource type="Texture2D" uid="uid://6vylsfygg02p" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/fire_animation.png" id="15_870d5"]
 [ext_resource type="Texture2D" uid="uid://b2jt7g8oe35a1" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Ladder/ladder_mid.png" id="15_xt4yk"]
-[ext_resource type="Texture2D" uid="uid://0b6l7y73t8qu" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/Objects.png" id="16_11v6w"]
+[ext_resource type="Texture2D" uid="uid://0b6l7y73t8qu" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/Objects.png" id="16_11v6w"]
 [ext_resource type="Texture2D" uid="uid://eqnq0quurbjl" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Ladder/ladder_top.png" id="16_a54dr"]
 [ext_resource type="Texture2D" uid="uid://dke2x52e5hutx" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/boss room/tileset_boss_room.png" id="17_ha0lc"]
-[ext_resource type="Texture2D" uid="uid://00n784w4lgjg" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/trap_animation.png" id="17_jm3s6"]
+[ext_resource type="Texture2D" uid="uid://00n784w4lgjg" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/trap_animation.png" id="17_jm3s6"]
 [ext_resource type="Texture2D" uid="uid://bsfco6ksed0ac" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/NPCS/shop/item_sell_orb.png" id="18_mqguj"]
-[ext_resource type="Texture2D" uid="uid://ua8mba8jb1nx" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/walls_floor.png" id="18_s02c0"]
+[ext_resource type="Texture2D" uid="uid://ua8mba8jb1nx" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/walls_floor.png" id="18_s02c0"]
 [ext_resource type="Texture2D" uid="uid://bm0errp0ypare" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/NPCS/shop/witch_merchant_idle.png" id="19_npp6n"]
-[ext_resource type="Texture2D" uid="uid://gsip6kxyj282" path="res://Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/Water_coasts_animation.png" id="19_w7akk"]
+[ext_resource type="Texture2D" uid="uid://gsip6kxyj282" path="res://Level_3/real_Level_3/Assets/craftpix-net-169442-free-2d-top-down-pixel-dungeon-asset-pack/Tiled_files/Water_coasts_animation.png" id="19_w7akk"]
 [ext_resource type="Texture2D" uid="uid://ck0qd7uyx4fxw" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/NPCS/shop/witch_merchant_static.png" id="20_exqa6"]
 [ext_resource type="Texture2D" uid="uid://d03tjfdk6rblh" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/chairs/chair_00.png" id="21_2stuk"]
 [ext_resource type="Texture2D" uid="uid://c2kvfn05hyqjj" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/chairs/chair_01.png" id="22_sh5du"]
@@ -137,7 +137,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d76j5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 1.0
 }]
@@ -223,7 +223,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_k10w1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"a",
 "speed": 1.0
 }, {
@@ -234,7 +234,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0dojf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"d",
 "speed": 1.0
 }, {
@@ -245,7 +245,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pm3un")
 }],
-"loop": true,
+"loop": 1,
 "name": &"down",
 "speed": 1.0
 }, {
@@ -256,7 +256,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s5cuv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"left",
 "speed": 1.0
 }, {
@@ -267,7 +267,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7sexs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"right",
 "speed": 1.0
 }, {
@@ -278,7 +278,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_25atk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"s",
 "speed": 1.0
 }, {
@@ -373,7 +373,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_obj53")
 }],
-"loop": true,
+"loop": 1,
 "name": &"single_space",
 "speed": 13.0
 }, {
@@ -468,7 +468,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nfip7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"single_up",
 "speed": 13.0
 }, {
@@ -563,7 +563,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dhsud")
 }],
-"loop": true,
+"loop": 1,
 "name": &"single_w",
 "speed": 13.0
 }, {
@@ -664,7 +664,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_obj53")
 }],
-"loop": true,
+"loop": 1,
 "name": &"space",
 "speed": 20.0
 }, {
@@ -765,7 +765,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nfip7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"up",
 "speed": 20.0
 }, {
@@ -866,7 +866,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dhsud")
 }],
-"loop": true,
+"loop": 1,
 "name": &"w",
 "speed": 20.0
 }, {
@@ -913,7 +913,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2nkhw")
 }],
-"loop": true,
+"loop": 1,
 "name": &"wall_jump",
 "speed": 13.0
 }, {
@@ -960,7 +960,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s5cuv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"wall_jump_left",
 "speed": 13.0
 }, {
@@ -1007,7 +1007,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7sexs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"wall_jump_right",
 "speed": 13.0
 }]
@@ -8849,7 +8849,6 @@ position = Vector2(2588, 182)
 
 [node name="door2" parent="PressurePad2" unique_id=1894013791 instance=ExtResource("107_2tx57")]
 position = Vector2(105, -22)
-scale = Vector2(1, 1)
 
 [connection signal="pad_activated" from="PressurePad" to="door" method="_on_pressure_pad_pad_activated"]
 [connection signal="pad_deactivated" from="PressurePad" to="door" method="_on_pressure_pad_pad_deactivated"]

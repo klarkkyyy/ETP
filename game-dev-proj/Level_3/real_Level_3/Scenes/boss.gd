@@ -16,7 +16,13 @@ signal defeated
 
 const OrbScene = preload("res://scenes/orb.tscn")
 const FONT = preload("res://assets/fonts/BoldPixels.ttf")
-const SFX_THROW = "res://audio/sfx/woosh.mp3"
+# its orbs, by kind of volley: a round, low, magical voice (the Overseer's in
+# boss_2/overseer.gd is a dry electric one)
+const SFX_THROW = {
+	"aim": ["res://audio/sfx/boss1_orb_1.wav", "res://audio/sfx/boss1_orb_2.wav", "res://audio/sfx/boss1_orb_3.wav"],
+	"spread": ["res://audio/sfx/boss1_spread_1.wav", "res://audio/sfx/boss1_spread_2.wav"],
+	"ring": ["res://audio/sfx/boss1_ring_1.wav", "res://audio/sfx/boss1_ring_2.wav"],
+}
 const SFX_HIT = "res://audio/sfx/stone_door_close.mp3"
 const SFX_DEFEAT = "res://audio/sfx/clear.mp3"
 
@@ -319,7 +325,7 @@ func _throw() -> void:
 		var angles := [0.0, -SPREAD_DEG, SPREAD_DEG] if kind == "spread" else [0.0]
 		for a in angles:
 			_spawn_orb(origin, aim.rotated(deg_to_rad(a)), speed)
-	SoundManager.play(SFX_THROW, -12)
+	SoundManager.play_any(SFX_THROW.get(kind, SFX_THROW["aim"]), -8)
 
 
 func _spawn_orb(at: Vector2, dir: Vector2, speed: float) -> void:

@@ -18,8 +18,9 @@
 [ext_resource type="Script" uid="uid://bpjl2s41af2ui" path="res://traps/cave_in.gd" id="16_cave_in"]
 [ext_resource type="Script" uid="uid://cfagbej0qbgyy" path="res://scripts/deathless_stretch.gd" id="17_deathless"]
 [ext_resource type="Script" uid="uid://fd3inq1gmbd6" path="res://scripts/story_trigger.gd" id="18_story"]
-[ext_resource type="PackedScene" uid="uid://cwohhmbydj18s" path="res://levels/level_13_depth.tscn" id="19_depth"]
+[ext_resource type="PackedScene" path="res://levels/level_13_depth.tscn" id="19_depth"]
 [ext_resource type="Script" uid="uid://de4o204d4acd1" path="res://scripts/edge_trim.gd" id="edge_trim"]
+[ext_resource type="AudioStream" uid="uid://dkpah3up68vad" path="res://audio/bgm/level_13.mp3" id="bgm_own"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l13_1"]
 size = Vector2(4480, 1152)
@@ -79,6 +80,7 @@ size = Vector2(32, 64)
 script = ExtResource("1_standalone")
 start = NodePath("Start/PortalIn")
 echo_par = 4
+level_music = ExtResource("bgm_own")
 
 [node name="Depth" parent="." unique_id=16387784 instance=ExtResource("19_depth")]
 

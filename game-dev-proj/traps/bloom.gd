@@ -9,8 +9,7 @@
 # the cap.
 extends Node2D
 
-const SFX_BOUNCE = "res://audio/sfx/woosh.mp3"
-const SFX_BOUNCE_2 = "res://audio/sfx/jump.wav"
+const SFX_BOUNCE = ["res://audio/sfx/bloom_bounce_1.wav", "res://audio/sfx/bloom_bounce_2.wav", "res://audio/sfx/bloom_bounce_3.wav"]
 
 ## Upward speed it throws with (px/s). 450 = ~103 px (6.5 tiles) up, ~135 px
 ## with the double jump at the top.
@@ -62,8 +61,8 @@ func _physics_process(_delta: float) -> void:
 		_cooldown[b] = 8
 		_squash = 1.0
 		if b.is_in_group("player"):
-			SoundManager.play(SFX_BOUNCE, -6.0, 1.5)
-			SoundManager.play(SFX_BOUNCE_2, -8.0, 0.7)
+			# the mushroom is the same sound, rounder and lower
+			SoundManager.play_any(SFX_BOUNCE, -8.0, 1.0 if style == Style.FLOWER else 0.75)
 
 
 func _process(delta: float) -> void:

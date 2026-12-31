@@ -211,6 +211,7 @@
 [ext_resource type="Script" uid="uid://y8fop1huejdu" path="res://scripts/hint.gd" id="hint_script"]
 [ext_resource type="PackedScene" uid="uid://e1qy013gqij4" path="res://scenes/secret_chest.tscn" id="l3_secret_chest"]
 [ext_resource type="Texture2D" uid="uid://basf3nm0cvmhx" path="res://assets/parallax/bg_00_dungeon_windows.png" id="l3_window_wall"]
+[ext_resource type="Script" uid="uid://xuyid22y0mp2" path="res://scripts/rain.gd" id="rain_script"]
 [ext_resource type="Script" uid="uid://bn1qb3bawsb0f" path="res://story/remnant.gd" id="remnant_script"]
 [ext_resource type="Script" uid="uid://bkyp7kyw13osm" path="res://story/stranger.gd" id="stranger_script"]
 
@@ -24512,6 +24513,10 @@ zone = Rect2(-600, -760, 2386, 1100)
 sky = NodePath("../../start/background/TextureRect")
 glows = Array[NodePath]([NodePath("../echo1")])
 
+[node name="Rain" type="Node2D" parent="outside" unique_id=1733205519]
+script = ExtResource("rain_script")
+zone = Rect2(-600, -760, 2386, 1100)
+
 [node name="StrangerAmongThePillars" type="Node2D" parent="outside" unique_id=986851226]
 position = Vector2(310, 70)
 script = ExtResource("stranger_script")
@@ -25157,7 +25162,7 @@ position = Vector2(459, -29)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("34_idv88")
-track_path = "res://audio/sfx/dungeon.mp3"
+track_path = "res://audio/bgm/opening_till_level_2.MP3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="level 1/music_trigger" unique_id=835226461]
 visible = false
@@ -25234,7 +25239,7 @@ position = Vector2(985, 117)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("34_idv88")
-track_path = "res://Level_3/real_Level_3/Assets/Music/chip-mode-danijel-zambo-main-version-1431-02-05.mp3"
+track_path = "res://audio/bgm/opening_till_level_2.MP3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level_3/music_trigger" unique_id=1400782742]
 visible = false
@@ -25368,6 +25373,8 @@ layer_8/tile_data = PackedInt32Array(852118, 103, 7, 917654, 103, 8, 852119, 656
 
 [node name="EdgeTrim" type="Node2D" parent="Level_3/tile_sets" unique_id=945165988]
 z_index = 2
+texture_filter = 1
+texture_repeat = 2
 script = ExtResource("158_xdkbi")
 highlight = Color(1, 0.88, 0.5, 1)
 accent = Color(0.95, 0.6, 0.22, 1)
@@ -25835,6 +25842,8 @@ layer_8/tile_data = PackedInt32Array(1310720, 458883, 6, 1376256, 131203, 0, 144
 
 [node name="EdgeTrim" type="Node2D" parent="boss/tile_sets" unique_id=1341618036]
 z_index = 2
+texture_filter = 1
+texture_repeat = 2
 script = ExtResource("158_xdkbi")
 highlight = Color(1, 0.95, 0.6, 1)
 accent = Color(0.9, 0.74, 0.28, 1)

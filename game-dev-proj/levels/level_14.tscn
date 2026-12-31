@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://ba8r2dw2fk55h"]
 
+[ext_resource type="AudioStream" uid="uid://coidedo4034jq" path="res://audio/bgm/level_14.mp3" id="bgm_own"]
 [ext_resource type="Script" uid="uid://crby7l8sjefqr" path="res://scripts/level_standalone.gd" id="1_mcn6t"]
 [ext_resource type="PackedScene" uid="uid://bbwmf64bqm4g4" path="res://Level_3/real_Level_3/Scenes/portal.tscn" id="3_mcn6t"]
 [ext_resource type="Script" uid="uid://da3gcnla1dcg4" path="res://scripts/camera_section_zone.gd" id="3_wyj1r"]
@@ -12,14 +13,13 @@
 [ext_resource type="PackedScene" path="res://traps/spear_launcher.tscn" id="10_wes5d"]
 [ext_resource type="PackedScene" uid="uid://dm4kn7ow61sdl" path="res://pressure_pad/pressure_pad.tscn" id="12_tmua5"]
 [ext_resource type="PackedScene" uid="uid://bl54qyuafdhau" path="res://scenes/door.tscn" id="13_va8ov"]
-[ext_resource type="PackedScene" path="res://drop_enemy/bateye.tscn" id="14_c7jkg"]
+[ext_resource type="PackedScene" uid="uid://bq4pmstun8d1x" path="res://drop_enemy/bateye.tscn" id="14_c7jkg"]
 [ext_resource type="PackedScene" path="res://traps/crusher.tscn" id="15_g1ryd"]
 [ext_resource type="Script" uid="uid://bmxa30lbw0ysj" path="res://spike_trap/all_pads_trigger.gd" id="17_egco7"]
-[ext_resource type="PackedScene" path="res://drop_enemy/spike_slug.tscn" id="19_jvg3e"]
+[ext_resource type="PackedScene" uid="uid://c5h7xiaq0uwnr" path="res://drop_enemy/spike_slug.tscn" id="19_jvg3e"]
 [ext_resource type="PackedScene" path="res://traps/trap_door.tscn" id="21_h6ykk"]
 [ext_resource type="Script" uid="uid://8vmykixs6pyu" path="res://moving_platform.gd" id="22_8ybhb"]
 [ext_resource type="Texture2D" uid="uid://dke2x52e5hutx" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/boss room/tileset_boss_room.png" id="23_vk65v"]
-[ext_resource type="AudioStream" uid="uid://nqhqwhmsdonm" path="res://Audiov2/The_Clockwork_Labyrinth.mp3" id="27_oj6jl"]
 [ext_resource type="TileSet" uid="uid://dkk3ruej4wsmm" path="res://levels/level_14_tileset.tres" id="50_ts11"]
 [ext_resource type="Script" uid="uid://b75r585x45ua0" path="res://scripts/secret_room_timer.gd" id="60_timer"]
 [ext_resource type="Script" uid="uid://boe5a0cddelbn" path="res://scripts/secret_wall_reveal.gd" id="61_reveal"]
@@ -196,7 +196,7 @@ size = Vector2(48, 48)
 [node name="Level_14" type="Node2D" unique_id=415607249]
 script = ExtResource("1_mcn6t")
 start = NodePath("Start/PortalIn")
-level_music = ExtResource("27_oj6jl")
+level_music = ExtResource("bgm_own")
 
 [node name="Depth" parent="." unique_id=1414000110 instance=ExtResource("70_depth")]
 

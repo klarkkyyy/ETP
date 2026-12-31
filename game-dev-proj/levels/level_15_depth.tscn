@@ -1,19 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bpbnto533b5eg"]
 
-[ext_resource type="Script" path="res://scripts/parallax_region.gd" id="1_5qlou"]
-[ext_resource type="Script" path="res://scripts/parallax_anchor.gd" id="2_udk6b"]
-[ext_resource type="Script" path="res://scripts/x_fade.gd" id="3_xweyk"]
-[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/library/bg_00_library.png" id="4_5o8q5"]
-[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.6/tileset/boss room/background_01.png" id="5_l7qpo"]
-[ext_resource type="Script" path="res://scripts/ambient_motion.gd" id="6_5o8q5"]
-[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_00.png" id="6_qx7mh"]
-[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_01.png" id="7_i58w7"]
-[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_02.png" id="8_etyvi"]
-[ext_resource type="Script" path="res://scripts/dawn_rise.gd" id="9_l7qpo"]
-[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_03.png" id="9_n06u2"]
-[ext_resource type="Script" path="res://scripts/room_only.gd" id="10_3amht"]
-[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/static props/ceiling_chain_00_static.png" id="11_xweyk"]
-[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/static props/wall_red_tapestry_static.png" id="12_5o8q5"]
+[ext_resource type="Script" uid="uid://dwp1f42p2evon" path="res://scripts/parallax_region.gd" id="1_5qlou"]
+[ext_resource type="Script" uid="uid://hexijls78f2d" path="res://scripts/parallax_anchor.gd" id="2_udk6b"]
+[ext_resource type="Script" uid="uid://fco6pm7m4jxt" path="res://scripts/x_fade.gd" id="3_xweyk"]
+[ext_resource type="Texture2D" uid="uid://n13q4jgnltv6" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/library/bg_00_library.png" id="4_5o8q5"]
+[ext_resource type="Texture2D" uid="uid://iu8ra5an2kjy" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.6/tileset/boss room/background_01.png" id="5_l7qpo"]
+[ext_resource type="Script" uid="uid://doh7llx76jngw" path="res://scripts/ambient_motion.gd" id="6_5o8q5"]
+[ext_resource type="Texture2D" uid="uid://bxcvtlatt26ji" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_00.png" id="6_qx7mh"]
+[ext_resource type="Texture2D" uid="uid://c631f36u3qj68" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_01.png" id="7_i58w7"]
+[ext_resource type="Texture2D" uid="uid://djm7f8lg2i3as" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_02.png" id="8_etyvi"]
+[ext_resource type="Script" uid="uid://vxttamip5ral" path="res://scripts/dawn_rise.gd" id="9_l7qpo"]
+[ext_resource type="Texture2D" uid="uid://bqdiqvgq005it" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_03.png" id="9_n06u2"]
+[ext_resource type="Script" uid="uid://dq2raulqikd6t" path="res://scripts/room_only.gd" id="10_3amht"]
+[ext_resource type="Texture2D" uid="uid://dhk56q0n8k0wk" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/static props/ceiling_chain_00_static.png" id="11_xweyk"]
+[ext_resource type="Texture2D" uid="uid://bcqmh4d3q16jd" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/static props/wall_red_tapestry_static.png" id="12_5o8q5"]
 
 [sub_resource type="Gradient" id="Gradient_l7qpo"]
 colors = PackedColorArray(0.03, 0.025, 0.045, 1, 0.07, 0.055, 0.09, 1)
@@ -347,8 +347,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Gradient" id="Gradient_vfewx"]
-offsets = PackedFloat32Array(0, 1, 0.42, 0.48)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.42, 0.48, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_eh065"]
 gradient = SubResource("Gradient_vfewx")
@@ -2537,7 +2537,7 @@ position = Vector2(540.2644, 1392.4849)
 [node name="Turn" type="Node2D" parent="Depth/Works/FadeIn/@Node2D@327" unique_id=1977603480]
 position = Vector2(0, 2)
 script = ExtResource("6_5o8q5")
-speed = 0.18722115840097414
+speed = 0.18722115840097417
 
 [node name="Rim" type="Polygon2D" parent="Depth/Works/FadeIn/@Node2D@327/Turn" unique_id=2022493033]
 color = Color(0.38, 0.3, 0.3, 1)
@@ -2565,7 +2565,7 @@ polygon = PackedVector2Array(4.346428, 0, 4.133699, 1.3431201, 3.5163343, 2.5547
 
 [node name="@Node2D@332" type="Node2D" parent="Depth/Works/FadeIn/@Node2D@327" unique_id=888666718]
 script = ExtResource("6_5o8q5")
-speed = 0.18722115840097414
+speed = 0.18722115840097417
 
 [node name="Rim" type="Polygon2D" parent="Depth/Works/FadeIn/@Node2D@327/@Node2D@332" unique_id=1914832903]
 color = Color(0.17, 0.15, 0.22, 1)

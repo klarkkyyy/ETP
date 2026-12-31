@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ci4phuk1lj6vc"]
 
-[ext_resource type="Script" path="res://scripts/parallax_region.gd" id="1_4g3nh"]
-[ext_resource type="Script" path="res://scripts/parallax_anchor.gd" id="2_1tpro"]
-[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_00.png" id="3_wu8wc"]
-[ext_resource type="Script" path="res://scripts/climb_sky.gd" id="4_irm6k"]
-[ext_resource type="Script" path="res://scripts/ambient_motion.gd" id="5_duh41"]
-[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_01.png" id="6_n0smk"]
-[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_02.png" id="7_scxc6"]
-[ext_resource type="Texture2D" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_03.png" id="8_0pr1f"]
+[ext_resource type="Script" uid="uid://dwp1f42p2evon" path="res://scripts/parallax_region.gd" id="1_4g3nh"]
+[ext_resource type="Script" uid="uid://hexijls78f2d" path="res://scripts/parallax_anchor.gd" id="2_1tpro"]
+[ext_resource type="Texture2D" uid="uid://bxcvtlatt26ji" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_00.png" id="3_wu8wc"]
+[ext_resource type="Script" uid="uid://b1figwudnseki" path="res://scripts/climb_sky.gd" id="4_irm6k"]
+[ext_resource type="Script" uid="uid://doh7llx76jngw" path="res://scripts/ambient_motion.gd" id="5_duh41"]
+[ext_resource type="Texture2D" uid="uid://c631f36u3qj68" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_01.png" id="6_n0smk"]
+[ext_resource type="Texture2D" uid="uid://djm7f8lg2i3as" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_02.png" id="7_scxc6"]
+[ext_resource type="Texture2D" uid="uid://bqdiqvgq005it" path="res://assets/FREE UPDATE V1/FREE UPDATE V1/BACKGROUNDS/outside_background_03.png" id="8_0pr1f"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4g3nh"]
 blend_mode = 1
@@ -75,8 +75,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Gradient" id="Gradient_lamqw"]
-offsets = PackedFloat32Array(0, 1, 0.42, 0.48)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.42, 0.48, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_aip3r"]
 gradient = SubResource("Gradient_lamqw")
@@ -1066,7 +1066,7 @@ polygon = PackedVector2Array(41.097656, 7.0531197, 43.66967, 8.339128, 46.241684
 position = Vector2(575.0851, 133.06815)
 script = ExtResource("5_duh41")
 mode = 2
-amount = 4.420099
+amount = 4.4200989999999996
 period = 1.9669722
 phase = 0.29776677
 

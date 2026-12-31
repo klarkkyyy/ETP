@@ -76,7 +76,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_61xon")
 }],
-"loop": false,
+"loop": 0,
 "name": &"collect",
 "speed": 8.0
 }, {
@@ -108,7 +108,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rdovl")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 6.0
 }]
@@ -119,7 +119,6 @@ collision_mask = 2
 script = ExtResource("1_1bvof")
 value = 3
 unlocks_echo_slot = 3
-sfx_path = "res://audio/sfx/pickup.mp3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1344000873]
 shape = SubResource("RectangleShape2D_sgwpb")

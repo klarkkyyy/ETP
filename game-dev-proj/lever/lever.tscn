@@ -67,7 +67,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jxk16")
 }],
-"loop": false,
+"loop": 0,
 "name": &"left_right",
 "speed": 8.0
 }, {
@@ -87,7 +87,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_26l50")
 }],
-"loop": false,
+"loop": 0,
 "name": &"right_left",
 "speed": 8.0
 }]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b03w7yc5ru5gh"]
 
-[ext_resource type="Script" uid="uid://cdmb1i8xkr3nm" path="res://Level_3/Scenes/boss.gd" id="1_h4ams"]
+[ext_resource type="Script" uid="uid://cdmb1i8xkr3nm" path="res://Level_3/real_Level_3/Scenes/boss.gd" id="1_h4ams"]
 [ext_resource type="Texture2D" uid="uid://bkf7peoubbl61" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Boss/facing right animations/lord_wizard_hit_right_anim.png" id="2_j338i"]
 [ext_resource type="Texture2D" uid="uid://drihsxkbu6c6h" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Boss/static-vertical-idle-effect sprites/lord_wizard_idle_anim.png" id="3_528r7"]
 [ext_resource type="Texture2D" uid="uid://dx0xbga2qs8lq" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Boss/facing right animations/lord_wizard_emerging_right_anim.png" id="4_84hof"]
@@ -132,7 +132,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j7k0t")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Boss_Hit",
 "speed": 5.0
 }, {
@@ -155,7 +155,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6rm2l")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }, {
@@ -184,7 +184,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gpwrq")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Moving Right",
 "speed": 5.0
 }, {
@@ -213,7 +213,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u3olb")
 }],
-"loop": true,
+"loop": 1,
 "name": &"Moving_Left",
 "speed": 5.0
 }]

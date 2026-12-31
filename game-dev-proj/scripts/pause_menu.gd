@@ -33,10 +33,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			# deferred: nodes can't be added while a notification is going round,
+			# so opening it right here paused the game with no menu on screen
 			_away = auto_pause
-			_pause_if_away()
+			_pause_if_away.call_deferred()
 		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
-			_away = false
+			set_deferred("_away", false)   # after the opening above, if both come at once
 
 
 func _process(_delta: float) -> void:

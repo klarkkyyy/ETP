@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://j1q6hfx5lx70"]
 
 [ext_resource type="Texture2D" uid="uid://2fu4obwl8pwg" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/lever & button/floor_lever_right_to_left_anim.png" id="1_8g656"]
-[ext_resource type="Script" uid="uid://bwjsllwsr8lg8" path="res://Level_3/Scenes/level_f_inal.gd" id="1_jtv8o"]
+[ext_resource type="Script" uid="uid://bwjsllwsr8lg8" path="res://Level_3/real_Level_3/Scenes/level_f_inal.gd" id="1_jtv8o"]
 [ext_resource type="Texture2D" uid="uid://db20ofhaqn6l4" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/lever & button/floor_lever_left_to_right_anim.png" id="2_jtv8o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3m73r"]
@@ -62,7 +62,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uhbxi")
 }],
-"loop": false,
+"loop": 0,
 "name": &"GoingLeft",
 "speed": 5.0
 }, {
@@ -82,7 +82,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6bjxe")
 }],
-"loop": false,
+"loop": 0,
 "name": &"GoingRight",
 "speed": 3.0
 }]

@@ -3,6 +3,9 @@
 # warn_time, then drop under gravity until its spikes hit the ground, stay there
 # for linger_time, and winch back up. While falling or down, it kills any
 # drop_enemy under it (kill_by_spikes()) and the player. Echoes are unharmed.
+# Its top can be stood on, from above only ($Weight/Top, one-way). Riding it all
+# the way up is deadly: it presses whoever is on it into the ceiling. Standing
+# on it while it hangs still is safe.
 #
 # Trigger it like the other traps: set a pressure pad's linked_trap (or an
 # echo_button's target_trap) to this node, or call activate_trap() from a signal.
@@ -17,6 +20,11 @@ signal rearmed()
 const SFX_WARN = "res://audio/sfx/lever_on.mp3"
 const SFX_DROP = "res://audio/sfx/woosh.mp3"
 const SFX_LAND = "res://audio/sfx/stone_door_close.mp3"
+
+const SLAB_TOP = -8.0      # the slab's top, from the weight's origin
+const SLAB_HALF = 24.0     # half its width
+const REN_HALF = 7.5       # half of Ren's height
+const CRUSH_GAP = 15.0     # it squeezes a rider into this much room under the ceiling
 
 @export var warn_time: float = 0.35        # shake before it drops
 @export var fall_gravity: float = 900.0    # px/s^2; lower = slower, more telegraphed fall
@@ -110,7 +118,9 @@ func _physics_process(delta: float) -> void:
 			weight.position.x = randf_range(-1.0, 1.0)
 			if _timer <= 0.0:
 				weight.position.x = 0.0
-				if fall_distance <= 0.0 and not _floor_found:
+				if fall_distance <= 0.0:
+					# again: at load it can see past a floor that isn't in place
+					# yet to one far below (Level 8's middle trap did)
 					_measure_floor()
 				state = State.FALLING
 				_velocity = 0.0
@@ -134,12 +144,18 @@ func _physics_process(delta: float) -> void:
 				hitbox.set_deferred("monitoring", false)
 				state = State.RISING
 		State.RISING:
-			weight.position.y -= rise_speed * delta
-			if weight.position.y <= _rest_y:
-				weight.position.y = _rest_y
+			var rider := _rider()
+			# with Ren on it, it goes on past its resting place, to the ceiling
+			var top_y := minf(_rest_y, CRUSH_GAP - SLAB_TOP) if rider else _rest_y
+			weight.position.y = move_toward(weight.position.y, top_y, rise_speed * delta)
+			if rider and (rider.is_on_ceiling() or weight.position.y <= top_y):
+				SoundManager.play(SFX_LAND, -6, 1.1)
+				rider.die()
+			if weight.position.y <= top_y:
 				state = State.COOLDOWN
 				_timer = cooldown
 		State.COOLDOWN:
+			weight.position.y = move_toward(weight.position.y, _rest_y, rise_speed * delta)
 			_timer -= delta
 			if _timer <= 0.0:
 				state = State.READY
@@ -148,6 +164,16 @@ func _physics_process(delta: float) -> void:
 					_queued = false
 					_start_warning()
 	_update_chain()
+
+## Ren, if he is between the slab and the ceiling (standing on it or in a jump).
+func _rider() -> CharacterBody2D:
+	var ren := get_tree().get_first_node_in_group("player") as CharacterBody2D
+	if ren == null or ren.get("is_dead"):
+		return null
+	var at := to_local(ren.global_position)
+	if absf(at.x) > SLAB_HALF + 4.0 or at.y < 0.0:
+		return null
+	return ren if at.y + REN_HALF <= weight.position.y + SLAB_TOP + 4.0 else null
 
 func _kill_overlapping() -> void:
 	for area in hitbox.get_overlapping_areas():

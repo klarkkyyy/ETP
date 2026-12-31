@@ -1,59 +1,70 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cne4k7klcenis"]
 
-[ext_resource type="Script" path="res://spike_trap/spike_trap.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/dungeon/tileset_dungeon.png" id="2_dungeon"]
-[ext_resource type="Texture2D" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Traps/ground_spikes_static.png" id="3_spikes"]
+[ext_resource type="Script" uid="uid://cagya5r3h47l0" path="res://spike_trap/spike_trap.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://v4bg5ry3ctnd" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/dungeon/tileset_dungeon.png" id="2_dungeon"]
+[ext_resource type="Texture2D" uid="uid://o0gyaaduj6p3" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Traps/ground_spikes_static.png" id="3_spikes"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
 size = Vector2(44, 9)
 
-[node name="SpikeTrap" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(48, 16)
+
+[node name="SpikeTrap" type="Node2D" unique_id=2081987575]
 script = ExtResource("1_script")
 
-[node name="Chain" type="Line2D" parent="."]
+[node name="Chain" type="Line2D" parent="." unique_id=1386750044]
 points = PackedVector2Array(0, 8, 0, 16)
 width = 2.0
 default_color = Color(0.23, 0.2, 0.22, 1)
 
-[node name="Mount" type="Sprite2D" parent="."]
+[node name="Mount" type="Sprite2D" parent="." unique_id=1640641135]
 texture_filter = 1
 position = Vector2(0, 8)
 texture = ExtResource("2_dungeon")
 region_enabled = true
 region_rect = Rect2(128, 0, 16, 16)
 
-[node name="Weight" type="Node2D" parent="."]
+[node name="Weight" type="Node2D" parent="." unique_id=1047330413]
 position = Vector2(0, 32)
 
-[node name="Slab" type="Sprite2D" parent="Weight"]
+[node name="Slab" type="Sprite2D" parent="Weight" unique_id=1528728527]
 texture_filter = 1
 texture = ExtResource("2_dungeon")
 region_enabled = true
 region_rect = Rect2(64, 32, 48, 16)
 
-[node name="Spike1" type="Sprite2D" parent="Weight"]
+[node name="Spike1" type="Sprite2D" parent="Weight" unique_id=1326194784]
 texture_filter = 1
 position = Vector2(-16, 12)
 rotation = 3.1415927
 texture = ExtResource("3_spikes")
 
-[node name="Spike2" type="Sprite2D" parent="Weight"]
+[node name="Spike2" type="Sprite2D" parent="Weight" unique_id=1091144223]
 texture_filter = 1
 position = Vector2(0, 12)
 rotation = 3.1415927
 texture = ExtResource("3_spikes")
 
-[node name="Spike3" type="Sprite2D" parent="Weight"]
+[node name="Spike3" type="Sprite2D" parent="Weight" unique_id=159503287]
 texture_filter = 1
 position = Vector2(16, 12)
 rotation = 3.1415927
 texture = ExtResource("3_spikes")
 
-[node name="Hitbox" type="Area2D" parent="Weight"]
+[node name="Top" type="AnimatableBody2D" parent="Weight"]
+collision_mask = 0
+sync_to_physics = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Weight/Top"]
+shape = SubResource("RectangleShape2D_top")
+one_way_collision = true
+
+[node name="Hitbox" type="Area2D" parent="Weight" unique_id=608883262]
 collision_layer = 0
 collision_mask = 18
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Weight/Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Weight/Hitbox" unique_id=1339536155]
 position = Vector2(0, 11.5)
 shape = SubResource("RectangleShape2D_hit")

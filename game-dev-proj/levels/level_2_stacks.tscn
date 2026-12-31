@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bl54qyuafdhau" path="res://scenes/door.tscn" id="10_door"]
 [ext_resource type="PackedScene" uid="uid://bad8n0e3pbh48" path="res://scenes/echo_3.tscn" id="11_echo3"]
 [ext_resource type="Texture2D" uid="uid://d0qknlct3w5lo" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/library/tileset_library.png" id="12_lib"]
-[ext_resource type="PackedScene" uid="uid://4bpdu1mjh07h" path="res://levels/level_2_stacks_decor.tscn" id="13_decor_scene"]
+[ext_resource type="PackedScene" path="res://levels/level_2_stacks_decor.tscn" id="13_decor_scene"]
 [ext_resource type="Texture2D" uid="uid://dhk56q0n8k0wk" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/static props/ceiling_chain_00_static.png" id="14_chain0"]
 [ext_resource type="Texture2D" uid="uid://oipaevqdfsb0" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/static props/ceiling_chain_01_static.png" id="15_chain1"]
 [ext_resource type="Script" uid="uid://dwp1f42p2evon" path="res://scripts/parallax_region.gd" id="16_ew6fe"]
@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://bv6p5wblt0il4" path="res://assets/parallax/bg_library_stacks.png" id="18_47hik"]
 [ext_resource type="Texture2D" uid="uid://5a36s7jc6s1l" path="res://assets/parallax/bg_library_tower.png" id="19_5tf7q"]
 [ext_resource type="Script" uid="uid://de4o204d4acd1" path="res://scripts/edge_trim.gd" id="edge_trim"]
+[ext_resource type="AudioStream" uid="uid://d3d1fhv5445yf" path="res://audio/bgm/opening_till_level_2.MP3" id="bgm_own"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l2_1"]
 size = Vector2(2432, 832)
@@ -862,6 +863,7 @@ unlock_echoes = 2
 echo_par = 2
 entry_teleport = "teleport_b"
 exit_teleport = "teleport_c"
+level_music = ExtResource("bgm_own")
 
 [node name="Backdrop" type="TileMapLayer" parent="." unique_id=1863513164]
 modulate = Color(0.42, 0.4, 0.46, 1)

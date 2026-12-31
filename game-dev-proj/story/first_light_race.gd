@@ -65,7 +65,7 @@ const WARDEN := "Warden"
 ## it, and he's gone.
 @export var pars: PackedFloat32Array = [32.5, 49.5, 32.0]
 ## Frames of the run where he may stop: solid ground.
-@export var rests: PackedInt32Array = []
+@export var rests: PackedInt32Array
 ## This many seconds ahead and he's too far gone: Ren has lost the leg.
 @export var lose_leads: PackedFloat32Array = [6.0, 4.5, 3.0]
 @export var title: NodePath

@@ -18,9 +18,13 @@ const SECTIONS := [
 		["Dream Mix", "Pixel Keyboard Keys - for UI\ndreammixgames.itch.io"],
 	]],
 	["MUSIC", [
-		["Danijel Zambo", "\"Chip Mode\""],
-		["Fesliyan Studios", "\"8 Bit Adventure\", \"8bit Smooth Presentation\"\nMusic used from https://www.FesliyanStudios.com"],
-		["nathanielthomasbrack", "\"8 Bit Loop\""],
+		["@Pixverses", "\"A Lonely Cherry Tree\"\n\"Begin Your Journey\"\n\"An Ancient King\"\n\"My Best Friend is a\"\n\"The Oldest Mage\"\n\"A Lost Soul\""],
+		["@asealmusic764", "\"Video Game Boss Theme\""],
+		["@InfraredScale", "\"RedStone128 - The Final Battle (8-bit Epic)\""],
+		["Fesliyan Studios", "\"8 Bit Adventure\"\nMusic used from https://www.FesliyanStudios.com"],
+	]],
+	["SOUND", [
+		["squareal", "\"Car Crash\" (CC0)\nfreesound.org/s/237375"],
 	]],
 	["FONT", [
 		["Yuki (@YukiPixels)", "BoldPixels Font\nCC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0)\nlinktr.ee/yukipixels"],

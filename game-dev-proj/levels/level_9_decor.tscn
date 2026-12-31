@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dcejevy5x74kp"]
 
 [node name="Level9Decor" type="Node2D" unique_id=916078955]
 z_index = -20

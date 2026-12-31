@@ -12,7 +12,7 @@ extends Area2D
 @export var title: String = ""
 
 const CHESTS = "res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Props/chests/"
-const SFX_OPEN = "res://audio/sfx/clear.mp3"
+const SFX_OPEN = "res://audio/sfx/chest_open.wav"
 const FRAMES = 8
 const GLOW_RANGE = 36.0   # close enough to be in its room, not on the far side of a wall
 
@@ -72,7 +72,7 @@ func _on_body_entered(body: Node) -> void:
 	body_entered.disconnect(_on_body_entered)
 	GameManager.find_secret(secret_id)
 	SaveManager.save()
-	SoundManager.play(SFX_OPEN, -6, 1.2)
+	SoundManager.play(SFX_OPEN, -5)
 	_anim.play("open")
 	_banner()
 

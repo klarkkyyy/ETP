@@ -281,6 +281,7 @@ func _restore(data: Dictionary) -> void:
 			if here == "":
 				here = LevelList.id_for(lantern)
 	_skip_earlier_guides(here)
+	MusicManager.play(LevelList.world_music(here))
 	# Resume can land in the middle of a level with its own music
 	var here_root := game.get_node_or_null(NodePath(LevelList.entry(here).get("level", ""))) if here != "" else null
 	if here_root and here_root.has_method("start_level_music"):

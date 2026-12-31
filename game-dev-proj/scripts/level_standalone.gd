@@ -67,13 +67,13 @@ func _on_music_teleport(from_id: String, to_id: String) -> void:
 	if to_id in own:  # by the entrance, or back in through the exit
 		start_level_music()
 	elif from_id in own:
-		MusicManager.leave_level(level_music.resource_path)
+		MusicManager.leave_level(name)
 
 ## Ren is in this level: its own track takes over (also called by SaveManager,
 ## which puts him here without a portal).
 func start_level_music() -> void:
 	if level_music != null:
-		MusicManager.enter_level(level_music.resource_path)
+		MusicManager.enter_level(level_music.resource_path, name)
 
 func _hook_exit() -> void:
 	for tp in get_tree().get_nodes_in_group("teleport"):

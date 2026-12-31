@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://xslbuf06tr2u"]
 
+[ext_resource type="AudioStream" uid="uid://hwn2nrjxlyng" path="res://audio/bgm/level_4-5.MP3" id="bgm_own"]
 [ext_resource type="Script" uid="uid://crby7l8sjefqr" path="res://scripts/level_standalone.gd" id="1_standalone"]
 [ext_resource type="TileSet" uid="uid://b0gh3qfmw40c6" path="res://levels/level_5_tileset.tres" id="2_tileset"]
 [ext_resource type="PackedScene" uid="uid://bbwmf64bqm4g4" path="res://Level_3/real_Level_3/Scenes/portal.tscn" id="3_portal"]
@@ -10,13 +11,13 @@
 [ext_resource type="PackedScene" uid="uid://bmx0casu34uy8" path="res://scenes/spike.tscn" id="8_spike"]
 [ext_resource type="PackedScene" uid="uid://dm4kn7ow61sdl" path="res://pressure_pad/pressure_pad.tscn" id="9_pad"]
 [ext_resource type="PackedScene" uid="uid://bl54qyuafdhau" path="res://scenes/door.tscn" id="10_door"]
-[ext_resource type="PackedScene" uid="uid://cne4k7klcenis" path="res://spike_trap/spike_trap.tscn" id="11_trap"]
+[ext_resource type="PackedScene" path="res://spike_trap/spike_trap.tscn" id="11_trap"]
 [ext_resource type="PackedScene" uid="uid://bojxgbsqmg7r0" path="res://drop_enemy/ratto.tscn" id="12_ratto"]
 [ext_resource type="PackedScene" uid="uid://c5h7xiaq0uwnr" path="res://drop_enemy/spike_slug.tscn" id="13_slug"]
 [ext_resource type="PackedScene" uid="uid://bq4pmstun8d1x" path="res://drop_enemy/bateye.tscn" id="14_bateye"]
 [ext_resource type="Script" uid="uid://u36gdo7v1evn" path="res://drop_enemy/enemy_clear_trigger.gd" id="15_clear"]
 [ext_resource type="Script" uid="uid://bmxa30lbw0ysj" path="res://spike_trap/all_pads_trigger.gd" id="16_both"]
-[ext_resource type="PackedScene" uid="uid://e1qy013gqij4" path="res://scenes/secret_chest.tscn" id="17_chest"]
+[ext_resource type="PackedScene" path="res://scenes/secret_chest.tscn" id="17_chest"]
 [ext_resource type="Script" uid="uid://6ssk254o1vnf" path="res://scripts/secret_wall.gd" id="18_swall"]
 [ext_resource type="Script" uid="uid://b5tr45npadrci" path="res://scripts/secret_cover.gd" id="19_cover"]
 [ext_resource type="Script" uid="uid://dwp1f42p2evon" path="res://scripts/parallax_region.gd" id="20_mlk23"]
@@ -244,6 +245,7 @@ colors = PackedColorArray(0.85, 0.75, 0.9, 0, 0.85, 0.75, 0.9, 0.4, 0.85, 0.75, 
 script = ExtResource("1_standalone")
 start = NodePath("Start/PortalIn")
 echo_par = 1
+level_music = ExtResource("bgm_own")
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=558563996]
 z_index = -10

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://j0tuqcs2qhoo"]
 
+[ext_resource type="AudioStream" uid="uid://drptsv3jo28yq" path="res://audio/bgm/level_15.mp3" id="bgm_own"]
 [ext_resource type="Script" uid="uid://crby7l8sjefqr" path="res://scripts/level_standalone.gd" id="1_standalone"]
 [ext_resource type="TileSet" uid="uid://dvvdvymkg6tpu" path="res://levels/level_15_tileset.tres" id="2_tileset"]
 [ext_resource type="PackedScene" uid="uid://bbwmf64bqm4g4" path="res://Level_3/real_Level_3/Scenes/portal.tscn" id="3_portal"]
@@ -118,6 +119,7 @@ size = Vector2(32, 80)
 script = ExtResource("1_standalone")
 start = NodePath("Start/PortalIn")
 echo_par = 8
+level_music = ExtResource("bgm_own")
 
 [node name="Depth" parent="." unique_id=458781869 instance=ExtResource("24_depth")]
 

@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://01531vxicako"]
 
-[ext_resource type="Script" path="res://traps/spear.gd" id="1_7hk8q"]
-[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/traps/spear_right_anim.png" id="2_6egp8"]
+[ext_resource type="Script" uid="uid://dcxxgeulngtvm" path="res://traps/spear.gd" id="1_7hk8q"]
+[ext_resource type="Texture2D" uid="uid://kow32vutrfp4" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/traps/spear_right_anim.png" id="2_6egp8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7cuqp"]
 atlas = ExtResource("2_6egp8")

@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dkxwcm4viim86"]
 
-[ext_resource type="Script" path="res://traps/blade_trap.gd" id="1_c5xhb"]
-[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Usable Items/shuriken_powerup_throwed.png" id="2_l0cfn"]
+[ext_resource type="Script" uid="uid://xwwul4sqwb4k" path="res://traps/blade_trap.gd" id="1_c5xhb"]
+[ext_resource type="Texture2D" uid="uid://d0docdh3s3k76" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Usable Items/shuriken_powerup_throwed.png" id="2_l0cfn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8fpna"]
 radius = 9.0
