@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://byhhu8d5wtga5"]
 
 [node name="Boss2Decor" type="Node2D" unique_id=1220658712]
 z_index = -20

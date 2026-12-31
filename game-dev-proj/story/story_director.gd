@@ -498,14 +498,22 @@ func _play_bubbles(lines: Array, ghost: Node2D, player: Node2D, color: Color) ->
 		var bubble := BUBBLE.new()
 		ghost.get_parent().add_child(bubble)
 		_cut_when_walked_off(bubble, ghost, player)
-		await bubble.say(speaker, line["text"], tint)
-		bubble.queue_free()
+		# Not `await bubble.say()`: if the level is left mid-line the bubble is
+		# freed with it, the await never returns and no guide could talk again.
+		_say_and_free(bubble, speaker, line["text"], tint)
+		while is_instance_valid(bubble):
+			await get_tree().process_frame
 		await get_tree().create_timer(0.15).timeout
 	if is_instance_valid(ghost):
 		create_tween().tween_property(ghost, "modulate:a", 0.0, 0.5)
 		await get_tree().create_timer(0.5).timeout
 	if is_instance_valid(ghost):
 		ghost.queue_free()
+
+func _say_and_free(bubble: BUBBLE, speaker: Node2D, text: String, tint: Color) -> void:
+	await bubble.say(speaker, text, tint)
+	if is_instance_valid(bubble):
+		bubble.queue_free()
 
 func _walked_off(ghost: Node2D, player: Node2D) -> bool:
 	return player.get("is_dead") or ghost.global_position.distance_to(player.global_position) > BUBBLE_RANGE

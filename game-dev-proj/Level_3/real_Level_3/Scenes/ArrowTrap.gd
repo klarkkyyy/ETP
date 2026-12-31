@@ -6,6 +6,7 @@
 extends Area2D
 
 const ArrowScene = preload("res://scenes/arrow.tscn")
+const SFX_FIRE = ["res://audio/sfx/arrow_shoot_1.wav", "res://audio/sfx/arrow_shoot_2.wav", "res://audio/sfx/arrow_shoot_3.wav"]
 const SPENT_TINT := Color(0.45, 0.4, 0.55, 0.7)
 
 @onready var sprite = $AnimatedSprite2D
@@ -47,6 +48,7 @@ func _try_fire():
 	sprite.modulate.a = 0.5  # dim while recharging
 	sprite.stop()
 	sprite.play("default")
+	SoundManager.play_any(SFX_FIRE, -10)
 	var dir := arrow_direction.rotated(global_rotation).normalized()
 	var arrow = ArrowScene.instantiate()
 	arrow.direction = dir

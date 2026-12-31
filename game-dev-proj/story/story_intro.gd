@@ -10,6 +10,11 @@ const FONT := preload("res://assets/fonts/BoldPixels.ttf")
 const HERO := "Ren"
 const WARDEN := "???"
 
+const MUSIC := "res://audio/bgm/opening_till_level_2.MP3"
+const SFX_CRASH := "res://audio/sfx/car_crash.mp3"
+const CRASH_LEAD := 0.4   # seconds into the recording before the hit
+const RAIN_DB := -5.0
+
 var _bg: ColorRect
 var _flash: ColorRect
 var _narration: Label
@@ -21,7 +26,9 @@ var _done := false
 
 
 func _ready() -> void:
-	MusicManager.stop(false)
+	# both run on into the game: the rain outside the castle, the music to Level 2
+	SoundManager.rain(RAIN_DB, 2.0)
+	MusicManager.play(MUSIC)
 	StoryDirector.reset()
 	_build()
 	_play()
@@ -160,6 +167,8 @@ func _headlights() -> void:
 	# Light swells from the dark, then the hit.
 	var t := create_tween()
 	t.tween_property(_flash, "color", Color(1.0, 0.95, 0.75, 0.55), 1.6).set_ease(Tween.EASE_IN)
+	# started early, so the hit in it lands on the white flash
+	t.parallel().tween_callback(SoundManager.play.bind(SFX_CRASH, 2.0)).set_delay(1.6 - CRASH_LEAD)
 	await t.finished
 	_narration.text = "!"
 	_narration.add_theme_font_size_override("font_size", 64)

@@ -104,12 +104,12 @@
 [ext_resource type="Texture2D" uid="uid://gm3v62ao0tmx" path="res://assets/keys/KeyboardMouseUI_AssetPack/Keyboard Letters and Symbols.png" id="102_5h5b5"]
 [ext_resource type="Texture2D" uid="uid://cd7wnv8d7dh3x" path="res://assets/keys/KeyboardMouseUI_AssetPack/Keyboard Extras.png" id="103_0f8yj"]
 [ext_resource type="Script" uid="uid://idjxuh7n3uvf" path="res://scripts/tutorial_keys.gd" id="104_0vuxm"]
-[ext_resource type="Script" path="res://moving_platform.gd" id="104_5mdeb"]
+[ext_resource type="Script" uid="uid://8vmykixs6pyu" path="res://moving_platform.gd" id="104_5mdeb"]
 [ext_resource type="PackedScene" uid="uid://dm4kn7ow61sdl" path="res://pressure_pad/pressure_pad.tscn" id="105_ivyw7"]
 [ext_resource type="PackedScene" uid="uid://bl54qyuafdhau" path="res://scenes/door.tscn" id="107_dh0ps"]
 [ext_resource type="PackedScene" uid="uid://devxkbbshfgoc" path="res://scenes/chandelier.tscn" id="108_1ors5"]
 [ext_resource type="Texture2D" uid="uid://dkg70owhd6247" path="res://assets/platformer_metroidvania asset pack v1.01/platformer_metroidvania asset pack v1.01/miscellaneous sprites/stone.png" id="110_kd0db"]
-[ext_resource type="Script" path="res://spike.gd" id="111_kd0db"]
+[ext_resource type="Script" uid="uid://ditus7c382q1v" path="res://spike.gd" id="111_kd0db"]
 [ext_resource type="Texture2D" uid="uid://o0gyaaduj6p3" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Traps/ground_spikes_static.png" id="112_61rab"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k10w1"]
@@ -4393,7 +4393,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i7vvx")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -4479,7 +4479,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_k10w1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"a",
 "speed": 1.0
 }, {
@@ -4490,7 +4490,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0dojf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"d",
 "speed": 1.0
 }, {
@@ -4501,7 +4501,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pm3un")
 }],
-"loop": true,
+"loop": 1,
 "name": &"down",
 "speed": 1.0
 }, {
@@ -4512,7 +4512,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s5cuv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"left",
 "speed": 1.0
 }, {
@@ -4523,7 +4523,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7sexs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"right",
 "speed": 1.0
 }, {
@@ -4534,7 +4534,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_25atk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"s",
 "speed": 1.0
 }, {
@@ -4629,7 +4629,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_obj53")
 }],
-"loop": true,
+"loop": 1,
 "name": &"single_space",
 "speed": 13.0
 }, {
@@ -4724,7 +4724,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nfip7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"single_up",
 "speed": 13.0
 }, {
@@ -4819,7 +4819,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dhsud")
 }],
-"loop": true,
+"loop": 1,
 "name": &"single_w",
 "speed": 13.0
 }, {
@@ -4920,7 +4920,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_obj53")
 }],
-"loop": true,
+"loop": 1,
 "name": &"space",
 "speed": 20.0
 }, {
@@ -5021,7 +5021,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nfip7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"up",
 "speed": 20.0
 }, {
@@ -5122,7 +5122,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dhsud")
 }],
-"loop": true,
+"loop": 1,
 "name": &"w",
 "speed": 20.0
 }, {
@@ -5169,7 +5169,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2nkhw")
 }],
-"loop": true,
+"loop": 1,
 "name": &"wall_jump",
 "speed": 13.0
 }, {
@@ -5216,7 +5216,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s5cuv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"wall_jump_left",
 "speed": 13.0
 }, {
@@ -5263,7 +5263,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7sexs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"wall_jump_right",
 "speed": 13.0
 }]
@@ -5285,7 +5285,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d76j5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 1.0
 }]

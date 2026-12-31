@@ -22,6 +22,7 @@ const HERO_DIR := "res://assets/platformer_metroidvania asset pack v1.01/platfor
 const PACK := "res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/"
 const PROPS := PACK + "UPDATES/UPDATE ver 1.5/props/"
 const MOM_SHEET := preload("res://story/ending_art/mom_strip_7.png")
+const CREDITS_MUSIC := "res://audio/bgm/home_and_credits.mp3"
 const SFX_RAIN := "res://audio/sfx/rain.wav"
 const SFX_DOOR := "res://audio/sfx/door_close.mp3"
 const SFX_BREAK := "res://audio/sfx/woosh_r.mp3"
@@ -39,6 +40,7 @@ const TABLE_X := 82.0
 const COUCH_X := 224.0
 const REN_STOPS := 168.0
 const ROLL_SPEED := 62.0    # the credits, screen px per second
+const ROLL_HOLD := 3.0      # seconds before a tap can end them
 const WALK := 42.0          # world px per second
 
 const HOME_LINES := [
@@ -261,21 +263,35 @@ func _card(text: String, hold: float, size := 44, fade := 1.2, color := Color.WH
 	await _fade(_text, "modulate:a", 0.0, fade)
 
 
-## The credits, rolling up over the rain. A press ends them.
+## The credits, rolling up on black over the sound of the rain. After ROLL_HOLD
+## seconds a line at the top right says so, and a tap, click or key ends them.
 func _roll() -> void:
 	state = "credits"
-	_rain_to(-16.0, 1.5)
+	_rain_to(-24.0, 1.5)
+	MusicManager.play(CREDITS_MUSIC)
 	var col := Credits.column(1.3)
 	_black.add_child(col)
 	var view := get_viewport_rect().size
 	col.size = Vector2(view.x, 0)
 	col.position = Vector2(0, view.y)
 	await get_tree().process_frame   # the column learns its height
+	var exit := MenuStyle.label("Tap anywhere to exit credits", 18, Color(1, 1, 1, 0.6))
+	_black.get_parent().add_child(exit)
+	exit.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 16)
+	exit.modulate.a = 0.0
+	var t := 0.0
 	_advance = false
 	while col.position.y + col.size.y > 0.0 and not _advance:
 		col.position.y -= ROLL_SPEED * get_process_delta_time()
 		await get_tree().process_frame
+		t += get_process_delta_time()
+		if t < ROLL_HOLD:
+			_advance = false   # too early: the tap that closed "THE END", say
+		else:
+			exit.modulate.a = minf(1.0, (t - ROLL_HOLD) / 0.4)
+	exit.queue_free()
 	_rain_to(-80.0, 1.2)
+	MusicManager.stop()
 	await _fade(col, "modulate:a", 0.0, 1.2)
 
 
@@ -381,6 +397,12 @@ func _say_over(who: Node2D, line: String) -> Label:
 	l.material = m
 	_room.add_child(l)
 	return l
+
+
+## A tap or click anywhere ends the credits (keys are in _process).
+func _input(event: InputEvent) -> void:
+	if state == "credits" and (event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed:
+		_advance = true
 
 
 func _process(_delta: float) -> void:

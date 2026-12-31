@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://q1r11djh7xs2"]
 
-[ext_resource type="Script" uid="uid://cfoyhybrt6bd4" path="res://Level_3/Scenes/ArrowTrap.gd" id="1_2857b"]
+[ext_resource type="Script" uid="uid://cfoyhybrt6bd4" path="res://Level_3/real_Level_3/Scenes/ArrowTrap.gd" id="1_2857b"]
 [ext_resource type="Texture2D" uid="uid://csv0fvslntj88" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/traps/spear_trap_shooting_left_anim.png" id="2_2857b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wej56"]
@@ -55,7 +55,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hndtc")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 5.0
 }]

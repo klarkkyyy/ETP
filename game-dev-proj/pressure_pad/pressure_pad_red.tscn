@@ -50,7 +50,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_np0yb")
 }],
-"loop": false,
+"loop": 0,
 "name": &"pressed",
 "speed": 9.0
 }, {
@@ -58,7 +58,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6bhtn")
 }],
-"loop": true,
+"loop": 1,
 "name": &"unpressed",
 "speed": 5.0
 }]

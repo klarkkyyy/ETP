@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b2u0laui5l8ft"]
 
-[ext_resource type="Script" path="res://traps/floor_spikes.gd" id="1_k8j5r"]
-[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/traps/floor_spike_loop_anim.png" id="2_nsww2"]
+[ext_resource type="Script" uid="uid://ba56j88mi0j2y" path="res://traps/floor_spikes.gd" id="1_k8j5r"]
+[ext_resource type="Texture2D" uid="uid://legjtp4pf2ae" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/traps/floor_spike_loop_anim.png" id="2_nsww2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j543a"]
 atlas = ExtResource("2_nsww2")

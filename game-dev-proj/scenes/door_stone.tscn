@@ -190,7 +190,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6owdf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"closed",
 "speed": 7.0
 }, {
@@ -231,7 +231,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s1yai")
 }],
-"loop": false,
+"loop": 0,
 "name": &"closing",
 "speed": 10.0
 }, {
@@ -239,7 +239,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tajgv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"open",
 "speed": 10.0
 }, {
@@ -286,7 +286,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r417b")
 }],
-"loop": false,
+"loop": 0,
 "name": &"opening",
 "speed": 10.0
 }]

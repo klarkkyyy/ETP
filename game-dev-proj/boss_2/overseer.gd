@@ -32,8 +32,10 @@ const ANIMS = {"idle": [8, true], "run": [10, true], "attack": [6, false], "othe
 		"taking_damage": [5, true], "death": [15, false]}
 const BoltScript = preload("res://boss_2/eye_bolt.gd")
 const SFX_WAKE = "res://audio/sfx/stone_door.mp3"
-const SFX_BEAM = "res://audio/sfx/woosh_r.mp3"
-const SFX_BOLTS = "res://audio/sfx/woosh.mp3"
+const SFX_CHARGE = ["res://audio/sfx/boss2_beam_charge.wav"]   # 1.15 s, as long as beam_warn
+const SFX_BEAM = ["res://audio/sfx/boss2_beam_1.wav", "res://audio/sfx/boss2_beam_2.wav"]
+const SFX_BOLTS = ["res://audio/sfx/boss2_pellets_1.wav", "res://audio/sfx/boss2_pellets_2.wav", "res://audio/sfx/boss2_pellets_3.wav"]
+const SFX_RING = ["res://audio/sfx/boss2_ring_1.wav", "res://audio/sfx/boss2_ring_2.wav"]
 const SFX_DEFEAT = "res://audio/sfx/clear.mp3"
 const SFX_ENRAGE = "res://audio/sfx/stone_door_close.mp3"
 
@@ -89,6 +91,7 @@ var _beam: Line2D
 var _beam_dir := Vector2.ZERO
 var _beam_from := Vector2.ZERO               # locked when the warning appears
 var _beam_t := -1.0                          # time into the current beam, -1: none
+var _charge = null                           # the beam warning's sound, while it plays
 var _bob := 0.0
 var _intro_started := false
 var enraged := false
@@ -261,6 +264,7 @@ func _start_beam(dir: Vector2) -> void:
 	_beam_t = 0.0
 	_sprite.play("attack")
 	_beam.visible = true
+	_charge = SoundManager.play_any(SFX_CHARGE, -14)
 
 func _run_beam(delta: float) -> void:
 	_beam_t += delta
@@ -276,7 +280,8 @@ func _run_beam(delta: float) -> void:
 		_beam.default_color = Color(1.0, 0.25, 0.2, flick * (0.6 + 0.6 * k))
 		return
 	if _beam_t - delta < beam_warn:
-		SoundManager.play(SFX_BEAM, -4, 0.7)
+		SoundManager.stop_sound(_charge)
+		SoundManager.play_any(SFX_BEAM, -5)
 		if enraged:
 			_fire_bolts()  # and a fan of bolts to dodge into
 	_beam.width = beam_half_width * 2.0
@@ -290,6 +295,7 @@ func _run_beam(delta: float) -> void:
 func _end_beam() -> void:
 	_beam_t = -1.0
 	_beam.visible = false
+	SoundManager.stop_sound(_charge)
 	if not _flushed and _sprite.animation == "attack":
 		_sprite.play("idle")
 
@@ -304,7 +310,7 @@ func _hits_segment(p: Vector2, a: Vector2, b: Vector2, r: float) -> bool:
 
 func _fire_bolts() -> void:
 	_sprite.play("other_attack")
-	SoundManager.play(SFX_BOLTS, -8, 1.3)
+	SoundManager.play_any(SFX_BOLTS, -9)
 	var from := global_position
 	var target := _player.global_position + Vector2(0, -7)
 	if _player is CharacterBody2D:
@@ -320,13 +326,14 @@ func _fire_bolts() -> void:
 		await get_tree().create_timer(0.3, false).timeout
 		if _flushed or _player == null or _player.get("is_dead"):
 			return
+		SoundManager.play_any(SFX_BOLTS, -10, 1.12)
 		for i in bolt_count - 1:
 			var a := deg_to_rad(bolt_spread_deg * (i - (bolt_count - 2) / 2.0))
 			_spawn_bolt(global_position + dir * 18.0, dir.rotated(a), bolt_speed * 1.1)
 
 func _fire_ring() -> void:
 	_sprite.play("other_attack")
-	SoundManager.play(SFX_BOLTS, -6, 0.9)
+	SoundManager.play_any(SFX_RING, -7)
 	var start := randf() * TAU
 	var count := ring_count * 3 / 2 if enraged else ring_count
 	for i in count:

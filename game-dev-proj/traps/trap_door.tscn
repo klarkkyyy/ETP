@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://566s2ethxmlf"]
 
-[ext_resource type="Script" path="res://traps/trap_door.gd" id="1_hc6w8"]
-[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/traps/trap_door_loop_anim.png" id="2_bgxyo"]
+[ext_resource type="Script" uid="uid://cifjs7xr3x1mk" path="res://traps/trap_door.gd" id="1_hc6w8"]
+[ext_resource type="Texture2D" uid="uid://6xir3l25452m" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/traps/trap_door_loop_anim.png" id="2_bgxyo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_whviq"]
 atlas = ExtResource("2_bgxyo")

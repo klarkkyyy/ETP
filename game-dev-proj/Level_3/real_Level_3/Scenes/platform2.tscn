@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dixk3eh340wtn"]
 
-[ext_resource type="Texture2D" uid="uid://4tdr8oyjbam1" path="res://Level_3/Assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/platforms.png" id="1_t5r86"]
+[ext_resource type="Texture2D" uid="uid://4tdr8oyjbam1" path="res://Level_3/real_Level_3/Assets/brackeys_platformer_assets/brackeys_platformer_assets/sprites/platforms.png" id="1_t5r86"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xb4kk"]
 size = Vector2(30, 6)

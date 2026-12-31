@@ -6,7 +6,7 @@
 extends "res://traps/timed_trap.gd"
 
 const SPEAR_SCENE = "res://traps/spear.tscn"
-const SFX_FIRE = "res://audio/sfx/woosh.mp3"
+const SFX_FIRE = ["res://audio/sfx/arrow_shoot_1.wav", "res://audio/sfx/arrow_shoot_2.wav", "res://audio/sfx/arrow_shoot_3.wav"]
 const FIRE_FRAME := 5
 
 @export var facing: int = 1            # 1 fires right, -1 fires left
@@ -36,4 +36,4 @@ func _fire() -> void:
 	# deferred: the level may still be adding its children when a shot is due
 	get_parent().add_child.call_deferred(s)
 	if $Notifier.is_on_screen():
-		SoundManager.play(SFX_FIRE, -16, 1.6)
+		SoundManager.play_any(SFX_FIRE, -14)

@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dahh1bapddt4c"]
 
-[ext_resource type="Script" path="res://traps/crusher.gd" id="1_a14rl"]
-[ext_resource type="Texture2D" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/traps/slab_trap_loop_anim.png" id="2_staha"]
+[ext_resource type="Script" uid="uid://dqisajkc46ai8" path="res://traps/crusher.gd" id="1_a14rl"]
+[ext_resource type="Texture2D" uid="uid://2r8hgvxxcpq8" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/UPDATES/UPDATE ver 1.4/traps/slab_trap_loop_anim.png" id="2_staha"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rh048"]
 atlas = ExtResource("2_staha")

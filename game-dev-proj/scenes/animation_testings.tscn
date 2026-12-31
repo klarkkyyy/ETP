@@ -667,7 +667,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nolbm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bat_attack",
 "speed": 7.0
 }, {
@@ -687,7 +687,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ghyg6")
 }],
-"loop": true,
+"loop": 1,
 "name": &"bata_fly_left",
 "speed": 12.0
 }, {
@@ -704,7 +704,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eskgs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"dog",
 "speed": 7.0
 }, {
@@ -733,7 +733,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7kjfm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"door_open",
 "speed": 7.0
 }, {
@@ -756,7 +756,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l7rcy")
 }],
-"loop": true,
+"loop": 1,
 "name": &"door_shiny",
 "speed": 5.0
 }, {
@@ -800,7 +800,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kwip0")
 }],
-"loop": true,
+"loop": 1,
 "name": &"door_unlock",
 "speed": 7.0
 }, {
@@ -817,7 +817,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_aw2je")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation",
 "speed": 5.0
 }, {
@@ -837,7 +837,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hea67")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation_1",
 "speed": 8.0
 }, {
@@ -860,7 +860,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3fktc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation_2",
 "speed": 8.0
 }, {
@@ -895,7 +895,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5agdh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation_3",
 "speed": 8.0
 }, {
@@ -930,7 +930,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yb0pq")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation_4",
 "speed": 8.0
 }, {
@@ -1073,7 +1073,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hok4b")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation_5",
 "speed": 8.0
 }, {
@@ -1093,7 +1093,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4xvoq")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation_6",
 "speed": 8.0
 }, {
@@ -1122,7 +1122,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_456ir")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation_7",
 "speed": 5.0
 }, {
@@ -1157,7 +1157,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7x5cq")
 }],
-"loop": true,
+"loop": 1,
 "name": &"painting",
 "speed": 12.0
 }, {
@@ -1183,7 +1183,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_smq2b")
 }],
-"loop": true,
+"loop": 1,
 "name": &"shiny_rise",
 "speed": 5.0
 }]

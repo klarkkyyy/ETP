@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://ql6y6ef17k6a"]
 
+[ext_resource type="AudioStream" uid="uid://bdu1dgb2b2rec" path="res://audio/bgm/level_11-12.mp3" id="bgm_own"]
 [ext_resource type="Script" uid="uid://crby7l8sjefqr" path="res://scripts/level_standalone.gd" id="1_standalone"]
 [ext_resource type="TileSet" uid="uid://bubv2dgnut02e" path="res://levels/level_11_tileset.tres" id="2_tileset"]
 [ext_resource type="PackedScene" uid="uid://bbwmf64bqm4g4" path="res://Level_3/real_Level_3/Scenes/portal.tscn" id="3_portal"]
@@ -19,7 +20,7 @@
 [ext_resource type="Script" uid="uid://1sdnnvvl3kab" path="res://scripts/cave_darkness.gd" id="17_darkness"]
 [ext_resource type="Script" uid="uid://clnsjq1pwcro3" path="res://scripts/tally_marks.gd" id="18_tally"]
 [ext_resource type="PackedScene" uid="uid://bq4pmstun8d1x" path="res://drop_enemy/bateye.tscn" id="19_bateye"]
-[ext_resource type="PackedScene" uid="uid://celo246g7k3mh" path="res://levels/level_11_depth.tscn" id="20_depth"]
+[ext_resource type="PackedScene" path="res://levels/level_11_depth.tscn" id="20_depth"]
 [ext_resource type="Script" uid="uid://buypnmybaib5j" path="res://traps/mine_cart.gd" id="21_cart"]
 [ext_resource type="Script" uid="uid://de4o204d4acd1" path="res://scripts/edge_trim.gd" id="edge_trim"]
 
@@ -81,6 +82,7 @@ size = Vector2(48, 48)
 script = ExtResource("1_standalone")
 start = NodePath("Start/PortalIn")
 echo_par = 2
+level_music = ExtResource("bgm_own")
 
 [node name="Backdrop" type="TileMapLayer" parent="." unique_id=1628711510]
 z_index = -99

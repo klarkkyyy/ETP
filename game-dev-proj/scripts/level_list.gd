@@ -61,6 +61,17 @@ static func start_position(game: Node, id: String) -> Vector2:
 		return game.get_node(NodePath(e["level"]))._start_node().global_position
 	return game.get_node(NodePath(e["start"])).global_position
 
+## The world's track where the level `id` is, for when Ren is put there without
+## walking through the music triggers on the way (Resume, the level select). A
+## level with a `level_music` of its own plays that instead.
+static func world_music(id: String) -> String:
+	match id:
+		"", "tutorial", "level_1", "level_2", "level_3", "level_4", "level_5":
+			return "res://audio/bgm/opening_till_level_2.MP3"
+		"boss":
+			return "res://Level_3/real_Level_3/Assets/Music/slow-2021-08-16_-_8_Bit_Adventure_-_www.FesliyanStudios.com.mp3"
+	return "res://audio/sfx/dungeon.mp3"
+
 ## The name a goal level's runs, stars and records are kept under: the level
 ## node's name for levels 4-9, the id for levels 1-3 (EarlyLevels).
 static func run_name(id: String) -> String:

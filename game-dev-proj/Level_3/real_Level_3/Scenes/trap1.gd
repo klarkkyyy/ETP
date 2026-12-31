@@ -13,6 +13,8 @@ extends Area2D
 # Animation frames where the spikes are out of the floor.
 const SPIKES_UP_FROM := 1
 const SPIKES_UP_TO := 4
+const SFX_OUT = ["res://audio/sfx/spikes_out_1.wav", "res://audio/sfx/spikes_out_2.wav", "res://audio/sfx/spikes_out_3.wav"]
+const SFX_IN = ["res://audio/sfx/spikes_in_1.wav", "res://audio/sfx/spikes_in_2.wav", "res://audio/sfx/spikes_in_3.wav"]
 const SPENT_TINT := Color(0.45, 0.4, 0.55, 0.7)
 
 var _armed: bool = false
@@ -22,6 +24,7 @@ var _cooldown: float = 0.0
 
 func _ready():
 	sprite.animation_finished.connect(_on_cycle_finished)
+	sprite.frame_changed.connect(_on_frame_changed)
 	_show_ready()
 
 func activate_trap():
@@ -54,6 +57,15 @@ func _try_fire():
 	_cycling = true
 	_landed = false
 	sprite.play("default")
+
+# Several can share a pad, so they go through play_near: one sound for all.
+func _on_frame_changed():
+	if not _cycling:
+		return
+	if sprite.frame == SPIKES_UP_FROM + 1:
+		SoundManager.play_near(global_position, SFX_OUT, -9, 900.0)
+	elif sprite.frame == SPIKES_UP_TO + 2:
+		SoundManager.play_near(global_position, SFX_IN, -13, 900.0)
 
 func _on_cycle_finished():
 	_cycling = false

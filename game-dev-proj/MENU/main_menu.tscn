@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://cas05dooal7th" path="res://assets/fonts/BoldPixels.ttf" id="1_ecigt"]
 [ext_resource type="Script" uid="uid://bfb1ff3uk1vw1" path="res://MENU/button.gd" id="2_o6dma"]
-[ext_resource type="AudioStream" uid="uid://cnkclypb6pg4s" path="res://MENU/nathanielthomasbrack-8-bit-loop-189494.mp3" id="3_50un6"]
+[ext_resource type="AudioStream" uid="uid://cwat7np67c47g" path="res://audio/bgm/home_and_credits.mp3" id="3_50un6"]
 [ext_resource type="Texture2D" uid="uid://7v3f5ql8hg8y" path="res://assets/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/garden/bg_00_garden.png" id="3_du1em"]
 [ext_resource type="PackedScene" uid="uid://cuwr4wewgnml4" path="res://player/player.tscn" id="6_r7boj"]
 [ext_resource type="Texture2D" uid="uid://ccv2rpmcrcwfd" path="res://assets/_PAID_VERSION_WOO/Another Metroidvania Asset Pack Vol. 1 ver. 1.7/Tilesets/garden/tileset_garden.png" id="7_wwefv"]
@@ -178,6 +178,7 @@ texture = ExtResource("3_du1em")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1777420230]
 stream = ExtResource("3_50un6")
+volume_db = -1.0
 autoplay = true
 bus = &"Music"
 

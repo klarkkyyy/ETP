@@ -72,6 +72,8 @@ func say(who: Node2D, text: String, color: Color) -> void:
 	var elapsed := 0.0
 	while elapsed < hold and not cut and is_instance_valid(who):
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return  # the level was left mid-line; the bubble goes with it
 		elapsed += get_process_delta_time()
 	t.kill()
 	var out := create_tween()
